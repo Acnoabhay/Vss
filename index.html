@@ -532,6 +532,31 @@ img,video,iframe,svg{max-width:100%}
 
 </style>
 <link rel="stylesheet" href="assets/vss-professional-portal.css?v=1">
+<style>
+
+/* VSS event gallery — immersive, image-led presentation */
+.home-gallery{background:var(--paper)!important}
+.home-gallery-slider{max-width:1280px!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.home-gallery-stage{min-height:clamp(300px,56vw,680px)!important;background:transparent!important;border-radius:0!important;overflow:hidden!important;isolation:isolate}
+.home-gallery-slide{position:relative!important;min-height:clamp(300px,56vw,680px)!important;justify-content:center!important;align-items:center!important;overflow:hidden!important;background:transparent!important}
+.home-gallery-backdrop{position:absolute!important;inset:-24px!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
+.home-gallery-backdrop img{width:100%!important;height:100%!important;object-fit:cover!important;filter:blur(22px) saturate(.72)!important;opacity:.27!important;transform:scale(1.08)!important}
+.home-gallery-slide>img{position:relative!important;z-index:1!important;width:100%!important;height:clamp(300px,56vw,680px)!important;object-fit:contain!important;object-position:center!important;background:transparent!important;padding:10px 0 52px!important;filter:drop-shadow(0 16px 32px rgba(0,0,0,.13))!important}
+.home-gallery-slide figcaption{position:absolute!important;z-index:2!important;left:0!important;right:0!important;bottom:0!important;padding:34px 22px 16px!important;background:linear-gradient(0deg,rgba(12,18,28,.82),rgba(12,18,28,0))!important;color:#fff!important;font-size:13px!important;text-shadow:0 1px 4px rgba(0,0,0,.35)!important}
+.home-gallery-controls{max-width:1280px;margin:0 auto;padding:16px 0 2px!important}
+.home-gallery-controls>button{background:transparent!important;border-color:var(--line)!important}
+.home-gallery-dots button{background:color-mix(in srgb,var(--muted) 32%,transparent)!important}
+.home-gallery-dots button[aria-current=true]{background:var(--red)!important}
+@media(max-width:600px){
+ .home-gallery-stage,.home-gallery-slide{min-height:260px!important}
+ .home-gallery-slide>img{height:260px!important;padding:5px 0 42px!important}
+ .home-gallery-backdrop img{filter:blur(16px) saturate(.7)!important;opacity:.24!important}
+ .home-gallery-slide figcaption{padding:27px 12px 10px!important;font-size:11px!important}
+ .home-gallery-controls{padding-top:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.home-gallery-slide.is-active{animation:none!important}}
+
+</style>
 </head>
 <body class="vss-public-page">
 <div class="topline"></div>
@@ -876,7 +901,7 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
    const img=document.createElement('img');img.src=event.image_url;img.alt=(event.title||'VSS event')+(event.description?' — '+event.description:'')+' — event photo';img.loading=i===0?'eager':'lazy';
    img.onerror=()=>{figure.remove();slides=slides.filter(x=>x!==figure);dots.innerHTML='';slides.forEach((el,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show event photo '+(n+1));b.addEventListener('click',()=>{show(n);start()});dots.appendChild(b)});if(!slides.length)showEmpty('Event photos could not be loaded. Please check the image in Admin Portal.');else show(Math.min(active,slides.length-1));};
    const caption=document.createElement('figcaption');const date=event.event_date?new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(event.event_date)):'VSS community event';caption.textContent=(event.title||'VSS Event')+(event.description?' — '+event.description:'')+' · '+date;
-   figure.append(img,caption);stage.appendChild(figure);slides.push(figure);
+   const backdrop=document.createElement('div');backdrop.className='home-gallery-backdrop';const backdropImg=document.createElement('img');backdropImg.src=event.image_url;backdropImg.alt='';backdropImg.loading=i===0?'eager':'lazy';backdrop.appendChild(backdropImg);figure.append(backdrop,img,caption);stage.appendChild(figure);slides.push(figure);
    const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show event photo '+(i+1));dot.addEventListener('click',()=>{show(i);start()});dots.appendChild(dot);
    if(hero){const bg=document.createElement('div');bg.className='home-hero-photo'+(i===0?' active':'');const background=document.createElement('img');background.src=event.image_url;background.alt='';background.loading=i===0?'eager':'lazy';bg.appendChild(background);hero.appendChild(bg);heroImages.push(bg);}
   });
