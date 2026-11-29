@@ -50,7 +50,8 @@ button,a,input,select,textarea{touch-action:manipulation}
  .card{min-width:0}
 }
 
-</style></head><body>
+</style><link rel="stylesheet" href="assets/vss-professional-portal.css?v=1">
+</head><body class="vss-login-page">
 <header class="top"><div class="brand">VSS COMMUNITY<small>VIDYARTHI SEVA SANGATHAN · CGIT RAIPUR</small></div><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button><a href="index.html">← Main website</a></header>
 <main class="wrap"><div class="intro"><span class="eyebrow">WELCOME TO VSS</span><h1>Choose your login</h1><p>Continue to the right portal for your VSS account.</p></div>
 <div class="choices">
@@ -60,4 +61,5 @@ button,a,input,select,textarea{touch-action:manipulation}
 <p class="note">VSS is an independent, unofficial student-led community. Its member and admin portals are separate from CGIT Raipur and CSVTU official systems.</p></main><script>
 (()=>{const root=document.documentElement,key='vss-theme';const saved=localStorage.getItem(key);if(saved)root.dataset.theme=saved;const b=document.getElementById('themeToggle');const paint=()=>b.textContent=root.dataset.theme==='dark'?'☀':'☾';paint();b.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem(key,root.dataset.theme);paint();});})();
 </script><script src="assets/vss-help-chatbot.js"></script>
+<script src="assets/vss-portal-enhancements.js?v=1"></script>
 </body></html>
