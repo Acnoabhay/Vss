@@ -1,0 +1,226 @@
+/* VSS Member + Administration desktop workspace refinement */
+@media (min-width:1200px){
+  /* Member portal: spacious, calm dashboard canvas */
+  body.vss-member-page .wrap{
+    width:min(1600px,calc(100% - 96px));
+    max-width:1600px;
+    margin:44px auto 72px;
+    padding:0;
+  }
+  body.vss-member-page .intro{
+    max-width:1100px;
+    margin:0 0 30px;
+  }
+  body.vss-member-page .intro h1{
+    font-size:clamp(42px,3.6vw,58px);
+    letter-spacing:-.045em;
+  }
+  body.vss-member-page #memberPageLayout{
+    width:100%;
+  }
+  body.vss-member-page .layout.portal-active{
+    display:block;
+    width:100%;
+    max-width:none;
+    margin:0;
+  }
+  body.vss-member-page #memberAccessPanel.portal-open{
+    width:100%;
+    max-width:none;
+    padding:0;
+  }
+  body.vss-member-page #memberPortalView{
+    width:100%;
+    max-width:none;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:26px;
+  }
+  body.vss-member-page .portal-head{
+    min-height:190px;
+    padding:38px 48px;
+    align-items:center;
+    border-radius:26px;
+  }
+  body.vss-member-page .portal-head h2{font-size:clamp(32px,3vw,44px)}
+  body.vss-member-page .member-nav{
+    position:sticky;
+    top:10px;
+    z-index:40;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    padding:12px 16px;
+    gap:8px;
+  }
+  body.vss-member-page .member-nav a{
+    flex:0 0 auto;
+    padding:11px 15px;
+    font-size:13px;
+  }
+  body.vss-member-page .member-hero{
+    min-height:245px;
+    padding:38px 46px;
+    gap:36px;
+  }
+  body.vss-member-page .member-hero>div:first-child{max-width:980px}
+  body.vss-member-page .member-hero h2{font-size:34px}
+  body.vss-member-page .hero-mark{width:124px;height:124px;flex:0 0 124px}
+  body.vss-member-page .student-summary{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+  }
+  body.vss-member-page .student-stat{padding:23px 25px;min-height:112px}
+  body.vss-member-page .student-stat span{font-size:11px}
+  body.vss-member-page .student-stat strong{font-size:21px}
+  body.vss-member-page .portal-feed-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+  }
+  body.vss-member-page .portal-feed{padding:26px;min-height:220px}
+  body.vss-member-page .portal-feed h3{font-size:20px}
+  body.vss-member-page .portal-feed-item{padding:16px}
+  body.vss-member-page .portal-grid{
+    grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);
+    gap:24px;
+    align-items:start;
+  }
+  body.vss-member-page .portal-card-panel,
+  body.vss-member-page .portal-edit-panel{padding:28px}
+  body.vss-member-page .portal-card-panel .idcard{max-width:560px}
+  body.vss-member-page .member-info-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+  }
+  body.vss-member-page .info-card{padding:25px;min-height:190px}
+  body.vss-member-page .member-guide-panel{padding:30px}
+  body.vss-member-page .rights-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  body.vss-member-page .resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  body.vss-member-page .portal-actions{gap:12px}
+  body.vss-member-page .portal-actions button{min-height:44px;padding-inline:18px}
+
+  /* Admin portal: full-height workspace with a stable navigation rail */
+  body.vss-admin-page .top{
+    min-height:82px;
+    padding-inline:clamp(38px,4.5vw,84px);
+  }
+  body.vss-admin-page .shell{
+    width:min(1740px,calc(100% - 104px));
+    max-width:1740px;
+    grid-template-columns:292px minmax(0,1fr);
+    gap:34px;
+    margin:34px auto 70px;
+    padding:0;
+    align-items:start;
+  }
+  body.vss-admin-page .side{
+    position:sticky;
+    top:24px;
+    min-height:calc(100vh - 48px);
+    max-height:calc(100vh - 48px);
+    overflow-y:auto;
+    padding:22px 18px;
+    border-radius:22px;
+  }
+  body.vss-admin-page .side .nav{display:grid;grid-template-columns:1fr;gap:6px}
+  body.vss-admin-page .side .nav button{
+    width:100%;
+    min-height:46px;
+    justify-content:flex-start;
+    text-align:left;
+    padding:11px 14px;
+    border-radius:11px;
+    font-size:13px;
+  }
+  body.vss-admin-page .main{width:100%;min-width:0}
+  body.vss-admin-page .page-head{
+    margin:4px 0 28px;
+    align-items:center;
+  }
+  body.vss-admin-page .page-head h1{
+    font-size:clamp(34px,2.7vw,44px);
+    letter-spacing:-.04em;
+  }
+  body.vss-admin-page .page-head p{font-size:14px;max-width:780px}
+  body.vss-admin-page .stats{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:24px;
+  }
+  body.vss-admin-page .stat{
+    min-height:132px;
+    padding:24px;
+    border-radius:18px;
+  }
+  body.vss-admin-page .stat strong{font-size:34px}
+  body.vss-admin-page .panel{
+    padding:27px;
+    margin-bottom:22px;
+    border-radius:19px;
+  }
+  body.vss-admin-page .panel-head{gap:18px;margin-bottom:18px}
+  body.vss-admin-page .panel h2{font-size:20px}
+  body.vss-admin-page .quick{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+  body.vss-admin-page .quick button{
+    min-height:104px;
+    padding:20px;
+    border-radius:15px;
+  }
+  body.vss-admin-page .two-col{
+    grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);
+    gap:22px;
+    align-items:start;
+  }
+  body.vss-admin-page .field{margin:15px 0}
+  body.vss-admin-page .field input,
+  body.vss-admin-page .field select,
+  body.vss-admin-page .field textarea,
+  body.vss-admin-page .search{
+    min-height:46px;
+    padding:12px 14px;
+    border-radius:11px;
+  }
+  body.vss-admin-page .field textarea{min-height:130px}
+  body.vss-admin-page .toolbar{gap:12px}
+  body.vss-admin-page .toolbar button,
+  body.vss-admin-page .panel button{min-height:42px;padding-inline:17px}
+  body.vss-admin-page .table-wrap{
+    border-radius:13px;
+    scrollbar-width:thin;
+  }
+  body.vss-admin-page table{min-width:820px}
+  body.vss-admin-page th,
+  body.vss-admin-page td{padding:14px 16px}
+  body.vss-admin-page .login-wrap{padding:60px 30px}
+}
+@media (min-width:1200px) and (max-width:1450px){
+  body.vss-admin-page .shell{
+    width:calc(100% - 64px);
+    grid-template-columns:250px minmax(0,1fr);
+    gap:24px;
+  }
+  body.vss-member-page .wrap{width:calc(100% - 72px)}
+  body.vss-member-page .portal-grid{
+    grid-template-columns:minmax(0,1fr) minmax(340px,.88fr);
+  }
+}
+@media (min-width:681px) and (max-width:1199px){
+  body.vss-member-page .wrap{width:calc(100% - 48px);max-width:1100px}
+  body.vss-member-page .portal-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)}
+  body.vss-member-page .member-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.vss-member-page .portal-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.vss-admin-page .shell{
+    width:calc(100% - 44px);
+    grid-template-columns:230px minmax(0,1fr);
+    gap:18px;
+  }
+  body.vss-admin-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.vss-admin-page .side{padding:15px}
+}
+@media (max-width:680px){
+  body.vss-member-page .wrap{width:calc(100% - 24px)}
+  body.vss-admin-page .shell{width:calc(100% - 20px)}
+}
