@@ -22,6 +22,22 @@
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");sync();toggle.focus();}});
    }
   }
+
+  /* Keep section navigation in sync with the visitor's position. */
+  const sectionLinks=[...document.querySelectorAll(".links a[href^='#'],.member-nav a[href^='#']")];
+  if(sectionLinks.length&&"IntersectionObserver" in window){
+   const targets=sectionLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+   const byId=new Map(sectionLinks.map(link=>[link.getAttribute("href").slice(1),link]));
+   const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(!visible)return;
+    sectionLinks.forEach(link=>link.removeAttribute("aria-current"));
+    const active=byId.get(visible.target.id);
+    if(active)active.setAttribute("aria-current","location");
+   },{rootMargin:"-22% 0px -62% 0px",threshold:[0,.15,.35,.6]});
+   targets.forEach(target=>observer.observe(target));
+  }
+
   /* Improve keyboard navigation and label controls that use icon-only buttons. */
   document.querySelectorAll("button").forEach(btn=>{
    if(!btn.getAttribute("aria-label")&&!btn.textContent.trim()&&btn.title)btn.setAttribute("aria-label",btn.title);
