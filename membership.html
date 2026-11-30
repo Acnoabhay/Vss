@@ -379,13 +379,15 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 <link rel="stylesheet" href="assets/vss-member-admin-desktop.css?v=1">
 
 <link rel="stylesheet" href="assets/vss-minimal-theme.css?v=2">
+<link rel="stylesheet" href="assets/vss-spatial-ui.css?v=1">
 </head><body class="vss-member-page">
 <header class="top"><div class="brand">VSS COMMUNITY<small>VIDYARTHI SEVA SANGATHAN · CGIT RAIPUR</small></div><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button><a href="index.html" style="color:white;text-decoration:none;font-size:13px">← Main website</a></header>
 
 <div id="portalWelcomeOverlay" class="welcome-overlay" aria-hidden="true">
  <div class="welcome-card"><div class="welcome-orbit"><span>VSS</span></div><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h2>Good to have you here<span id="welcomeMemberName">, Member</span>.</h2><p>Your VSS member space is ready.</p><button type="button" id="welcomeContinueBtn" class="primary">Explore my dashboard</button></div>
 </div>
-<main class="wrap"><div class="intro" id="memberPageIntro"><span class="eyebrow">VSS member portal</span><h1 id="memberPageTitle">VSS Member Login</h1><p id="memberPageDescription">Sign in with your VSS membership ID and registered email to access your digital ID and member dashboard.</p></div>
+<a class="vss-skip-link" href="#main-content">Skip to content</a>
+<main class="wrap" id="main-content"><div class="intro" id="memberPageIntro"><span class="eyebrow">VSS member portal</span><h1 id="memberPageTitle">VSS Member Login</h1><p id="memberPageDescription">Sign in with your VSS membership ID and registered email to access your digital ID and member dashboard.</p></div>
 <div class="layout login-mode" id="memberPageLayout"><section class="panel form-panel hidden" id="registrationPanel"><h2>New VSS Member Registration</h2><p class="hint">Complete the form below to join the VSS community.</p><form id="registerForm">
 <div class="field"><label for="fullName">Full name *</label><input id="fullName" maxlength="100" required autocomplete="name"></div>
 <div class="row"><div class="field"><label for="branch">Branch / Department *</label><input id="branch" maxlength="80" required placeholder="e.g. Civil Engineering"></div><div class="field"><label for="semester">Semester / Year *</label><select id="semester" required><option value="">Select</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option><option>Alumni</option><option>Faculty</option><option>Other</option></select></div></div>
