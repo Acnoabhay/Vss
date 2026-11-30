@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B1120">
+<meta name="theme-color" content="#F7F8F7">
 <meta name="description" content="Vidyarthi Seva Sangathan (VSS) — By the students, for the students. A student-led initiative at CGIT Raipur for guidance, collaboration, leadership and campus life.">
 <title>VSS | Vidyarthi Seva Sangathan</title>
 <style>
@@ -590,7 +590,7 @@ option{background:#0B1120;color:#F8FAFC}table,thead,tbody,tr,td,th{border-color:
 footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;border-color:var(--border-glass)!important}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:#334155;border:2px solid var(--bg-primary);border-radius:20px}::-webkit-scrollbar-thumb:hover{background:#475569}</style>
 
-<link rel="stylesheet" href="assets/vss-minimal-theme.css?v=1">
+<link rel="stylesheet" href="assets/vss-minimal-theme.css?v=2">
 </head>
 <body class="vss-public-page">
 <div class="topline"></div>
@@ -647,7 +647,7 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 </section>
 
 <section class="home-gallery" id="home-gallery" aria-label="VSS events photo slideshow"><div class="wrap">
- <div class="home-gallery-heading"><div><span class="eyebrow">Our memories</span><h2>VSS Event Gallery</h2><p>Photos published by the VSS Admin Portal appear here automatically.</p></div><a class="btn secondary" href="#events">View all events ↗</a></div>
+ <div class="home-gallery-heading"><div><span class="eyebrow">Our memories</span><h2>Event Gallery</h2><p>Photos published by the VSS Admin Portal appear here automatically.</p></div><a class="btn secondary" href="#events">View all events ↗</a></div>
  <div class="home-gallery-slider" id="homeGallerySlider" aria-roledescription="carousel">
   <div class="home-gallery-stage" id="homeGalleryStage" aria-live="polite">
    <div class="updates-empty">Loading published event photos from the VSS Admin Portal…</div>
@@ -789,12 +789,11 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 
 <script>
 const root=document.documentElement;
-const saved=localStorage.getItem('vss-theme');
-if(saved) root.dataset.theme=saved;
+root.dataset.theme='light';
+try{localStorage.removeItem('vss-theme');}catch(e){}
 const themeBtn=document.getElementById('themeToggle');
-function paintTheme(){themeBtn.textContent=root.dataset.theme==='dark'?'☀':'☾';}
+function paintTheme(){themeBtn.textContent='☾';}
 paintTheme();
-themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('vss-theme',root.dataset.theme);paintTheme();});
 const menuBtn=document.getElementById('menuToggle'), panel=document.getElementById('mobilePanel');
 menuBtn.addEventListener('click',()=>{panel.classList.toggle('open');menuBtn.textContent=panel.classList.contains('open')?'×':'☰';});
 panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('open');menuBtn.textContent='☰';}));
@@ -915,6 +914,9 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopHero()}else{start();startHero()}});
  document.getElementById('homeGalleryPrev').addEventListener('click',()=>{show(active-1);start()});
  document.getElementById('homeGalleryNext').addEventListener('click',()=>{show(active+1);start()});
+ const galleryStage=document.getElementById('homeGalleryStage');let swipeStartX=0;
+ galleryStage.addEventListener('touchstart',e=>{swipeStartX=e.changedTouches[0].clientX;},{passive:true});
+ galleryStage.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(delta)>45){show(active+(delta<0?1:-1));start();}},{passive:true});
  // Start the hero slideshow immediately with existing VSS, family, event and Head photos.
  const localPhotos=['assets/alumni-meet-2026-01.jpg','assets/alumni-meet-2026-02.jpg','assets/alumni-meet-2026-03.jpg','assets/alumni-meet-2026-04.jpg','assets/alumni-meet-2026-05.jpg','assets/vss-family-01.jpg','assets/vss-family-02.jpg','assets/vss-family-03.jpg','assets/vss-family-04.jpg','assets/abhay-baghel.webp','assets/abhay-baghel.jpg','assets/khileshwar-verma.webp','assets/prachet-sinha.webp','assets/vss-community.jpg'];
  localPhotos.forEach(src=>{if(!hero||hero.dataset.sources?.split('|').includes(src))return;hero.dataset.sources=(hero.dataset.sources?hero.dataset.sources+'|':'')+src;const layer=document.createElement('div');layer.className='home-hero-photo';const img=document.createElement('img');img.src=src;img.alt='';img.loading=heroImages.length?'lazy':'eager';img.decoding='async';img.onerror=()=>{layer.remove();heroImages=heroImages.filter(x=>x!==layer)};layer.appendChild(img);hero.appendChild(layer);heroImages.push(layer);});
