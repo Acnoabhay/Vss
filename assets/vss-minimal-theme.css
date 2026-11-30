@@ -236,3 +236,18 @@ body.vss-admin-page th{background:#EEF2EF!important;color:#34463F!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+body.vss-public-page .vss-bottom-bar{
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ padding:5px!important;border:1px solid #E3E9E6!important;border-radius:12px!important;
+ background:#fff!important;box-shadow:0 5px 18px rgba(20,40,30,.06)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body.vss-public-page .vss-bottom-bar a,
+body.vss-public-page .vss-bottom-bar button{
+ min-height:46px!important;border-radius:6px!important;box-shadow:none!important;
+}
+body.vss-public-page .vss-bottom-bar a:hover,
+body.vss-public-page .vss-bottom-bar a.active{
+ background:#EEF2EF!important;color:#34463F!important;
+}
