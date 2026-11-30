@@ -53,9 +53,11 @@ button,a,input,select,textarea{touch-action:manipulation}
 </style><link rel="stylesheet" href="assets/vss-professional-portal.css?v=1">
 
 <link rel="stylesheet" href="assets/vss-minimal-theme.css?v=2">
+<link rel="stylesheet" href="assets/vss-spatial-ui.css?v=1">
 </head><body class="vss-login-page">
 <header class="top"><div class="brand">VSS COMMUNITY<small>VIDYARTHI SEVA SANGATHAN · CGIT RAIPUR</small></div><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button><a href="index.html">← Main website</a></header>
-<main class="wrap"><div class="intro"><span class="eyebrow">WELCOME TO VSS</span><h1>Choose your login</h1><p>Continue to the right portal for your VSS account.</p></div>
+<a class="vss-skip-link" href="#main-content">Skip to content</a>
+<main class="wrap" id="main-content"><div class="intro"><span class="eyebrow">WELCOME TO VSS</span><h1>Choose your login</h1><p>Continue to the right portal for your VSS account.</p></div>
 <div class="choices">
 <a class="card" href="membership.html#memberAccessPanel"><span class="icon">♙</span><h2>Member Login</h2><p>Enter your VSS membership ID and registered email to access your digital ID, membership profile, notices, events and student resources.</p><span class="go">Continue to Member Login ↗</span></a>
 <a class="card" href="admin.html"><span class="icon">⚿</span><h2>Administration Login</h2><p>Administrator access using the authorised VSS ID and the existing registered-email verification process.</p><span class="go">Continue to Administration ↗</span></a>
@@ -63,5 +65,5 @@ button,a,input,select,textarea{touch-action:manipulation}
 <p class="note">VSS is an independent, unofficial student-led community. Its member and admin portals are separate from CGIT Raipur and CSVTU official systems.</p></main><script>
 (()=>{const root=document.documentElement,key='vss-theme';root.dataset.theme='light';try{localStorage.removeItem(key);}catch(e){}const b=document.getElementById('themeToggle');if(b)b.textContent='☾';})();
 </script><script src="assets/vss-help-chatbot.js"></script>
-<script src="assets/vss-portal-enhancements.js?v=1"></script>
+<script src="assets/vss-portal-enhancements.js?v=2"></script>
 </body></html>
