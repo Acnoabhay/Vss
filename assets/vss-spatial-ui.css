@@ -32,7 +32,7 @@ img{max-width:100%}
 ::selection{background:#DCEBE1;color:#23372E}
 
 /* Public site: floating masthead, spatial section rhythm, calm motion */
-.vss-public-page header{
+body.vss-public-page > header{
  position:sticky!important;top:10px!important;margin:10px auto 0!important;
  width:min(1440px,calc(100% - 28px))!important;
  border:1px solid rgba(218,229,221,.9)!important;border-radius:16px!important;
@@ -241,13 +241,13 @@ img{max-width:100%}
 
 /* Responsive: turn workspace rails into horizontal, thumb-friendly controls */
 @media(max-width:1050px){
- .vss-public-page header{top:6px!important;width:calc(100% - 16px)!important;margin-top:6px!important}
+ body.vss-public-page > header{top:6px!important;width:calc(100% - 16px)!important;margin-top:6px!important}
  .vss-public-page .links{gap:10px!important;font-size:12px!important}
  .vss-admin-page .shell{grid-template-columns:190px minmax(0,1fr)!important;gap:14px!important}
  .vss-admin-page .side{top:88px!important}
 }
 @media(max-width:760px){
- .vss-public-page header{border-radius:13px!important}
+ body.vss-public-page > header{border-radius:13px!important}
  .vss-public-page .nav{min-height:62px!important}
  .vss-public-page .hero-grid{grid-template-columns:1fr!important}
  .vss-public-page .hero-art{min-height:240px!important}
