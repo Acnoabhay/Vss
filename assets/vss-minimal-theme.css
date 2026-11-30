@@ -152,3 +152,87 @@ tr:hover td{background:#F7F9F8!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* VSS clean system refinement — single light theme, quiet surfaces, consistent spacing */
+html[data-theme="dark"]{color-scheme:light!important}
+html,body{min-width:320px}
+body{background:#F7F8F7!important;color:#263238!important}
+.theme-toggle,#themeToggle,#bottomThemeToggle{display:none!important}
+:focus-visible{outline:3px solid rgba(88,119,109,.55)!important;outline-offset:3px!important}
+button,.btn{box-shadow:none!important;text-shadow:none!important}
+button:hover,.btn:hover{transform:none!important;filter:none!important}
+.btn{border-radius:6px!important;font-weight:600!important}
+.btn:not(.secondary),.primary{background:#58776D!important;border-color:#58776D!important;color:#fff!important}
+.btn:not(.secondary):hover,.primary:hover{background:#45645A!important;border-color:#45645A!important}
+.btn.secondary,.secondary{background:transparent!important;color:#34463F!important;border:1px solid #CBD5CF!important}
+input,select,textarea{background:#fff!important;color:#263238!important;border:1px solid #D5DED9!important;border-radius:6px!important}
+input::placeholder,textarea::placeholder{color:#78857F!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{border-color:#58776D!important;outline:2px solid rgba(88,119,109,.18)!important}
+header,header.top,.top{background:#FFFFFF!important;color:#263238!important;border-bottom:1px solid #E3E9E6!important;box-shadow:none!important;backdrop-filter:none!important}
+header a,header.top a,.top a{color:#34463F!important}
+footer{background:#F1F4F2!important;color:#52615A!important;border-top:1px solid #E3E9E6!important}
+footer a{color:#34463F!important}
+section.soft,.soft{background:transparent!important}
+body.vss-public-page .hero{background:#F7F8F7!important}
+body.vss-public-page .hero-art{min-height:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;animation:none!important}
+body.vss-public-page .hero-art:before,body.vss-public-page .hero-art:after{display:none!important}
+body.vss-public-page .hero-logo{width:min(76%,420px)!important;padding:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+body.vss-public-page .art-caption{display:none!important}
+body.vss-public-page .eyebrow{color:#58776D!important}
+body.vss-public-page .feature-icon{width:auto!important;height:auto!important;margin:0 0 10px!important;background:transparent!important;color:#58776D!important;font-size:22px!important}
+body.vss-public-page .quick-links{background:transparent!important}
+body.vss-public-page .quick-card{min-height:84px!important;padding:14px 0!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.vss-public-page .quick-icon{width:28px!important;height:28px!important;background:transparent!important;color:#58776D!important}
+body.vss-public-page .card,body.vss-public-page .value,body.vss-public-page .initiative,body.vss-public-page .team-card{background:transparent!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-public-page .card:hover,body.vss-public-page .value:hover,body.vss-public-page .initiative:hover,body.vss-public-page .team-card:hover{transform:none!important;box-shadow:none!important}
+body.vss-public-page .avatar{background:#EEF2EF!important;color:#58776D!important}
+body.vss-public-page .avatar img{object-fit:contain!important}
+body.vss-public-page .gallery-tile{min-height:130px!important;padding:18px 0!important;background:transparent!important;color:#263238!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important}
+body.vss-public-page .gallery-tile:before{display:none!important}
+body.vss-public-page .alumni-gallery{margin-top:20px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.vss-public-page .alumni-photo{border:0!important;border-radius:0!important;background:transparent!important}
+body.vss-public-page .alumni-photo img,body.vss-public-page .vss-family-gallery img{width:100%!important;height:auto!important;max-height:560px!important;object-fit:contain!important;background:#F1F4F2!important}
+body.vss-public-page .cta{padding:34px 0!important;background:transparent!important;color:#263238!important;border-top:1px solid #E3E9E6!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-public-page .cta p{color:#66747B!important}
+body.vss-public-page .cta .btn{background:#58776D!important;color:#fff!important;border-color:#58776D!important}
+body.vss-public-page .home-gallery{background:transparent!important}
+body.vss-public-page .home-gallery-heading h2{font-size:clamp(25px,3vw,34px)!important;font-weight:600!important}
+body.vss-public-page .home-gallery-slider{max-width:1200px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.vss-public-page .home-gallery-stage{min-height:clamp(220px,48vw,620px)!important;background:transparent!important;border-radius:0!important;touch-action:pan-y pinch-zoom}
+body.vss-public-page .home-gallery-slide img{width:100%!important;height:clamp(220px,48vw,620px)!important;object-fit:contain!important;background:transparent!important;padding:0!important;filter:none!important}
+body.vss-public-page .home-gallery-slide figcaption{display:none!important}
+body.vss-public-page .home-gallery-controls{padding:12px 0!important}
+body.vss-public-page .home-gallery-controls>button{background:transparent!important;border:1px solid #CBD5CF!important;color:#34463F!important}
+body.vss-public-page .home-gallery-dots button{background:#C8D2CC!important}
+body.vss-public-page .home-gallery-dots button[aria-current=true]{background:#58776D!important}
+body.vss-public-page .updates-banner,body.vss-public-page .update-panel,body.vss-public-page .updates-slider,body.vss-public-page .updates-item,body.vss-public-page .updates-card{background:transparent!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-login-page .top,body.vss-member-page .top,body.vss-admin-page .top{background:#fff!important;color:#263238!important;box-shadow:none!important}
+body.vss-login-page .choices .card{min-height:0!important;padding:22px 0!important;background:transparent!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-login-page .choices .card:hover{transform:none!important;box-shadow:none!important}
+body.vss-login-page .icon{background:transparent!important;color:#58776D!important}
+body.vss-member-page .portal-head,body.vss-member-page .member-hero{background:transparent!important;color:#263238!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-member-page .portal-head .hint,body.vss-member-page .member-hero p{color:#66747B!important}
+body.vss-member-page .portal-feed,body.vss-member-page .info-card,body.vss-member-page .member-guide-panel,body.vss-member-page .portal-card-panel,body.vss-member-page .portal-edit-panel{background:transparent!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-member-page .student-stat{background:transparent!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-admin-page .side{background:transparent!important;border:0!important;border-right:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-admin-page .side .nav button{background:transparent!important;color:#52615A!important;border-radius:5px!important;box-shadow:none!important}
+body.vss-admin-page .side .nav button.active{background:#EEF2EF!important;color:#34463F!important}
+body.vss-admin-page .panel,body.vss-admin-page .stat,body.vss-admin-page .login{background:transparent!important;border:0!important;border-bottom:1px solid #E3E9E6!important;border-radius:0!important;box-shadow:none!important}
+body.vss-admin-page .table-wrap{border:1px solid #E3E9E6!important;border-radius:6px!important;box-shadow:none!important}
+body.vss-admin-page th{background:#EEF2EF!important;color:#34463F!important}
+@media(max-width:900px){
+ body.vss-admin-page .side{border-right:0!important;border-bottom:1px solid #E3E9E6!important}
+ body.vss-admin-page .side .nav button{border:1px solid #E3E9E6!important}
+ body.vss-admin-page .side .nav button.active{background:#EEF2EF!important}
+}
+@media(max-width:680px){
+ body.vss-public-page .hero{padding:48px 0!important}
+ body.vss-public-page .hero-art{min-height:180px!important}
+ body.vss-public-page .home-gallery-stage,body.vss-public-page .home-gallery-slide img{height:clamp(220px,66vw,420px)!important;min-height:220px!important}
+ body.vss-public-page .quick-grid{grid-template-columns:1fr 1fr!important}
+ body.vss-member-page .portal-head,body.vss-member-page .member-hero{padding:20px 0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
