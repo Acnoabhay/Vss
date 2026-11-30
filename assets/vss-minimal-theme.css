@@ -1,0 +1,154 @@
+/* VSS minimal design system — shared public, member, admin and login pages */
+:root,
+html[data-theme="dark"]{
+  color-scheme:light;
+  --bg-primary:#F7F8F7;
+  --bg-surface:#FFFFFF;
+  --bg-surface-hover:#F1F4F2;
+  --accent-primary:#58776D;
+  --accent-primary-hover:#45645A;
+  --accent-secondary:#6B7D86;
+  --text-primary:#263238;
+  --text-muted:#66747B;
+  --border-glass:#E3E9E6;
+  --paper:#F7F8F7;
+  --soft:#F1F4F2;
+  --card:#FFFFFF;
+  --ink:#263238;
+  --muted:#66747B;
+  --line:#E3E9E6;
+  --red:#58776D;
+  --red2:#45645A;
+  --navy:#263238;
+  --navy2:#45565E;
+  --gold:#8A9A91;
+  --shadow:none;
+  --radius:12px;
+}
+html{background:var(--paper)!important;scroll-behavior:smooth}
+body{
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,h5,h6,strong,b{color:var(--ink)}
+h1,h2,h3{font-weight:600!important;letter-spacing:-.025em!important}
+p,li,label,.muted,.sub,.lead,.description{color:var(--muted)}
+small,.eyebrow,.meta,.caption{color:var(--muted)}
+a{color:var(--accent-primary)}
+a:hover{color:var(--accent-primary-hover)}
+/* Reduce visual noise: content-led sections, quiet separators, no decorative cards. */
+.card,.panel,.stat,.value,.initiative,.team-card,.contact-line,.vc,.mc,.mem,.fb,
+.doc,.cal,.sig,.txt,.list,.pad,.quote,.portal-feed,.portal-card-panel,.portal-edit-panel,
+.info-card,.member-guide-panel,.student-stat,.quick-card,.resource-card,.feature-card,
+.alumni-gallery,.gallery-tile,.login-card,.login-box,.side,.portal-head,.member-hero{
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.card,.value,.initiative,.team-card,.vc,.mc,.mem,.fb,.doc,.cal,.sig,.txt,.list,.pad,.quote,
+.info-card,.resource-card,.feature-card,.portal-feed,.portal-card-panel,.portal-edit-panel{
+  border-radius:0!important;
+  border:0!important;
+  border-bottom:1px solid var(--border-glass)!important;
+  background:transparent!important;
+}
+.card,.value,.initiative,.team-card{padding:20px 0!important}
+.card:hover,.value:hover,.initiative:hover,.team-card:hover{transform:none!important;box-shadow:none!important}
+.panel,.portal-card-panel,.portal-edit-panel,.member-guide-panel{
+  background:transparent!important;border:0!important;border-top:1px solid var(--border-glass)!important;
+  border-radius:0!important;padding:22px 0!important;
+}
+.stat,.student-stat{background:transparent!important;border:0!important;border-bottom:1px solid var(--border-glass)!important;border-radius:0!important;padding:16px 0!important}
+button,.btn,[role=button]{
+  font-weight:500!important;box-shadow:none!important;text-shadow:none!important;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;
+}
+.btn.pri,.btn.primary,button.primary,.primary-btn{
+  background:var(--accent-primary)!important;color:#fff!important;border:1px solid var(--accent-primary)!important;
+  border-radius:7px!important;
+}
+.btn.pri:hover,.btn.primary:hover,button.primary:hover,.primary-btn:hover{
+  background:var(--accent-primary-hover)!important;
+}
+.btn.secondary,.btn.gold,.secondary-btn{
+  background:transparent!important;color:var(--ink)!important;border:1px solid var(--border-glass)!important;
+  border-radius:7px!important;
+}
+button:not(.btn),.btn{border-radius:7px}
+input,select,textarea{
+  color:var(--ink)!important;background:#fff!important;border:1px solid #D8E0DC!important;
+  border-radius:7px!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#7B8982!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid rgba(88,119,109,.24)!important;outline-offset:1px!important;border-color:var(--accent-primary)!important;
+}
+:focus-visible{outline:3px solid #58776D!important;outline-offset:3px!important}
+hr{border:0;border-top:1px solid var(--border-glass)}
+header.top,.top{
+  background:#FFFFFF!important;color:var(--ink)!important;border-bottom:1px solid var(--border-glass)!important;
+  box-shadow:none!important;
+}
+header.top a,.top a,.top .brand,.top .brand small{color:var(--ink)!important}
+footer{background:#F1F4F2!important;color:var(--muted)!important;border-top:1px solid var(--border-glass)!important}
+footer a{color:var(--ink)!important}
+.badge,.pill,.stamp,.tag,.status{
+  box-shadow:none!important;font-weight:500!important;
+}
+.table-wrap{border:1px solid var(--border-glass)!important;border-radius:8px!important;box-shadow:none!important}
+table{border-collapse:collapse}
+th{background:#EEF2F0!important;color:#3E5049!important;font-weight:600!important}
+td,th{border-color:var(--border-glass)!important}
+tr:hover td{background:#F7F9F8!important}
+.toast,.modal,.dropdown-menu{box-shadow:0 10px 28px rgba(31,48,41,.08)!important}
+::selection{background:rgba(88,119,109,.18);color:var(--ink)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#C8D2CC;border:2px solid var(--paper);border-radius:9px}
+/* Home page: one simple heading and an image-first, swipe-friendly slideshow. */
+.home-gallery{
+  padding:clamp(38px,5vw,64px) 0!important;
+  background:var(--paper)!important;
+}
+.home-gallery-heading{display:block!important;margin:0 0 18px!important}
+.home-gallery-heading .eyebrow,.home-gallery-heading p,.home-gallery-heading>a{display:none!important}
+.home-gallery-heading h2{margin:0!important;font-size:clamp(24px,3vw,34px)!important;font-weight:600!important}
+.home-gallery-slider{
+  max-width:1200px!important;margin:0 auto!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.home-gallery-stage{
+  min-height:clamp(230px,54vw,660px)!important;
+  background:#EEF1EF!important;border-radius:4px!important;overflow:hidden!important;
+  touch-action:pan-y pinch-zoom;
+}
+.home-gallery-slide{background:transparent!important}
+.home-gallery-slide img{
+  width:100%!important;height:clamp(230px,54vw,660px)!important;
+  object-fit:contain!important;background:transparent!important;
+}
+.home-gallery-slide figcaption{display:none!important}
+.home-gallery-controls{padding:12px 0 0!important;gap:10px!important}
+.home-gallery-controls>button{
+  width:36px!important;height:36px!important;background:transparent!important;
+  color:var(--ink)!important;border:1px solid var(--border-glass)!important;border-radius:50%!important;
+}
+.home-gallery-dots button{background:#C8D2CC!important}
+.home-gallery-dots button[aria-current=true]{background:var(--accent-primary)!important}
+.home-gallery-count{color:var(--muted)!important}
+@media(max-width:680px){
+  body{font-size:14px}
+  .home-gallery-stage,.home-gallery-slide img{min-height:220px!important;height:clamp(220px,66vw,440px)!important}
+  .home-gallery-heading h2{font-size:25px!important}
+}
+/* Keep images natural and uncropped in all gallery and member-photo contexts. */
+.alumni-photo img,.vss-family-gallery img,.vss-member-photo{
+  object-fit:contain!important;background:#EEF1EF!important;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
