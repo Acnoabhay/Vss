@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B1120">
+<meta name="theme-color" content="#F7F8F7">
 <title>VSS | Administration</title>
 <style>
 :root{--navy:var(--bg-primary);--navy2:var(--accent-secondary);--red:var(--accent-primary);--gold:var(--text-muted);--paper:var(--text-primary);--white:var(--accent-secondary);--ink:var(--bg-primary);--muted:var(--accent-secondary);--line:var(--text-primary);--green:var(--text-muted);--shadow:0 14px 38px var(--bg-primary)}
@@ -329,7 +329,7 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 <link rel="stylesheet" href="assets/vss-professional-portal.css?v=1">
 <link rel="stylesheet" href="assets/vss-member-admin-desktop.css?v=1">
 
-<link rel="stylesheet" href="assets/vss-minimal-theme.css?v=1">
+<link rel="stylesheet" href="assets/vss-minimal-theme.css?v=2">
 </head>
 <body class="vss-admin-page">
 <header class="top"><div class="brand">VSS ADMINISTRATION<small>VIDYARTHI SEVA SANGATHAN · CGIT RAIPUR</small></div><div style="display:flex;align-items:center"><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button><a href="index.html">← Main website</a></div></header>
@@ -803,7 +803,7 @@ $("refreshDeptAdmins")?.addEventListener("click",loadDepartmentAdmins);
 
 </script>
 <script>
-(()=>{const root=document.documentElement,key='vss-theme';const saved=localStorage.getItem(key);if(saved)root.dataset.theme=saved;const b=document.getElementById('themeToggle');const paint=()=>b.textContent=root.dataset.theme==='dark'?'☀':'☾';paint();b.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem(key,root.dataset.theme);paint();});})();
+(()=>{const root=document.documentElement,key='vss-theme';root.dataset.theme='light';try{localStorage.removeItem(key);}catch(e){}const b=document.getElementById('themeToggle');if(b)b.textContent='☾';})();
 </script><script src="assets/vss-help-chatbot.js"></script>
 <script src="assets/vss-portal-enhancements.js?v=1"></script>
 </body></html>
