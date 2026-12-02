@@ -363,3 +363,95 @@ img,video,canvas,svg{max-width:100%}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .vss-public-page .reveal{opacity:1!important;transform:none!important}
 }
+
+
+/* Final VSS premium pass — Tabler-inspired finishing details */
+:where(body.vss-public-page,body.vss-login-page,body.vss-member-page,body.vss-admin-page){
+  --vss-ease:cubic-bezier(.2,.75,.25,1);
+}
+.vss-public-page :where(a,button,.btn,.quick-card,.card,.value,.initiative,.team-card,.alumni-photo),
+.vss-login-page :where(a,button,.card),
+.vss-member-page :where(a,button,.panel,.portal-feed,.portal-feed-item,.member-nav a),
+.vss-admin-page :where(a,button,.stat,.panel,.item,.nav button,.quick a,.quick button){
+  transition:color .2s ease,background-color .2s ease,border-color .2s ease,
+    box-shadow .25s var(--vss-ease),transform .25s var(--vss-ease),opacity .2s ease;
+}
+.vss-public-page .hero{isolation:isolate}
+.vss-public-page .hero-grid{position:relative;z-index:1}
+.vss-public-page .section-head{align-items:flex-end}
+.vss-public-page .quick-card{min-width:0}
+.vss-public-page .home-gallery-stage{display:grid;place-items:center}
+.vss-public-page .alumni-photo img,
+.vss-public-page .vss-family-gallery img,
+.vss-admin-page .gallery-admin-previews img,
+.vss-admin-page .member-avatar{
+  object-fit:contain!important;
+}
+.vss-admin-page .shell{
+  grid-template-columns:238px minmax(0,1fr);
+  gap:22px;
+}
+.vss-admin-page .main{min-width:0}
+.vss-admin-page .side .nav button{justify-content:flex-start;gap:9px}
+.vss-admin-page .stats .stat{min-width:0}
+.vss-admin-page .panel{min-width:0;overflow-wrap:anywhere}
+.vss-admin-page .table-wrap{
+  max-width:100%;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#c7d3e0 #f5f7fb;
+}
+.vss-admin-page table{font-variant-numeric:tabular-nums}
+.vss-admin-page th{position:sticky;top:0;z-index:1}
+.vss-admin-page input,.vss-admin-page select,.vss-admin-page textarea,
+.vss-member-page input,.vss-member-page select,.vss-member-page textarea{
+  max-width:100%;min-width:0;
+}
+.vss-member-page .member-nav{
+  position:sticky;top:76px;z-index:20;
+  padding:10px 0;background:rgba(245,247,251,.94);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.vss-member-page .portal-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.vss-member-page .student-summary{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.vss-login-page .choices .card{position:relative;isolation:isolate;overflow:hidden}
+.vss-login-page .choices .card:after{
+  content:"";position:absolute;z-index:-1;right:-72px;bottom:-88px;width:190px;height:190px;
+  border-radius:50%;background:radial-gradient(circle,rgba(32,107,196,.10),transparent 70%);
+  transition:transform .45s var(--vss-ease);
+}
+.vss-login-page .choices .card:hover:after{transform:scale(1.2)}
+@keyframes vssPageEnter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.vss-login-page main,.vss-member-page main,.vss-admin-page .shell{
+  animation:vssPageEnter .48s var(--vss-ease) both;
+}
+.vss-admin-page .tab:not(.hidden){animation:vssTabIn .24s ease both}
+.vss-admin-page .nav button:focus-visible,
+.vss-member-page .member-nav a:focus-visible{
+  outline:3px solid rgba(32,107,196,.28)!important;outline-offset:2px!important;
+}
+@media(max-width:1050px){
+  .vss-admin-page .shell{grid-template-columns:1fr}
+  .vss-admin-page .side{position:static;max-height:none}
+  .vss-admin-page .nav{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px}
+  .vss-admin-page .nav button{flex:0 0 auto;width:auto;white-space:nowrap}
+}
+@media(max-width:760px){
+  .vss-member-page .member-nav{top:62px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}
+  .vss-member-page .member-nav a{flex:0 0 auto}
+  .vss-admin-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vss-admin-page .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vss-admin-page .page-head{gap:12px}
+}
+@media(max-width:480px){
+  .vss-admin-page .shell{width:calc(100% - 20px)}
+  .vss-admin-page .stats{gap:8px}
+  .vss-admin-page .stat strong{font-size:21px}
+  .vss-admin-page .quick{grid-template-columns:1fr}
+  .vss-member-page .portal-head{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  .vss-login-page main,.vss-member-page main,.vss-admin-page .shell{animation:none!important}
+  .vss-login-page .choices .card:after{transition:none!important}
+}
