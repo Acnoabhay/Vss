@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { Script } from "node:vm";
 import { join, resolve, dirname } from "node:path";
 
 const root = process.cwd();
@@ -16,6 +17,13 @@ for (const page of pages) {
     /service_role\.[A-Za-z0-9_-]{20,}/i,
   ];
   for (const pattern of secretPatterns) if (pattern.test(html)) errors.push(`Possible server secret in ${page}: ${pattern}`);
+  for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
+    if (/\\bsrc\\s*=/i.test(match[1])) continue;
+    const type = (match[1].match(/\\btype\\s*=\\s*["']([^"']+)["']/i) || [])[1] || "text/javascript";
+    if (!/^(?:text|application)\\/(?:javascript|ecmascript|x-javascript)$/i.test(type)) continue;
+    try { new Script(match[2], { filename: page + " inline script" }); }
+    catch (error) { errors.push(`JavaScript syntax error in ${page}: ${error.message}`); }
+  }
   for (const match of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
     const raw = match[1].trim();
     if (!raw || /^(?:#|https?:|mailto:|tel:|javascript:|data:|blob:|\/\/)/i.test(raw)) continue;
