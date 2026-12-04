@@ -1,28 +1,32 @@
 # VSS — Vidyarthi Seva Sangathan
 
-Official VSS community website.
+Independent student-led VSS community website and member platform.
 
-## GitHub Pages deployment
-The site is deployed from the `main` branch using the GitHub Actions workflow in `.github/workflows/deploy.yml`.
+## Website and deployment
 
-If Pages is not enabled yet, open **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**, and save. The workflow will then publish the site.
+The public website is deployed to GitHub Pages from `main` using GitHub Actions. The Pages artifact contains only the public HTML pages and `assets/`; Supabase SQL, Edge Function source and internal setup documentation are not published as website files.
 
-The website retains the original VSS content and functionality, with a refreshed navy/blue/gold visual theme, glass transparency, motion effects, and the VSS Community group photo in the hero section.
+- Public website: [VSS Community](https://acnoabhay.github.io/Vss/)
+- Member portal: [membership.html](https://acnoabhay.github.io/Vss/membership.html)
+- Admin portal: [admin.html](https://acnoabhay.github.io/Vss/admin.html)
 
+The existing visual system, VSS identity, content, member registration, digital ID cards, QR verification, notices, events, gallery and admin workflows remain part of the site.
 
-## VSS Admin Panel and Student Dashboard
+## Supabase setup
 
-The Admin Panel is available at `admin.html`. Members can access the student dashboard through **Membership** by entering their VSS ID and registered email (no OTP).
+For a new Supabase project, run `supabase/schema.sql` first. For an existing installation, do not rerun the base schema blindly: follow the migration order in [supabase/MIGRATION-ORDER.md](supabase/MIGRATION-ORDER.md).
 
-For an existing Supabase project, run the complete SQL migration in `supabase/dashboard-admin-migration.sql` once in the Supabase SQL Editor. For a new project, run `supabase/schema.sql`.
+The browser uses only the Supabase publishable/anon key. Never put a service-role/secret key, JWT signing secret, Resend key or OTP pepper in HTML, JavaScript served to visitors, GitHub Pages artifacts or public commits.
 
-The migration creates the announcements and events tables, enables public read access only for published content, and allows the authorised VSS administrator account to manage content and correct member details. Keep the Supabase service-role key private; the website uses only the public anon key.
+## Member portal verification
 
+Existing members now verify access with a one-time code sent to the email address registered to their VSS ID. The code expires after five minutes; a successful verification creates a short-lived member session for profile updates and Core Member card actions. Membership category is controlled by VSS administration and cannot be self-upgraded through the member profile form.
 
-## Core-member premium gold ID cards
+The OTP Edge Function requires the secrets documented in [supabase/SETUP.md](supabase/SETUP.md). The hardening migration revokes the older ID-plus-email member RPCs after the updated portal is deployed.
 
-Run `supabase/core-member-premium-cards.sql` once in the Supabase Dashboard SQL Editor. This creates the private request workflow and admin-only approval functions. Only records categorised as **Core Member**, **Core Team**, or **Organizing Committee** can request a premium card. Requests remain pending until the configured VSS administrator approves them. The gold card is shown only after approval.
+## Security and release checks
 
-## VSS Help Assistant
-
-The floating VSS Help Assistant is a curated, on-site FAQ and navigation helper. It can direct visitors to VSS pages and explain common membership, ID-card, events and contact workflows. It does not send chat messages to an external AI service.
+- Apply [the member portal hardening migration](supabase/SECURITY-HARDENING-MIGRATION.sql) after the prerequisite migrations.
+- Deploy the updated `vss-member-otp` Edge Function.
+- GitHub Actions runs a local-reference and secret-leak check before Pages deployment.
+- Review [the release checklist](supabase/RELEASE-CHECKLIST.md) after any Supabase or admin permission change.
