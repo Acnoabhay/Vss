@@ -26,7 +26,7 @@ The OTP Edge Function requires the secrets documented in [supabase/SETUP.md](sup
 
 ## Security and release checks
 
-- Apply [the member portal hardening migration](supabase/SECURITY-HARDENING-MIGRATION.sql) after the prerequisite migrations.
+- Apply [the additive OTP session preparation](supabase/OTP-SESSION-PREPARE.sql), deploy the updated Edge Function and website, then apply [the final member portal hardening migration](supabase/SECURITY-HARDENING-MIGRATION.sql).
 - Deploy the updated `vss-member-otp` Edge Function.
 - GitHub Actions runs a local-reference and secret-leak check before Pages deployment.
 - Review [the release checklist](supabase/RELEASE-CHECKLIST.md) after any Supabase or admin permission change.
