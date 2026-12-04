@@ -12,7 +12,7 @@
 
 ## Existing Supabase project
 
-Do not rerun `schema.sql` as a routine update. Back up the database, compare the current schema, then apply the ordered migrations in [MIGRATION-ORDER.md](MIGRATION-ORDER.md). The security hardening migration must be applied only after the updated member portal and Edge Function are deployed, so that the old member RPCs are no longer needed by the live page.
+Do not rerun `schema.sql` as a routine update. Back up the database, compare the current schema, then apply the ordered migrations in [MIGRATION-ORDER.md](MIGRATION-ORDER.md). Apply OTP-SESSION-PREPARE.sql first so the Edge Function's session columns exist. Then configure secrets and deploy vss-member-otp. Deploy the updated website next. Only after the updated page is live should you apply SECURITY-HARDENING-MIGRATION.sql; that final step revokes the old member RPCs.
 
 ## Member email OTP configuration
 
