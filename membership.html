@@ -739,14 +739,8 @@ $('updateMemberForm').addEventListener('submit',async e=>{
    if(uploadError)throw uploadError;
    photoUrl=db.storage.from('vss-member-photos').getPublicUrl(path).data.publicUrl;
   }
-  const payload={
-   p_membership_no:member.membership_no,p_email:member.email,
-   p_full_name:$('updateFullName').value.trim(),p_branch:$('updateBranch').value.trim(),
-   p_semester:$('updateSemester').value,p_phone:$('updatePhone').value.trim(),
-   p_category:$('updateCategory').value,p_photo_url:photoUrl
-  };
-  const {data,error}=await db.rpc('vss_update_member_card',payload);if(error)throw error;
-  const updated=Array.isArray(data)?data[0]:data;
+  const updateResult=await vssOtp('update',{membership_no:member.membership_no,session_token:member.session_token,full_name:$('updateFullName').value.trim(),branch:$('updateBranch').value.trim(),semester:$('updateSemester').value,phone:$('updatePhone').value.trim(),photo_url:photoUrl});
+   const updated=updateResult.member;
   if(!updated||!updated.membership_no)throw new Error('The update was not confirmed. Please try again.');
   member.photo_url=updated.photo_url||photoUrl;
   $('accessCardPhoto').src=member.photo_url;
