@@ -16,5 +16,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate required pages, local assets and frontend secrets
+      - name: Validate required pages, local assets, inline JavaScript and frontend secrets
         run: node scripts/check-vss.mjs
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+      - name: Type-check member OTP Edge Function
+        run: deno check supabase/functions/vss-member-otp/index.ts
