@@ -14,7 +14,9 @@ This guide separates a fresh installation from an existing project. Back up the 
 8. `event-gallery-migration.sql` and `homepage-gallery-migration.sql` — gallery/event additions.
 9. `public-bulletin-access-migration.sql` — public bulletin read access.
 10. `core-member-premium-cards.sql` — premium card request and admin review workflow.
-11. Deploy the updated `vss-member-otp` Edge Function, then run `SECURITY-HARDENING-MIGRATION.sql`.
+11. `OTP-SESSION-PREPARE.sql` — add the OTP session fields before deploying the new Edge Function; this is additive and keeps the old page working.
+12. Deploy the updated `vss-member-otp` Edge Function, configure its secrets, and deploy the updated member page.
+13. After the new member page is live and smoke-tested, run `SECURITY-HARDENING-MIGRATION.sql` to revoke legacy ID-plus-email RPC access.
 
 Some SQL files were authored at different points in the project and may repeat definitions already present in `schema.sql`. Review the file against the target database before running it; do not blindly rerun destructive or non-idempotent statements. The order above is a dependency guide, not a claim that every file is required for every project.
 
@@ -23,7 +25,8 @@ Some SQL files were authored at different points in the project and may repeat d
 - Identify which migrations have already been applied; do not rerun the full sequence.
 - Take a database backup/export.
 - Apply only missing migrations, respecting dependencies such as `is_blocked` being added before premium-card logic.
-- Deploy the new member page and Edge Function before applying the security hardening migration.
+- Apply OTP-SESSION-PREPARE.sql before deploying the new Edge Function.
+- Deploy the Edge Function, then the updated member page, and only then apply SECURITY-HARDENING-MIGRATION.sql.
 - Run the release checklist and verify registration, member OTP, profile updates, admin login, permissions, notices, events and premium card approval.
 
 ## Files
@@ -40,4 +43,5 @@ Some SQL files were authored at different points in the project and may repeat d
 - `homepage-gallery-migration.sql`
 - `public-bulletin-access-migration.sql`
 - `core-member-premium-cards.sql`
+- `OTP-SESSION-PREPARE.sql`
 - `SECURITY-HARDENING-MIGRATION.sql`
