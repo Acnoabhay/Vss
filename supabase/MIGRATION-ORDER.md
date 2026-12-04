@@ -1,0 +1,47 @@
+# Supabase migration order
+
+This guide separates a fresh installation from an existing project. Back up the project before applying SQL changes and run each file in the Supabase SQL Editor in the order shown.
+
+## Fresh installation
+
+1. `schema.sql` — member table, sequence, registration RPC, photo bucket, base member portal and notices/events foundation.
+2. `dashboard-admin-migration.sql` — admin dashboard tables and policies (if not already included in the current base schema).
+3. `user-management-migration.sql` — blocked-member flag, member limit and admin member operations.
+4. `departmental-admin-migration.sql` — departmental admin roles and RPCs.
+5. `departmental-admin-profiles-migration.sql` and `departmental-admin-designation-migration.sql` — departmental profile/designation additions.
+6. `departmental-admin-rpc-permissions.sql` — departmental RPC permission enforcement.
+7. `admin-permission-management-migration.sql` — granular permission catalogue and grants.
+8. `event-gallery-migration.sql` and `homepage-gallery-migration.sql` — gallery/event additions.
+9. `public-bulletin-access-migration.sql` — public bulletin read access.
+10. `core-member-premium-cards.sql` — premium card request and admin review workflow.
+11. `OTP-SESSION-PREPARE.sql` — add the OTP session fields before deploying the new Edge Function; this is additive and keeps the old page working.
+12. Deploy the updated `vss-member-otp` Edge Function, configure its secrets, and deploy the updated member page.
+13. After the new member page is live and smoke-tested, run `SECURITY-HARDENING-MIGRATION.sql` to revoke legacy ID-plus-email RPC access.
+
+Some SQL files were authored at different points in the project and may repeat definitions already present in `schema.sql`. Review the file against the target database before running it; do not blindly rerun destructive or non-idempotent statements. The order above is a dependency guide, not a claim that every file is required for every project.
+
+## Existing installation
+
+- Identify which migrations have already been applied; do not rerun the full sequence.
+- Take a database backup/export.
+- Apply only missing migrations, respecting dependencies such as `is_blocked` being added before premium-card logic.
+- Apply OTP-SESSION-PREPARE.sql before deploying the new Edge Function.
+- Deploy the Edge Function, then the updated member page, and only then apply SECURITY-HARDENING-MIGRATION.sql.
+- Run the release checklist and verify registration, member OTP, profile updates, admin login, permissions, notices, events and premium card approval.
+
+## Files
+
+- `schema.sql`
+- `dashboard-admin-migration.sql`
+- `user-management-migration.sql`
+- `departmental-admin-migration.sql`
+- `departmental-admin-profiles-migration.sql`
+- `departmental-admin-designation-migration.sql`
+- `departmental-admin-rpc-permissions.sql`
+- `admin-permission-management-migration.sql`
+- `event-gallery-migration.sql`
+- `homepage-gallery-migration.sql`
+- `public-bulletin-access-migration.sql`
+- `core-member-premium-cards.sql`
+- `OTP-SESSION-PREPARE.sql`
+- `SECURITY-HARDENING-MIGRATION.sql`

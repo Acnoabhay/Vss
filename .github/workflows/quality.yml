@@ -1,0 +1,24 @@
+name: VSS quality checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate required pages, local assets, inline JavaScript and frontend secrets
+        run: node scripts/check-vss.mjs
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+      - name: Type-check member OTP Edge Function
+        run: deno check supabase/functions/vss-member-otp/index.ts

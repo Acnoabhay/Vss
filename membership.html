@@ -400,7 +400,7 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 
 <section class="panel" id="memberAccessPanel"><h2>VSS Member Login</h2><p class="hint">Enter your VSS membership number and the email address registered with it to access your digital ID card and member dashboard.</p>
 <form id="accessRequestForm"><div class="field"><label for="accessMembershipNo">VSS Membership ID *</label><input id="accessMembershipNo" required maxlength="8" placeholder="e.g. VSS00001" autocomplete="off"></div><div class="field"><label for="accessEmail">Registered email address *</label><input id="accessEmail" type="email" required maxlength="254" placeholder="Your registered email" autocomplete="email"></div><button class="primary" id="getExistingIdBtn" style="width:100%">Login to VSS</button></form>
-<div class="msg" id="accessMsg" role="status" aria-live="polite"></div><div class="registration-invite"><p>Do not have a VSS account yet?</p><button type="button" class="secondary" id="showRegistrationBtn">Become a VSS Member · New Registration</button></div>
+<div class="msg" id="accessMsg" role="status" aria-live="polite"></div><div id="accessOtpPanel" class="hidden"><div class="field"><label for="accessOtpInput">Email verification code *</label><input id="accessOtpInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code"></div><button class="primary" id="verifyMemberOtpBtn" type="button" style="width:100%">Verify and open portal</button><button class="secondary" id="resendMemberOtpBtn" type="button" style="width:100%;margin-top:8px">Use another email / resend code</button></div><div class="registration-invite"><p>Do not have a VSS account yet?</p><button type="button" class="secondary" id="showRegistrationBtn">Become a VSS Member · New Registration</button></div>
 <div id="accessResult" class="hidden"><div class="id-card-flip-wrap"><div class="id-card-flip" id="accessCardFlip"><div class="id-card-face id-card-front"><div class="idcard" id="accessIdCard"><div class="cardhead"><div><strong>VSS COMMUNITY</strong><small>VIDYARTHI SEVA SANGATHAN</small></div><span class="stamp">MEMBER</span></div><div class="person"><img class="avatar" id="accessCardPhoto" alt="Member photo"><div><h3 id="accessCardName"></h3><p id="accessCardCategory"></p><p id="accessCardBranch"></p><p id="accessCardSemester"></p><div class="number" id="accessCardNo"></div></div></div><div class="cardfoot"><div>CGIT RAIPUR<br>Digital membership card</div><div id="accessQrCode" class="qr"></div></div></div></div><div class="id-card-face id-card-back"><div class="idcard idcard-back"><div class="back-mark">VSS</div><h3>WE ARE A FAMILY</h3><p>By the students, for the students.</p><div class="back-code">VSS · COMMUNITY CODE<br><strong>VSS-FAMILY-TOGETHER</strong></div><p class="back-note">Together we serve, support and grow.</p><small>Vidyarthi Seva Sangathan · Independent student community</small></div></div></div></div><button type="button" class="secondary flip-card-btn" data-flip="accessCardFlip">↻ Flip card · View back</button>
 <div class="actions"><button class="primary" id="accessPngBtn" type="button">Download ID · PNG</button><button class="secondary" id="accessJpegBtn" type="button">Download ID · JPEG</button><button class="secondary" id="accessPrintBtn" type="button">Preview Premium PDF</button></div>
 <div id="memberPortalView" class="hidden">
@@ -566,59 +566,53 @@ function prepareMemberPdf(name,category,branch,semester,membershipNo,photoUrl){
 window.addEventListener('afterprint',()=>{document.body.classList.remove('printing','gold-pdf-mode');$('printDocument').innerHTML=memberPdfTemplate;activePdfMode='member';});
 
 
-// Existing-member retrieval: membership number + registered email match; no email OTP.
+// Existing-member access requires a short-lived email OTP session.
+const VSS_OTP_ENDPOINT=SUPABASE_URL+'/functions/v1/vss-member-otp';
+async function vssOtp(action,payload){
+ const r=await fetch(VSS_OTP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({action,...payload})});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Verification failed.');return d;
+}
+function openVerifiedMember(member,email,token){
+ $('accessCardPhoto').crossOrigin='anonymous';$('accessCardPhoto').src=member.photo_url||'';
+ $('accessCardName').textContent=member.full_name;$('accessCardCategory').textContent=member.membership_category;
+ $('accessCardBranch').textContent=member.branch;$('accessCardSemester').textContent=member.semester;$('accessCardNo').textContent=member.membership_no;
+ $('accessQrCode').innerHTML='';new QRCode($('accessQrCode'),{text:vssVerificationUrl(member.membership_no),width:70,height:70,colorDark:'#17191d',colorLight:'#ffffff'});
+ $('accessResult').classList.remove('hidden');$('memberAccessPanel').classList.add('portal-open');
+ $('memberAccessPanel').querySelector('h2').textContent='VSS Member Portal';
+ document.querySelector('.intro h1').textContent='VSS Member Portal';
+ document.querySelector('.intro p').textContent='View your VSS digital ID, manage your membership details, and keep your profile up to date.';
+ $('accessRequestForm').classList.add('hidden');$('accessOtpPanel').classList.add('hidden');$('accessMsg').textContent='';
+ document.querySelector('.layout').classList.add('portal-active');$('portalWelcomeName').textContent=member.full_name||'Member';
+ $('updateFullName').value=member.full_name||'';$('updateBranch').value=member.branch||'';$('updateSemester').value=member.semester||'';
+ $('updatePhone').value=member.phone||'';$('updateCategory').value=member.membership_category||'Student Member';$('updateCategory').disabled=true;
+ $('memberPortalView').classList.remove('hidden');showPortalWelcome(member.full_name||'Member');
+ window.vssCurrentMember={membership_no:member.membership_no,email,photo_url:member.photo_url||'',session_token:token,full_name:member.full_name};
+ $('studentSummaryId').textContent=member.membership_no||'—';$('studentSummaryCategory').textContent=member.membership_category||'—';
+ loadStudentDashboardContent();if(window.vssMemberFeedTimer)clearInterval(window.vssMemberFeedTimer);
+ window.vssMemberFeedTimer=window.setInterval(()=>{if(document.visibilityState==='visible'&&!$('memberPortalView').classList.contains('hidden'))loadStudentDashboardContent();},60000);
+ const cp=$('memberPortalView').querySelector('.portal-card-panel'),preview=$('accessIdCard').closest('.id-card-flip-wrap');if(preview)cp.appendChild(preview);
+ const flip=$('accessResult').querySelector('[data-flip="accessCardFlip"]');if(flip)cp.appendChild(flip);
+ const actions=$('accessResult').querySelector('.actions');if(actions)cp.appendChild(actions);
+ cp.classList.add('has-member-card');$('accessResult').querySelector('.portal-grid').classList.remove('hidden');
+ loadCorePremiumCard(window.vssCurrentMember);
+ try{sessionStorage.setItem('vss-member-session',JSON.stringify({membership_no:member.membership_no,email,full_name:member.full_name,photo_url:member.photo_url||'',membership_category:member.membership_category||'Member'}));}catch(e){}
+ $('accessResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
 $('accessRequestForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('getExistingIdBtn'),msg=$('accessMsg');
- const membershipNo=$('accessMembershipNo').value.trim().toUpperCase(),email=$('accessEmail').value.trim().toLowerCase();
- btn.disabled=true;btn.textContent='Finding your ID…';msg.textContent='Checking your membership details…';
- $('accessResult').classList.add('hidden');
- try{
-  const {data,error}=await db.rpc('vss_get_member_card_by_number',{p_membership_no:membershipNo,p_email:email});
-  if(error)throw error;
-  const member=Array.isArray(data)?data[0]:data;
-  if(!member||!member.membership_no)throw new Error('No matching VSS ID was found. Check your membership number and registered email.');
-  $('accessCardPhoto').crossOrigin='anonymous';$('accessCardPhoto').src=member.photo_url||'';
-  $('accessCardName').textContent=member.full_name;$('accessCardCategory').textContent=member.membership_category;
-  $('accessCardBranch').textContent=member.branch;$('accessCardSemester').textContent=member.semester;$('accessCardNo').textContent=member.membership_no;
-  $('accessQrCode').innerHTML='';new QRCode($('accessQrCode'),{text:vssVerificationUrl(member.membership_no),width:70,height:70,colorDark:'#17191d',colorLight:'#ffffff'});
-  $('accessResult').classList.remove('hidden');
-  $('memberAccessPanel').classList.add('portal-open');
-  $('memberAccessPanel').querySelector('h2').textContent='VSS Member Portal';
-  document.querySelector('.intro h1').textContent='VSS Member Portal';
-  document.querySelector('.intro p').textContent='View your VSS digital ID, manage your membership details, and keep your profile up to date.';
-  $('accessRequestForm').classList.add('hidden');
-  msg.textContent='';
-  document.querySelector('.layout').classList.add('portal-active');
-  $('portalWelcomeName').textContent=member.full_name||'Member';
-  $('updateFullName').value=member.full_name||'';
-  $('updateBranch').value=member.branch||'';
-  $('updateSemester').value=member.semester||'';
-  $('updatePhone').value=member.phone||'';
-  $('updateCategory').value=member.membership_category||'Student Member';
-  $('memberPortalView').classList.remove('hidden');
-  showPortalWelcome(member.full_name||'Member');
-  loadCorePremiumCard(member);
-  $('studentSummaryId').textContent=member.membership_no||'—';
-  $('studentSummaryCategory').textContent=member.membership_category||'—';
-  loadStudentDashboardContent();
-  // Refresh published notices and events while the member portal is open.
-  if(window.vssMemberFeedTimer)clearInterval(window.vssMemberFeedTimer);
-  window.vssMemberFeedTimer=window.setInterval(()=>{if(document.visibilityState==="visible"&&!$('memberPortalView').classList.contains('hidden'))loadStudentDashboardContent();},60000);
-  const cardPanel=$('memberPortalView').querySelector('.portal-card-panel');
-  const cardPreview=$('accessIdCard').closest('.id-card-flip-wrap');
-  if(cardPreview)cardPanel.appendChild(cardPreview);
-  const cardFlipButton=$('accessResult').querySelector('[data-flip="accessCardFlip"]');
-  if(cardFlipButton)cardPanel.appendChild(cardFlipButton);
-  const cardActions=$('accessResult').querySelector('.actions');
-  if(cardActions)cardPanel.appendChild(cardActions);
-  cardPanel.classList.add('has-member-card');
-  $('accessResult').querySelector('.portal-grid').classList.remove('hidden');
-  window.vssCurrentMember={membership_no:member.membership_no,email,photo_url:member.photo_url||''};
-  try{sessionStorage.setItem('vss-member-session',JSON.stringify({membership_no:member.membership_no,email,full_name:member.full_name,photo_url:member.photo_url||'',membership_category:member.membership_category||'Member'}));}catch(e){}
-  $('accessResult').scrollIntoView({behavior:'smooth',block:'start'});
- }catch(err){msg.textContent=err.message||'Could not retrieve your VSS ID. Please try again.';}
- finally{btn.disabled=false;btn.textContent='Login to VSS';}
+ e.preventDefault();const b=$('getExistingIdBtn'),msg=$('accessMsg'),membership_no=$('accessMembershipNo').value.trim().toUpperCase(),email=$('accessEmail').value.trim().toLowerCase();
+ b.disabled=true;b.textContent='Sending code…';msg.textContent='Checking your VSS ID and sending a verification code…';
+ try{await vssOtp('request',{membership_no,email});$('accessOtpPanel').classList.remove('hidden');$('accessRequestForm').classList.add('hidden');$('accessOtpInput').focus();msg.textContent='A 6-digit code has been sent to your registered email. It expires in 5 minutes.';}
+ catch(err){msg.textContent=err.message||'Could not send verification code.';}
+ finally{b.disabled=false;b.textContent='Send verification code';}
 });
+$('verifyMemberOtpBtn').addEventListener('click',async()=>{
+ const b=$('verifyMemberOtpBtn'),msg=$('accessMsg'),membership_no=$('accessMembershipNo').value.trim().toUpperCase(),email=$('accessEmail').value.trim().toLowerCase(),otp=$('accessOtpInput').value.trim();
+ b.disabled=true;b.textContent='Verifying…';msg.textContent='Verifying your email code…';
+ try{const d=await vssOtp('verify',{membership_no,email,otp});if(!d.member||!d.session_token)throw new Error('No secure session was issued. Request a new code.');openVerifiedMember(d.member,email,d.session_token);}
+ catch(err){msg.textContent=err.message||'Could not verify the code.';}
+ finally{b.disabled=false;b.textContent='Verify and open portal';}
+});
+$('resendMemberOtpBtn').addEventListener('click',()=>{$('accessOtpPanel').classList.add('hidden');$('accessRequestForm').classList.remove('hidden');$('accessOtpInput').value='';$('accessMsg').textContent='Enter your details to request another code.';});
 async function renderClearIdCard(element,format,scale=4){
  // html2canvas can capture a washed-out layer when the card remains inside the
  // preview's preserve-3d/backface-hidden flip stack. Rasterize an isolated clone.
@@ -745,14 +739,8 @@ $('updateMemberForm').addEventListener('submit',async e=>{
    if(uploadError)throw uploadError;
    photoUrl=db.storage.from('vss-member-photos').getPublicUrl(path).data.publicUrl;
   }
-  const payload={
-   p_membership_no:member.membership_no,p_email:member.email,
-   p_full_name:$('updateFullName').value.trim(),p_branch:$('updateBranch').value.trim(),
-   p_semester:$('updateSemester').value,p_phone:$('updatePhone').value.trim(),
-   p_category:$('updateCategory').value,p_photo_url:photoUrl
-  };
-  const {data,error}=await db.rpc('vss_update_member_card',payload);if(error)throw error;
-  const updated=Array.isArray(data)?data[0]:data;
+  const updateResult=await vssOtp('update',{membership_no:member.membership_no,session_token:member.session_token,full_name:$('updateFullName').value.trim(),branch:$('updateBranch').value.trim(),semester:$('updateSemester').value,phone:$('updatePhone').value.trim(),photo_url:photoUrl});
+   const updated=updateResult.member;
   if(!updated||!updated.membership_no)throw new Error('The update was not confirmed. Please try again.');
   member.photo_url=updated.photo_url||photoUrl;
   $('accessCardPhoto').src=member.photo_url;
@@ -767,53 +755,17 @@ $('updateMemberForm').addEventListener('submit',async e=>{
 
 
 async function loadCorePremiumCard(member){
- const panel=$('coreCardRequestPanel');if(!panel)return;
- const roleInput=$('coreRequestedRole'),status=$('coreCardRequestStatus'),gold=$('premiumGoldCardArea');
- if(!member?.membership_no||!member?.email){status.textContent='Sign in with your registered email to check Core Member status.';return;}
- status.textContent='Checking Core Member approval…';
- gold.classList.add('hidden');
- try{
-  const {data,error}=await db.rpc('vss_core_card_status',{p_membership_no:member.membership_no,p_email:member.email});
-  if(error)throw error;
-  const row=Array.isArray(data)?data[0]:data;
+ const panel=$('coreCardRequestPanel');if(!panel)return;const role=$('coreRequestedRole'),status=$('coreCardRequestStatus'),gold=$('premiumGoldCardArea');
+ if(!member?.session_token){status.textContent='Verify your registered email to check Core Member status.';return;}
+ status.textContent='Checking Core Member approval…';gold.classList.add('hidden');
+ try{const d=await vssOtp('core-status',{membership_no:member.membership_no,session_token:member.session_token}),row=d.request;
   if(!row){status.textContent='No premium-card request found yet. Submit your core role for admin approval.';return;}
-  if(roleInput)roleInput.value=row.requested_role||'';
-  if(row.status==='approved'){
-   const {data:cardData,error:cardError}=await db.rpc('vss_core_card_get',{p_membership_no:member.membership_no,p_email:member.email});
-   if(cardError)throw cardError;
-   const card=Array.isArray(cardData)?cardData[0]:cardData;
-   if(!card){status.textContent='Your request is approved, but card details could not be returned. Ask VSS admin to review this ID.';return;}
-   $('goldMemberName').textContent=card.full_name||member.full_name||'Core Member';
-   $('goldMemberRole').textContent=card.approved_role||'CORE MEMBER';
-   $('goldMemberBranch').textContent=[card.branch,card.semester].filter(Boolean).join(' · ');
-   $('goldMemberId').textContent='VSS CORE ID · '+(card.membership_no||member.membership_no);
-   $('goldMemberPhoto').src=card.photo_url||member.photo_url||'';
-   $('goldCardFlip')?.classList.remove('is-flipped');
-   const flip=$('coreCardRequestPanel').querySelector('[data-flip="goldCardFlip"]');
-   if(flip)flip.textContent='↻ Flip card · View back';
-   gold.classList.remove('hidden');
-   $('coreCardRequestForm').classList.add('hidden');
-   status.textContent='Approved · Your premium golden ID card is ready.';
-  }else if(row.status==='pending')status.textContent='Pending approval · Your request is with VSS administration.';
-  else status.textContent='Your previous request was not approved. You may update your role and submit again.';
- }catch(err){
-  const detail=err?.message||err?.details||'Unknown database error';
-  status.textContent='Could not load your premium card: '+detail;
-  console.warn('Core card status:',err);
- }
+  if(role)role.value=row.requested_role||'';
+  if(row.status==='approved'&&d.card){const card=d.card;$('goldMemberName').textContent=card.full_name||member.full_name||'Core Member';$('goldMemberRole').textContent=card.approved_role||'CORE MEMBER';$('goldMemberBranch').textContent=[card.branch,card.semester].filter(Boolean).join(' · ');$('goldMemberId').textContent='VSS CORE ID · '+(card.membership_no||member.membership_no);$('goldMemberPhoto').src=card.photo_url||member.photo_url||'';$('goldCardFlip')?.classList.remove('is-flipped');const f=panel.querySelector('[data-flip="goldCardFlip"]');if(f)f.textContent='↻ Flip card · View back';gold.classList.remove('hidden');$('coreCardRequestForm').classList.add('hidden');status.textContent='Approved · Your premium golden ID card is ready.';}
+  else if(row.status==='pending')status.textContent='Pending approval · Your request is with VSS administration.';else status.textContent='Your previous request was not approved. You may update your role and submit again.';
+ }catch(err){status.textContent='Could not load your premium card: '+(err.message||'Unknown error');}
 }
-$('coreCardRequestForm')?.addEventListener('submit',async e=>{
- e.preventDefault();
- const member=window.vssCurrentMember;if(!member?.membership_no||!member?.email){$('coreCardRequestStatus').textContent='Please sign in to your VSS member portal first.';return;}
- const btn=$('coreCardRequestBtn');btn.disabled=true;btn.textContent='Submitting…';
- try{
-  const {data,error}=await db.rpc('vss_core_card_request',{p_membership_no:member.membership_no,p_email:member.email,p_requested_role:$('coreRequestedRole').value.trim()});
-  if(error)throw error;
-  $('coreCardRequestStatus').textContent=data==='approved'?'Your request is already approved.':'Request submitted successfully. It will remain pending until admin approval.';
-  await loadCorePremiumCard(member);
- }catch(err){$('coreCardRequestStatus').textContent=err.message||'Could not submit your request.';}
- finally{btn.disabled=false;btn.textContent='Request premium card';}
-});
+$('coreCardRequestForm')?.addEventListener('submit',async e=>{e.preventDefault();const m=window.vssCurrentMember;if(!m?.session_token){$('coreCardRequestStatus').textContent='Verify your email in the VSS member portal first.';return;}const b=$('coreCardRequestBtn');b.disabled=true;b.textContent='Submitting…';try{const d=await vssOtp('core-request',{membership_no:m.membership_no,session_token:m.session_token,requested_role:$('coreRequestedRole').value.trim()});$('coreCardRequestStatus').textContent=d.status==='approved'?'Your request is already approved.':'Request submitted successfully. It will remain pending until admin approval.';await loadCorePremiumCard(m);}catch(err){$('coreCardRequestStatus').textContent=err.message||'Could not submit your request.';}finally{b.disabled=false;b.textContent='Request premium card';}});
 $('downloadGoldCard')?.addEventListener('click',async()=>{
  try{
   const canvas=await renderClearIdCard($('premiumGoldCard'),'png',4);

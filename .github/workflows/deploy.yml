@@ -19,14 +19,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate site and frontend secrets
+        run: node scripts/check-vss.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare public website artifact
+        run: |
+          mkdir -p _site
+          cp index.html login.html membership.html admin.html _site/
+          cp -R assets _site/assets
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
           name: vss-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy
         id: deployment
