@@ -8,6 +8,7 @@
 - [ ] Back up Supabase before applying SQL.
 - [ ] Confirm the database has the prerequisite member, admin, permission, gallery and premium-card migrations.
 - [ ] Configure Edge Function secrets and deploy `vss-member-otp`.
+- [ ] Apply `OTP-SESSION-PREPARE.sql` before deploying the new Edge Function.
 - [ ] Deploy the updated member portal before revoking legacy member RPC access.
 - [ ] Apply `SECURITY-HARDENING-MIGRATION.sql` only after the new portal and Edge Function are live.
 
