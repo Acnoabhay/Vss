@@ -584,7 +584,7 @@ function openVerifiedMember(member,email,token){
  $('accessRequestForm').classList.add('hidden');$('accessOtpPanel').classList.add('hidden');$('accessMsg').textContent='';
  document.querySelector('.layout').classList.add('portal-active');$('portalWelcomeName').textContent=member.full_name||'Member';
  $('updateFullName').value=member.full_name||'';$('updateBranch').value=member.branch||'';$('updateSemester').value=member.semester||'';
- $('updatePhone').value=member.phone||'';$('updateCategory').value=member.membership_category||'Student Member';
+ $('updatePhone').value=member.phone||'';$('updateCategory').value=member.membership_category||'Student Member';$('updateCategory').disabled=true;
  $('memberPortalView').classList.remove('hidden');showPortalWelcome(member.full_name||'Member');
  window.vssCurrentMember={membership_no:member.membership_no,email,photo_url:member.photo_url||'',session_token:token,full_name:member.full_name};
  $('studentSummaryId').textContent=member.membership_no||'—';$('studentSummaryCategory').textContent=member.membership_category||'—';
