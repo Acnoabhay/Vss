@@ -546,7 +546,21 @@ input::placeholder,textarea::placeholder{color:var(--text-muted)!important}
 input:focus,select:focus,textarea:focus,.search:focus{border-color:var(--accent-secondary)!important;box-shadow:0 0 0 3px rgba(56,189,248,.14)!important}
 option{background:#0B1120;color:#F8FAFC}table,thead,tbody,tr,td,th{border-color:var(--border-glass)!important}hr{border-color:var(--border-glass)!important}
 footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;border-color:var(--border-glass)!important}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:#334155;border:2px solid var(--bg-primary);border-radius:20px}::-webkit-scrollbar-thumb:hover{background:#475569}</style>
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:#334155;border:2px solid var(--bg-primary);border-radius:20px}::-webkit-scrollbar-thumb:hover{background:#475569}
+/* Interactive 3D paper feature adapted for VSS */
+.vss-paper-stage{position:relative;isolation:isolate;min-width:0;width:100%;height:clamp(390px,42vw,530px);overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:30px;background:radial-gradient(ellipse at 48% 38%,rgba(56,189,248,.16),transparent 42%),radial-gradient(ellipse at 70% 80%,rgba(245,158,11,.13),transparent 48%),linear-gradient(145deg,#111b2d,#080e1b 72%);box-shadow:0 28px 75px rgba(0,0,0,.28)}
+.vss-paper-stage:before{content:"VSS";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-53%);font:800 clamp(130px,19vw,270px)/.8 "Inter Tight",Inter,sans-serif;letter-spacing:-.09em;color:rgba(248,250,252,.085);white-space:nowrap;user-select:none;pointer-events:none}
+.vss-paper-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(2,6,15,.38) 100%);z-index:2}
+#vssPaperCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;outline:0;touch-action:pan-y}
+.vss-paper-caption{position:absolute;z-index:3;left:22px;right:22px;bottom:19px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:rgba(248,250,252,.56);font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;pointer-events:none}
+.vss-paper-caption strong{color:rgba(248,250,252,.86)}
+.vss-paper-fallback{position:absolute;inset:12%;z-index:1;display:grid;place-content:center;text-align:center;padding:24px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:linear-gradient(145deg,#f7f3e8,#e4dfd1);color:#172b24;box-shadow:0 25px 60px rgba(0,0,0,.3)}
+.vss-paper-fallback strong{font:700 38px "Inter Tight",sans-serif;color:#a51d2d}.vss-paper-fallback span{font-size:12px;letter-spacing:.12em;margin-top:8px}
+.vss-paper-stage.webgl-unavailable #vssPaperCanvas{display:none}
+@media(max-width:900px){.vss-paper-stage{height:clamp(360px,72vw,470px);border-radius:24px}}
+@media(max-width:600px){.vss-paper-stage{height:370px}.vss-paper-caption{left:15px;right:15px;bottom:14px;font-size:8px}}
+
+</style>
 <link rel="stylesheet" href="assets/vss-professional-portal.css?v=1">
 <style>
 
@@ -625,7 +639,12 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
  <p class="hero-note">A platform for guidance, collaboration, leadership and meaningful campus experiences.</p><p class="hero-principle">By the students · For the students</p>
  <div class="vss-head-highlight"><img src="assets/abhay-baghel.webp" alt="Abhay Baghel, Head of VSS"><div><small>Head of VSS</small><strong>Abhay Baghel</strong><span>Overall leadership & direction</span></div></div>
  <div class="stats"><div class="stat"><strong>Student-led</strong><span>Driven by student initiative</span></div><div class="stat"><strong>One campus</strong><span>Many voices and ideas</span></div><div class="stat"><strong>Shared growth</strong><span>Learning through service</span></div></div></div>
- 
+
+ <div class="vss-paper-stage" id="vssPaperStage" role="img" aria-label="Interactive three-dimensional VSS identity paper. Drag to rotate.">
+  <canvas id="vssPaperCanvas" aria-hidden="true"></canvas>
+  <div class="vss-paper-fallback" id="vssPaperFallback"><strong>VSS</strong><span>VIDYARTHI SEVA SANGATHAN</span><span>BY THE STUDENTS · FOR THE STUDENTS</span></div>
+  <div class="vss-paper-caption"><strong>VSS · CGIT RAIPUR</strong><span>DRAG TO EXPLORE</span></div>
+ </div>
 </div></section>
 
 <section class="home-updates" id="home-updates" aria-label="VSS notices and upcoming events"><div class="wrap">
@@ -1016,5 +1035,8 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
 </script>
 <script src="assets/vss-portal-enhancements.js?v=2"></script>
   <script src="assets/vss-sequoia-motion.js?v=1"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+<script src="assets/vss-3d-paper.js" defer></script>
 </body>
 </html>
