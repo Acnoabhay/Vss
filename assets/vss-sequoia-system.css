@@ -1,0 +1,319 @@
+/* VSS Sequoia Mist — unified visual system
+   Presentation layer only. Existing content, images, IDs, forms and workflows are untouched. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root{
+  --sequoia-forest:#18372e;
+  --sequoia-pine:#294c3e;
+  --sequoia-leaf:#607b65;
+  --sequoia-sage:#aab9a2;
+  --sequoia-mist:#e7ece2;
+  --sequoia-cream:#f5f4eb;
+  --sequoia-paper:#fbfaf5;
+  --sequoia-ink:#202f28;
+  --sequoia-muted:#68766c;
+  --sequoia-line:rgba(36,62,48,.13);
+  --sequoia-glass:rgba(255,255,249,.78);
+  --sequoia-shadow:0 18px 55px rgba(26,52,39,.09);
+  --sequoia-shadow-hover:0 26px 70px rgba(26,52,39,.15);
+  --sequoia-radius:22px;
+  --vss-red:var(--sequoia-pine);
+  --vss-red-dark:var(--sequoia-forest);
+  --vss-primary:var(--sequoia-pine);
+  --vss-primary-hover:var(--sequoia-forest);
+  --vss-ink:var(--sequoia-ink);
+  --vss-muted:var(--sequoia-muted);
+  --vss-bg:var(--sequoia-cream);
+  --vss-surface:var(--sequoia-paper);
+  --vss-line:var(--sequoia-line);
+  --accent-primary:var(--sequoia-pine);
+  --accent-primary-hover:var(--sequoia-forest);
+  --paper:var(--sequoia-cream);
+  --ink:var(--sequoia-ink);
+  --muted:var(--sequoia-muted);
+  --line:var(--sequoia-line);
+  color-scheme:light;
+}
+html[data-theme="dark"],:root[data-theme="dark"]{
+  --sequoia-forest:#dbe8dc;
+  --sequoia-pine:#a9c5b0;
+  --sequoia-leaf:#8eaa94;
+  --sequoia-sage:#536b59;
+  --sequoia-mist:#27392e;
+  --sequoia-cream:#111b16;
+  --sequoia-paper:#18241d;
+  --sequoia-ink:#edf2e9;
+  --sequoia-muted:#b1bdb0;
+  --sequoia-line:rgba(220,236,220,.13);
+  --sequoia-glass:rgba(27,42,33,.84);
+  --sequoia-shadow:0 18px 55px rgba(0,0,0,.22);
+  --sequoia-shadow-hover:0 26px 70px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--sequoia-cream)}
+body.vss-public-page,body.vss-login-page,body.vss-member-page,body.vss-admin-page{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(170,190,161,.19),transparent 34%),
+    radial-gradient(ellipse at 94% 24%,rgba(199,207,181,.16),transparent 32%),
+    var(--sequoia-cream)!important;
+  color:var(--sequoia-ink)!important;
+  font-family:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif!important;
+  font-size:15px;line-height:1.7;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.vss-public-page *, .vss-login-page *, .vss-member-page *, .vss-admin-page *{box-sizing:border-box}
+.vss-public-page h1,.vss-public-page h2,.vss-public-page h3,
+.vss-login-page h1,.vss-login-page h2,
+.vss-member-page h1,.vss-member-page h2,.vss-member-page h3,
+.vss-admin-page h1,.vss-admin-page h2,.vss-admin-page h3{
+  font-family:'DM Serif Display',Georgia,serif!important;
+  font-weight:400!important;letter-spacing:-.035em!important;color:var(--sequoia-ink)!important;
+}
+.vss-public-page h1{font-size:clamp(3.2rem,7vw,7rem)!important;line-height:.96!important;letter-spacing:-.055em!important}
+.vss-public-page h2{font-size:clamp(2.35rem,4.6vw,4.2rem)!important;line-height:1.04!important}
+.vss-member-page h1,.vss-admin-page h1,.vss-login-page h1{font-size:clamp(2.25rem,4vw,3.8rem)!important;line-height:1.04!important}
+.vss-public-page p,.vss-member-page p,.vss-login-page p,.vss-admin-page p{line-height:1.75}
+.vss-public-page .wrap{width:min(1280px,calc(100% - 56px))!important}
+.vss-public-page section{scroll-margin-top:105px}
+.vss-public-page .eyebrow,.vss-member-page .eyebrow,.vss-login-page .eyebrow,.vss-admin-page .eyebrow{
+  color:var(--sequoia-leaf)!important;font-size:10px!important;font-weight:800!important;letter-spacing:.19em!important;
+}
+.vss-public-page .eyebrow:before{background:var(--sequoia-leaf)!important}
+.vss-public-page a,.vss-member-page a,.vss-admin-page a,.vss-login-page a{transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease}
+.vss-public-page a:hover,.vss-member-page a:hover,.vss-admin-page a:hover,.vss-login-page a:hover{color:var(--sequoia-leaf)}
+.vss-public-page :focus-visible,.vss-member-page :focus-visible,.vss-admin-page :focus-visible,.vss-login-page :focus-visible{
+  outline:3px solid rgba(96,123,101,.5)!important;outline-offset:3px!important;
+}
+::selection{background:rgba(96,123,101,.25);color:var(--sequoia-ink)}
+/* Shared glass navigation */
+.vss-public-page>header,.vss-login-page>.top,.vss-member-page>.top,.vss-admin-page>.top,
+.vss-public-page header{
+  background:var(--sequoia-glass)!important;color:var(--sequoia-ink)!important;
+  border:0!important;border-bottom:1px solid rgba(255,255,255,.58)!important;
+  box-shadow:0 8px 32px rgba(30,55,40,.055)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.vss-public-page .nav{min-height:78px!important}
+.vss-public-page .brand,.vss-login-page .brand,.vss-member-page .brand,.vss-admin-page .brand{
+  color:var(--sequoia-forest)!important;font-family:'DM Serif Display',Georgia,serif!important;
+  font-size:18px!important;font-weight:400!important;letter-spacing:.01em!important;
+}
+.vss-public-page .brand small,.vss-login-page .brand small,.vss-member-page .brand small,.vss-admin-page .brand small{
+  color:var(--sequoia-muted)!important;font-family:'DM Sans',sans-serif!important;font-size:9px!important;letter-spacing:.15em!important;
+}
+.vss-public-page .brand img{filter:drop-shadow(0 5px 10px rgba(20,50,34,.12))}
+.vss-public-page .links{gap:clamp(10px,1.5vw,22px)!important;font-size:12px!important;font-weight:650!important;color:var(--sequoia-muted)!important}
+.vss-public-page .links a{color:var(--sequoia-muted)!important}
+.vss-public-page .links a:hover,.vss-public-page .links a[aria-current="location"]{color:var(--sequoia-forest)!important}
+.vss-public-page .iconbtn,.vss-public-page .menu-btn,.vss-login-page .theme-toggle,.vss-member-page .theme-toggle,.vss-admin-page .theme-toggle{
+  background:rgba(255,255,255,.72)!important;color:var(--sequoia-forest)!important;border:1px solid var(--sequoia-line)!important;
+  border-radius:13px!important;box-shadow:none!important;
+}
+/* Buttons */
+.vss-public-page .btn,.vss-login-page button,.vss-member-page button,.vss-admin-page button{
+  font-family:'DM Sans',sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important;
+  border-radius:999px!important;box-shadow:none!important;text-shadow:none!important;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background .25s ease,border-color .25s ease!important;
+}
+.vss-public-page .btn,.vss-member-page .primary,.vss-admin-page .primary,.vss-login-page .go,
+.vss-member-page button.primary,.vss-admin-page button.primary{
+  color:#f9f8ef!important;background:linear-gradient(135deg,var(--sequoia-pine),var(--sequoia-forest))!important;
+  border:1px solid transparent!important;
+}
+.vss-public-page .btn:hover,.vss-member-page .primary:hover,.vss-admin-page .primary:hover,.vss-login-page .go:hover{
+  transform:translateY(-3px)!important;box-shadow:0 12px 28px rgba(24,55,46,.2)!important;
+}
+.vss-public-page .btn.secondary,.vss-member-page .secondary,.vss-admin-page .light,.vss-admin-page .dark,
+.vss-login-page .secondary{
+  background:rgba(255,255,255,.56)!important;color:var(--sequoia-forest)!important;
+  border:1px solid var(--sequoia-line)!important;
+}
+.vss-public-page .btn.secondary:hover,.vss-member-page .secondary:hover,.vss-admin-page .light:hover{
+  background:var(--sequoia-mist)!important;transform:translateY(-2px)!important;
+}
+/* Public hero — keep existing hero artwork and all copy */
+.vss-public-page .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,9vw,130px) 0 clamp(70px,8vw,112px)!important}
+.vss-public-page .hero:before{
+  content:"";position:absolute;z-index:-1;inset:0 0 0 43%;
+  background:radial-gradient(ellipse at 58% 45%,rgba(180,198,166,.28),transparent 65%);
+  pointer-events:none;
+}
+.vss-public-page .hero-grid{align-items:center!important;gap:clamp(34px,6vw,88px)!important}
+.vss-public-page .hero-art{border-radius:34px!important;overflow:hidden;box-shadow:var(--sequoia-shadow)!important}
+.vss-public-page .hero-art img,.vss-public-page .hero-art video{transition:transform .9s cubic-bezier(.2,.7,.2,1)!important}
+.vss-public-page .hero-art:hover img{transform:scale(1.035)}
+.vss-public-page .hero p,.vss-public-page .lead{max-width:680px;color:var(--sequoia-muted)!important;font-size:clamp(15px,1.3vw,18px)!important}
+.vss-public-page .hero .btn{padding:14px 23px!important}
+/* Section rhythm and content surfaces */
+.vss-public-page section{padding:clamp(66px,7.5vw,104px) 0!important}
+.vss-public-page .section-head{margin-bottom:clamp(26px,4vw,44px)!important}
+.vss-public-page .card,.vss-public-page .value,.vss-public-page .initiative,.vss-public-page .team-card,
+.vss-public-page .quick-card,.vss-public-page .contact-line,.vss-public-page .gallery-tile,
+.vss-public-page .feature-card,.vss-public-page .resource-card{
+  background:rgba(255,255,249,.66)!important;border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:var(--sequoia-radius)!important;box-shadow:0 10px 34px rgba(35,60,43,.055)!important;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease!important;
+}
+.vss-public-page .card:hover,.vss-public-page .value:hover,.vss-public-page .initiative:hover,
+.vss-public-page .team-card:hover,.vss-public-page .quick-card:hover{
+  transform:translateY(-7px)!important;box-shadow:var(--sequoia-shadow-hover)!important;border-color:rgba(111,143,112,.35)!important;
+}
+.vss-public-page .quick-links{padding:24px 0 42px!important}
+.vss-public-page .quick-card{backdrop-filter:blur(12px)!important}
+.vss-public-page .cta{
+  border-radius:32px!important;background:linear-gradient(130deg,#1b3b30,#365944 65%,#647a5b)!important;
+  color:#f8f7ed!important;box-shadow:0 24px 65px rgba(28,59,44,.18)!important;overflow:hidden;
+}
+.vss-public-page .cta h2,.vss-public-page .cta h3,.vss-public-page .cta p{color:#f8f7ed!important}
+.vss-public-page footer{background:#172f26!important;color:#e7ece2!important;border-top:1px solid rgba(255,255,255,.1)!important}
+.vss-public-page footer a{color:#e7ece2!important}
+.vss-public-page .mobile-panel{background:var(--sequoia-paper)!important;border:1px solid var(--sequoia-line)!important;box-shadow:var(--sequoia-shadow)!important;border-radius:0 0 20px 20px}
+.vss-public-page .vss-bottom-bar{background:rgba(250,250,243,.9)!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 12px 35px rgba(22,46,33,.12)!important;backdrop-filter:blur(18px)!important;border-radius:18px!important}
+/* Login and membership entry */
+.vss-login-page .top,.vss-member-page .top,.vss-admin-page .top{
+  min-height:76px!important;padding-inline:clamp(18px,4vw,72px)!important;
+}
+.vss-login-page .wrap{width:min(1080px,calc(100% - 40px))!important;margin:clamp(44px,7vh,88px) auto!important}
+.vss-login-page .intro{text-align:left!important;max-width:820px!important;margin:0 0 34px!important}
+.vss-login-page .intro h1{color:var(--sequoia-forest)!important}
+.vss-login-page .choices{gap:22px!important;max-width:100%!important}
+.vss-login-page .card,.vss-login-page .choice,.vss-login-page .login-card{
+  background:var(--sequoia-glass)!important;border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:26px!important;box-shadow:var(--sequoia-shadow)!important;backdrop-filter:blur(18px)!important;
+  transition:transform .35s ease,box-shadow .35s ease!important;
+}
+.vss-login-page .card:hover,.vss-login-page .choice:hover{transform:translateY(-6px)!important;box-shadow:var(--sequoia-shadow-hover)!important}
+.vss-login-page .icon{background:var(--sequoia-mist)!important;color:var(--sequoia-pine)!important;border-radius:18px!important}
+.vss-login-page .note{color:var(--sequoia-muted)!important}
+/* Member portal */
+.vss-member-page .wrap{width:min(1380px,calc(100% - 48px))!important;max-width:1380px!important;margin:clamp(26px,4vw,52px) auto!important}
+.vss-member-page .intro{max-width:960px!important;margin-bottom:30px!important}
+.vss-member-page .intro h1{color:var(--sequoia-forest)!important}
+.vss-member-page .layout{gap:24px!important}
+.vss-member-page .panel,.vss-member-page .portal-feed,.vss-member-page .member-guide-panel,
+.vss-member-page .info-card,.vss-member-page .portal-card-panel,.vss-member-page .portal-edit-panel,
+.vss-member-page .result-panel,.vss-member-page .member-info-card{
+  background:var(--sequoia-glass)!important;border:1px solid rgba(255,255,255,.92)!important;
+  border-radius:22px!important;box-shadow:var(--sequoia-shadow)!important;padding:clamp(20px,2.6vw,30px)!important;
+  backdrop-filter:blur(14px)!important;
+}
+.vss-member-page .member-nav{
+  background:rgba(255,255,249,.82)!important;border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:16px!important;box-shadow:0 10px 30px rgba(27,52,37,.07)!important;
+  backdrop-filter:blur(16px)!important;
+}
+.vss-member-page .member-nav a{border-radius:10px!important;color:var(--sequoia-muted)!important}
+.vss-member-page .member-nav a:hover,.vss-member-page .member-nav a.active{background:var(--sequoia-mist)!important;color:var(--sequoia-forest)!important}
+.vss-member-page .portal-head,.vss-member-page .member-hero{
+  background:linear-gradient(120deg,#19382d,#2c5140 62%,#647b5d)!important;
+  border:1px solid rgba(255,255,255,.2)!important;border-radius:28px!important;
+  box-shadow:0 22px 60px rgba(27,57,43,.17)!important;overflow:hidden;
+}
+.vss-member-page .portal-head h1,.vss-member-page .portal-head h2,.vss-member-page .member-hero h2,
+.vss-member-page .portal-head p,.vss-member-page .member-hero p{color:#f7f6ed!important}
+.vss-member-page .student-stat{background:rgba(255,255,249,.74)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:17px!important;box-shadow:0 8px 26px rgba(27,52,37,.055)!important}
+.vss-member-page .student-stat strong{color:var(--sequoia-forest)!important}
+.vss-member-page .field label,.vss-member-page label{color:var(--sequoia-ink)!important;font-weight:700}
+.vss-member-page input,.vss-member-page select,.vss-member-page textarea,
+.vss-admin-page input,.vss-admin-page select,.vss-admin-page textarea,.vss-admin-page .search,
+.vss-login-page input,.vss-login-page select{
+  background:rgba(255,255,251,.9)!important;color:#24342a!important;border:1px solid rgba(73,100,77,.2)!important;
+  border-radius:12px!important;box-shadow:none!important;min-height:44px;
+}
+.vss-member-page input:focus,.vss-member-page select:focus,.vss-member-page textarea:focus,
+.vss-admin-page input:focus,.vss-admin-page select:focus,.vss-admin-page textarea:focus,
+.vss-login-page input:focus{border-color:var(--sequoia-leaf)!important;box-shadow:0 0 0 4px rgba(96,123,101,.13)!important;outline:none!important}
+.vss-member-page .idcard{border-radius:22px!important;box-shadow:0 22px 48px rgba(0,0,0,.2)!important}
+/* Administration workspace */
+.vss-admin-page .shell{width:min(1540px,calc(100% - 56px))!important;max-width:1540px!important;gap:26px!important;margin:30px auto 70px!important}
+.vss-admin-page .side{
+  background:linear-gradient(165deg,#18372e,#244b3b 68%,#304f3b)!important;color:#eef3e9!important;
+  border:1px solid rgba(255,255,255,.1)!important;border-radius:24px!important;
+  box-shadow:0 18px 48px rgba(23,53,39,.17)!important;padding:20px!important;
+}
+.vss-admin-page .side-title{color:#b9cbb7!important}
+.vss-admin-page .side .nav button{
+  color:#dce7d9!important;border-radius:12px!important;background:transparent!important;
+  border:1px solid transparent!important;text-align:left!important;
+}
+.vss-admin-page .side .nav button:hover,.vss-admin-page .side .nav button.active,
+.vss-admin-page .side .nav button[aria-current="page"]{
+  background:rgba(236,244,229,.13)!important;border-color:rgba(236,244,229,.12)!important;color:#fff!important;
+}
+.vss-admin-page .main{min-width:0}
+.vss-admin-page .page-head{margin-bottom:26px!important}
+.vss-admin-page .page-head h1{color:var(--sequoia-forest)!important}
+.vss-admin-page .stats{gap:16px!important}
+.vss-admin-page .stat,.vss-admin-page .panel,.vss-admin-page .login{
+  background:var(--sequoia-glass)!important;border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:20px!important;box-shadow:var(--sequoia-shadow)!important;backdrop-filter:blur(14px)!important;
+}
+.vss-admin-page .stat{padding:21px!important;transition:transform .28s ease,box-shadow .28s ease!important}
+.vss-admin-page .stat:hover{transform:translateY(-4px)!important;box-shadow:var(--sequoia-shadow-hover)!important}
+.vss-admin-page .stat strong{color:var(--sequoia-forest)!important}
+.vss-admin-page .panel{padding:24px!important;margin-bottom:20px!important}
+.vss-admin-page .panel h2{color:var(--sequoia-forest)!important}
+.vss-admin-page .table-wrap{border:1px solid var(--sequoia-line)!important;border-radius:14px!important;overflow:auto}
+.vss-admin-page table{border-collapse:separate!important;border-spacing:0!important}
+.vss-admin-page th{background:var(--sequoia-mist)!important;color:var(--sequoia-forest)!important}
+.vss-admin-page td,.vss-admin-page th{border-color:var(--sequoia-line)!important}
+.vss-admin-page tr:hover td{background:rgba(170,190,161,.12)!important}
+/* Existing status labels, notices, event cards, forms and modals */
+.vss-public-page .badge,.vss-public-page .pill,.vss-member-page .badge,.vss-member-page .pill,
+.vss-admin-page .badge,.vss-admin-page .pill{border-radius:999px!important}
+.vss-public-page .notice,.vss-member-page .notice,.vss-admin-page .notice,
+.vss-public-page .announcement,.vss-member-page .announcement{
+  border-radius:16px!important;
+}
+.vss-public-page img,.vss-member-page img,.vss-admin-page img{border-radius:inherit}
+.vss-public-page .reveal{will-change:transform,opacity}
+.vss-public-page .vss-skip-link,.vss-member-page .vss-skip-link,.vss-admin-page .vss-skip-link,.vss-login-page .vss-skip-link{
+  position:fixed;left:14px;top:10px;z-index:10000;padding:11px 15px;border-radius:12px;
+  background:var(--sequoia-forest);color:white;transform:translateY(-160%);transition:transform .2s;
+}
+.vss-public-page .vss-skip-link:focus,.vss-member-page .vss-skip-link:focus,.vss-admin-page .vss-skip-link:focus,.vss-login-page .vss-skip-link:focus{transform:translateY(0)}
+/* Gentle entrance motion — activated by the companion JS only */
+.vss-motion-target{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.vss-motion-target.vss-in-view{opacity:1;transform:translateY(0)}
+.vss-public-page .hero h1{animation:vssHeroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.vss-public-page .hero .eyebrow{animation:vssHeroIn .7s .08s both}
+.vss-public-page .hero p{animation:vssHeroIn .8s .16s both}
+.vss-public-page .hero .btn{animation:vssHeroIn .8s .24s both}
+@keyframes vssHeroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vssSoftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.vss-public-page .hero-art{animation:vssSoftFloat 8s ease-in-out infinite}
+.vss-public-page .quick-card:nth-child(2n){transition-delay:.06s!important}
+.vss-public-page .quick-card:nth-child(3n){transition-delay:.12s!important}
+/* Responsive */
+@media(max-width:980px){
+  .vss-public-page .hero-grid{grid-template-columns:1fr!important}
+  .vss-public-page .hero-art{min-height:320px}
+  .vss-public-page .links{gap:10px!important}
+  .vss-admin-page .shell{grid-template-columns:210px minmax(0,1fr)!important}
+}
+@media(max-width:760px){
+  .vss-public-page .wrap{width:calc(100% - 32px)!important}
+  .vss-public-page section{padding:58px 0!important}
+  .vss-public-page .hero{padding:60px 0 52px!important}
+  .vss-public-page h1{font-size:clamp(3rem,14vw,5rem)!important}
+  .vss-login-page .choices{grid-template-columns:1fr!important}
+  .vss-member-page .wrap{width:calc(100% - 26px)!important}
+  .vss-member-page .layout{grid-template-columns:1fr!important}
+  .vss-admin-page .shell{display:block!important;width:calc(100% - 24px)!important}
+  .vss-admin-page .side{position:relative!important;top:auto!important;min-height:0!important;max-height:none!important;margin-bottom:18px}
+  .vss-admin-page .side .nav{display:flex!important;overflow-x:auto!important;gap:7px!important;padding-bottom:5px}
+  .vss-admin-page .side .nav button{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important}
+  .vss-admin-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+  .vss-public-page .hero-art{min-height:250px}
+  .vss-member-page .panel,.vss-member-page .portal-feed,.vss-member-page .member-guide-panel{padding:17px!important}
+  .vss-admin-page .stats{gap:9px!important}
+  .vss-admin-page .stat{padding:14px!important}
+  .vss-admin-page .stat strong{font-size:24px!important}
+  .vss-admin-page .panel{padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .vss-motion-target{opacity:1!important;transform:none!important}
+}
