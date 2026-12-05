@@ -3,6 +3,10 @@
   'use strict';
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const init = () => {
+    /* The legacy enhancement script injects a small inline style block at DOM ready.
+       Move this stylesheet after it so the unified theme remains the final visual layer. */
+    const themeLink = document.querySelector('link[href*="vss-sequoia-system.css"]');
+    if (themeLink) document.head.appendChild(themeLink);
     document.documentElement.classList.add('vss-motion-ready');
     if (reduce || !('IntersectionObserver' in window)) return;
     const page = document.body;
