@@ -1,6 +1,7 @@
 -- VSS member portal security hardening
 -- Apply AFTER schema.sql, user-management-migration.sql and core-member-premium-cards.sql.
--- Then deploy the updated vss-member-otp Edge Function and updated membership.html.
+-- Apply supabase/OTP-LOGIN-REPAIR.sql before deploying the updated vss-member-otp
+-- Edge Function and membership.html. That migration installs the atomic OTP RPCs.
 -- This migration preserves public registration and the member portal, but changes
 -- existing-member access and edits to require a short-lived email OTP session.
 
