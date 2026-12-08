@@ -371,6 +371,31 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
  .dept-pdf-verification{break-inside:avoid!important;page-break-inside:avoid!important}
  .dept-pdf-signature-line,.dept-pdf-stamp-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* Admin PDF preview + print isolation repair */
+#departmentPdfMode{width:100%;min-width:0;padding:clamp(10px,2vw,22px);border:1px solid #dbe3ed;border-radius:14px;background:#edf1f6;overflow-x:auto}
+#departmentAdminPdfDocument.dept-admin-pdf{display:block;width:min(100%,1050px);max-width:1050px;margin:0 auto;min-width:0}
+#departmentAdminPdfDocument .dept-pdf-sheet{width:100%;height:auto;min-height:0;aspect-ratio:297/210;max-width:100%;margin:0 auto}
+#departmentAdminPdfDocument img{max-width:100%;height:auto}
+@media(max-width:700px){
+ #departmentPdfMode{padding:8px}
+ #departmentAdminPdfDocument .dept-pdf-sheet{aspect-ratio:auto;min-height:620px;height:auto}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{width:297mm!important;height:210mm!important;min-width:297mm!important;max-width:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ body.admin-id-printing #appView,body.admin-id-printing #main-content,body.admin-id-printing #tab-admin-management{display:block!important;position:static!important;width:297mm!important;height:210mm!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+ body.admin-id-printing #adminIdPreviewPanel{display:block!important;position:static!important;width:297mm!important;height:210mm!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+ body.admin-id-printing #adminIdPreviewPanel *{visibility:hidden!important}
+ body.admin-id-printing #departmentPdfMode,body.admin-id-printing #departmentAdminPdfDocument,body.admin-id-printing #departmentAdminPdfDocument *{visibility:visible!important}
+ body.admin-id-printing #departmentPdfMode{display:block!important;position:static!important;width:297mm!important;height:210mm!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;overflow:hidden!important}
+ body.admin-id-printing #departmentAdminPdfDocument.dept-admin-pdf{display:block!important;position:absolute!important;left:0!important;top:0!important;width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-sheet{display:flex!important;flex-direction:column!important;width:297mm!important;height:210mm!important;min-height:0!important;max-height:210mm!important;aspect-ratio:auto!important;margin:0!important;padding:8mm 9mm 7mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-main{grid-template-columns:34% 1fr!important;flex:1.2!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-bottom{grid-template-columns:1fr 1fr 1.25fr!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-verification{grid-column:auto!important}
+ body.admin-id-printing #departmentCardMode,body.admin-id-printing #adminIdPreviewPanel>.panel-head,body.admin-id-printing #adminIdPreviewPanel>.toolbar,body.admin-id-printing #adminIdPreviewPanel>.footnote{display:none!important}
+}
 </style>
 <style id="vss-one-page-admin-pdf">
 #departmentAdminPdfDocument.dept-admin-pdf{width:100%;max-width:1050px;margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none;color:#172235;font-family:Arial,Helvetica,sans-serif}
@@ -998,7 +1023,7 @@ $("closeAdminIdPreview")?.addEventListener("click",()=>$("adminIdPreviewPanel").
 $("flipDepartmentAdminCard")?.addEventListener("click",()=>{const card=$("departmentAdminIdCard");card.classList.toggle("is-flipped");$("flipDepartmentAdminCard").textContent=card.classList.contains("is-flipped")?"↻ Flip card · View front":"↻ Flip card · View back";});
 $("showDeptCardMode")?.addEventListener("click",()=>{$("departmentCardMode").classList.remove("hidden");$("departmentPdfMode").classList.add("hidden");$("showDeptCardMode").className="primary";$("showDeptPdfMode").className="light";});
 $("showDeptPdfMode")?.addEventListener("click",()=>{$("departmentCardMode").classList.add("hidden");$("departmentPdfMode").classList.remove("hidden");$("showDeptCardMode").className="light";$("showDeptPdfMode").className="primary";});
-$("printDepartmentAdminId")?.addEventListener("click",()=>{$("departmentCardMode").classList.add("hidden");$("departmentPdfMode").classList.remove("hidden");document.body.classList.add("admin-id-printing");const done=()=>document.body.classList.remove("admin-id-printing");window.addEventListener("afterprint",done,{once:true});window.print();setTimeout(done,2500);});
+$("printDepartmentAdminId")?.addEventListener("click",()=>{const panel=$("adminIdPreviewPanel");$("departmentCardMode").classList.add("hidden");$("departmentPdfMode").classList.remove("hidden");panel.classList.remove("hidden");$("showDeptCardMode").className="light";$("showDeptPdfMode").className="primary";const done=()=>document.body.classList.remove("admin-id-printing");document.body.classList.add("admin-id-printing");window.addEventListener("afterprint",done,{once:true});window.print();});
 $("departmentAdminForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=$("createDeptAdminBtn");b.disabled=true;$("deptAdminCreateMsg").textContent="Creating account…";try{await callAdminManager({action:"create",full_name:$("deptAdminName").value.trim(),email:$("deptAdminEmail").value.trim(),department:$("deptAdminDepartment").value,designation:$("deptAdminDesignation").value.trim(),password:$("deptAdminPassword").value});$("departmentAdminForm").reset();$("deptAdminCreateMsg").textContent="Departmental admin created. Share the login email and initial password securely.";await loadDepartmentAdmins();}catch(err){$("deptAdminCreateMsg").textContent=err.message||"Could not create account.";}finally{b.disabled=false;}});
 $("refreshDeptAdmins")?.addEventListener("click",loadDepartmentAdmins);
 
