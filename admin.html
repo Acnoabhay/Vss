@@ -1040,8 +1040,62 @@ async function loadDepartmentAdmins(){
 $("closeAdminIdPreview")?.addEventListener("click",()=>$("adminIdPreviewPanel").classList.add("hidden"));
 $("flipDepartmentAdminCard")?.addEventListener("click",()=>{const card=$("departmentAdminIdCard");card.classList.toggle("is-flipped");$("flipDepartmentAdminCard").textContent=card.classList.contains("is-flipped")?"↻ Flip card · View front":"↻ Flip card · View back";});
 $("showDeptCardMode")?.addEventListener("click",()=>{$("departmentCardMode").classList.remove("hidden");$("departmentPdfMode").classList.add("hidden");$("showDeptCardMode").className="primary";$("showDeptPdfMode").className="light";});
-$("showDeptPdfMode")?.addEventListener("click",()=>{$("departmentCardMode").classList.add("hidden");$("departmentPdfMode").classList.remove("hidden");$("showDeptCardMode").className="light";$("showDeptPdfMode").className="primary";});
-$("printDepartmentAdminId")?.addEventListener("click",()=>{const panel=$("adminIdPreviewPanel");$("departmentCardMode").classList.add("hidden");$("departmentPdfMode").classList.remove("hidden");panel.classList.remove("hidden");$("showDeptCardMode").className="light";$("showDeptPdfMode").className="primary";const done=()=>document.body.classList.remove("admin-id-printing");document.body.classList.add("admin-id-printing");window.addEventListener("afterprint",done,{once:true});window.print();});
+$("showDeptPdfMode")?.addEventListener("click",()=>{
+ const panel=$("adminIdPreviewPanel"),pdfMode=$("departmentPdfMode"),pdf=$("departmentAdminPdfDocument");
+ if(!pdf?.querySelector(".dept-pdf-sheet")){$("deptAdminListMsg").textContent="The administrator PDF has not been generated yet. Close this panel and select View both IDs again.";return;}
+ panel.classList.remove("hidden");$("departmentCardMode").classList.add("hidden");pdfMode.classList.remove("hidden");
+ $("showDeptCardMode").className="light";$("showDeptPdfMode").className="primary";
+ requestAnimationFrame(()=>{pdfMode.scrollIntoView({behavior:"smooth",block:"nearest"});});
+});
+async function printDepartmentAdminPdf(){
+ const button=$("printDepartmentAdminId"),panel=$("adminIdPreviewPanel"),pdfMode=$("departmentPdfMode"),pdf=$("departmentAdminPdfDocument"),status=$("deptAdminListMsg");
+ if(!pdf?.querySelector(".dept-pdf-sheet")){status.textContent="PDF preview is not ready. Close this panel and select View both IDs again.";return;}
+ const originalLabel=button.textContent;button.disabled=true;button.textContent="Preparing PDF…";status.textContent="Preparing the one-page administrator PDF…";
+ panel.classList.remove("hidden");$("departmentCardMode").classList.add("hidden");pdfMode.classList.remove("hidden");
+ $("showDeptCardMode").className="light";$("showDeptPdfMode").className="primary";
+ let frame=null,cleaned=false;
+ const cleanup=()=>{if(cleaned)return;cleaned=true;try{frame?.remove();}catch(e){}button.disabled=false;button.textContent=originalLabel;status.textContent="PDF print window closed.";};
+ try{
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const clone=panel.cloneNode(true);clone.classList.remove("hidden");
+  clone.querySelector("#departmentCardMode")?.classList.add("hidden");
+  clone.querySelector("#departmentPdfMode")?.classList.remove("hidden");
+  const styles=[...document.head.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+  const printOverrides=`
+   @page{size:A4 landscape;margin:0}
+   html,body{width:297mm!important;height:210mm!important;min-width:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+   body{font-family:Arial,Helvetica,sans-serif!important}
+   #adminIdPreviewPanel{display:block!important;position:relative!important;width:297mm!important;height:210mm!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important}
+   #adminIdPreviewPanel>.panel-head,#adminIdPreviewPanel>.toolbar,#adminIdPreviewPanel>.footnote,#departmentCardMode{display:none!important}
+   #departmentPdfMode{display:block!important;position:relative!important;width:297mm!important;height:210mm!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;overflow:hidden!important}
+   #departmentAdminPdfDocument{display:block!important;position:relative!important;width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important}
+   #departmentAdminPdfDocument .dept-pdf-sheet{display:flex!important;flex-direction:column!important;width:297mm!important;height:210mm!important;min-height:0!important;max-height:210mm!important;aspect-ratio:auto!important;box-sizing:border-box!important;margin:0!important;padding:8mm 9mm 7mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+   #departmentAdminPdfDocument .dept-pdf-main{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;gap:4mm!important}
+   #departmentAdminPdfDocument .dept-pdf-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)!important;gap:3mm!important}
+   #departmentAdminPdfDocument .dept-pdf-verification{grid-column:auto!important}
+   #departmentAdminPdfDocument img{max-width:100%!important;object-fit:cover!important}
+   #departmentAdminPdfDocument *{visibility:visible!important}
+   *{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+  `;
+  frame=document.createElement("iframe");frame.title="VSS administrator PDF print";frame.setAttribute("aria-hidden","true");
+  frame.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+  document.body.appendChild(frame);
+  const docHtml="<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>"+styles+"\n"+printOverrides+"</style></head><body>"+clone.outerHTML+"</body></html>";
+  await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(new Error("The PDF print document could not be prepared."));frame.srcdoc=docHtml;});
+  const win=frame.contentWindow,doc=frame.contentDocument;
+  if(!win||!doc)throw new Error("Your browser could not open the PDF print document.");
+  const fontReady=doc.fonts?.ready||Promise.resolve();
+  await Promise.race([fontReady,new Promise(resolve=>setTimeout(resolve,2500))]);
+  const images=[...doc.images];
+  await Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener("load",resolve,{once:true});img.addEventListener("error",resolve,{once:true});setTimeout(resolve,5000);})));
+  await new Promise(resolve=>win.requestAnimationFrame(()=>win.requestAnimationFrame(resolve)));
+  status.textContent="PDF is ready. Choose “Save as PDF” in the print dialog.";
+  win.addEventListener("afterprint",cleanup,{once:true});
+  win.focus();win.print();
+  setTimeout(cleanup,60000);
+ }catch(error){cleanup();status.textContent=error?.message||"Could not prepare the administrator PDF. Please try again.";console.error("VSS admin PDF print failed:",error);}
+}
+$("printDepartmentAdminId")?.addEventListener("click",printDepartmentAdminPdf);
 $("departmentAdminForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=$("createDeptAdminBtn");b.disabled=true;$("deptAdminCreateMsg").textContent="Creating account…";try{await callAdminManager({action:"create",full_name:$("deptAdminName").value.trim(),email:$("deptAdminEmail").value.trim(),department:$("deptAdminDepartment").value,designation:$("deptAdminDesignation").value.trim(),password:$("deptAdminPassword").value});$("departmentAdminForm").reset();$("deptAdminCreateMsg").textContent="Departmental admin created. Share the login email and initial password securely.";await loadDepartmentAdmins();}catch(err){$("deptAdminCreateMsg").textContent=err.message||"Could not create account.";}finally{b.disabled=false;}});
 $("refreshDeptAdmins")?.addEventListener("click",loadDepartmentAdmins);
 
