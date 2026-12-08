@@ -403,7 +403,107 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
  body.admin-id-printing .dept-pdf-verification{grid-column:auto!important}
  body.admin-id-printing .dept-pdf-photo{object-fit:cover!important}
 }
-</style></head>
+</style>
+<style id="vss-admin-id-layout-repair">
+/* Admin ID card: stable landscape layout at every screen width */
+#adminIdPreviewPanel #departmentCardMode .admin-id-stage{display:block;width:100%;padding:18px;background:#f1f4f8;overflow:hidden}
+#adminIdPreviewPanel .dept-card-flip-wrap{width:min(100%,560px);max-width:560px;aspect-ratio:1.58;margin:8px auto}
+#adminIdPreviewPanel .dept-card-flip{position:relative;width:100%;height:100%;min-height:0;aspect-ratio:1.58;transform-style:preserve-3d}
+#adminIdPreviewPanel .dept-card-face{position:absolute;inset:0;width:100%;height:100%;min-height:0;box-sizing:border-box;border-radius:18px;padding:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#adminIdPreviewPanel .dept-card-face.dept-id-front{display:block}
+#adminIdPreviewPanel .dept-card-face.dept-id-back{display:block;transform:rotateY(180deg);padding:5% 5.5%;overflow:hidden}
+#adminIdPreviewPanel .dept-id-front .dept-id-topline{position:absolute;left:4.5%;right:4.5%;top:5%;height:12%;display:flex;align-items:center}
+#adminIdPreviewPanel .dept-id-front .dept-id-mark{font-size:clamp(19px,4.2vw,27px)}
+#adminIdPreviewPanel .dept-id-front .dept-id-chip{font-size:clamp(6px,1.35vw,9px);padding:5px 8px;white-space:nowrap}
+#adminIdPreviewPanel .dept-id-front .dept-id-org{position:absolute;left:4%;right:4%;top:19%;margin:0;font-size:clamp(8px,1.8vw,12px);line-height:1.2}
+#adminIdPreviewPanel .dept-id-front .dept-id-motto{position:absolute;left:4%;right:4%;top:25%;margin:0;font-size:clamp(6px,1.2vw,8px)}
+#adminIdPreviewPanel .dept-id-front .dept-id-photo{position:absolute;left:4.5%;top:34%;width:20%;height:39%;margin:0;border-radius:9px}
+#adminIdPreviewPanel .dept-id-front .dept-id-photo img{width:100%;height:100%;object-fit:cover}
+#adminIdPreviewPanel .dept-id-front .dept-id-role{position:absolute;left:28%;right:4.5%;top:35%;margin:0;text-align:left;font-size:clamp(6px,1.35vw,8px);line-height:1.25}
+#adminIdPreviewPanel .dept-id-front .dept-id-name{position:absolute;left:28%;right:4.5%;top:42%;margin:0;text-align:left;font-size:clamp(13px,3.7vw,22px);line-height:1.12;overflow-wrap:anywhere}
+#adminIdPreviewPanel .dept-id-front .dept-id-dept{position:absolute;left:28%;top:61%;max-width:67%;margin:0;padding:6px 9px;font-size:clamp(6px,1.45vw,10px);line-height:1.2;text-align:left;overflow-wrap:anywhere}
+#adminIdPreviewPanel .dept-id-front .dept-id-number-label{position:absolute;left:4.5%;bottom:20%;margin:0;text-align:left;font-size:clamp(6px,1.1vw,7px)}
+#adminIdPreviewPanel .dept-id-front .dept-id-number{position:absolute;left:4.5%;bottom:11.5%;margin:0;text-align:left;font-size:clamp(8px,2vw,14px);letter-spacing:.055em;overflow-wrap:anywhere}
+#adminIdPreviewPanel .dept-id-front .dept-id-front-grid{position:absolute;left:42%;right:4.5%;bottom:11%;margin:0;grid-template-columns:1fr 1fr;gap:6px}
+#adminIdPreviewPanel .dept-id-front .dept-id-front-grid>div{padding:6px;min-width:0}
+#adminIdPreviewPanel .dept-id-front .dept-id-front-grid small{font-size:clamp(5px,1vw,7px)}
+#adminIdPreviewPanel .dept-id-front .dept-id-front-grid strong{font-size:clamp(7px,1.45vw,10px);overflow-wrap:anywhere}
+#adminIdPreviewPanel .dept-card-face .dept-id-footer{left:4.5%;right:4.5%;bottom:3.5%;font-size:clamp(5px,1vw,7px);padding-top:5px}
+#adminIdPreviewPanel .dept-id-back .dept-id-back-head{padding-bottom:7px}
+#adminIdPreviewPanel .dept-id-back .dept-id-back-head span{font-size:clamp(17px,3.8vw,24px)}
+#adminIdPreviewPanel .dept-id-back .dept-id-back-head strong{font-size:clamp(7px,1.4vw,9px)}
+#adminIdPreviewPanel .dept-id-back h3{font-size:clamp(11px,2.5vw,16px);margin:8px 0 5px}
+#adminIdPreviewPanel .dept-id-back .dept-id-detail{grid-template-columns:38% minmax(0,1fr);gap:5px;padding:3px 0;font-size:clamp(6px,1.35vw,9px)}
+#adminIdPreviewPanel .dept-id-back .dept-id-detail strong{font-size:clamp(6px,1.35vw,9px)}
+#adminIdPreviewPanel .dept-id-back .dept-id-access,#adminIdPreviewPanel .dept-id-back .dept-id-authority{margin-top:6px;padding:6px}
+#adminIdPreviewPanel .dept-id-back .dept-id-access>span,#adminIdPreviewPanel .dept-id-back .dept-id-authority>span{font-size:7px}
+#adminIdPreviewPanel .dept-id-back .dept-id-access p{font-size:7px;line-height:1.25;margin-top:3px}
+#adminIdPreviewPanel .dept-id-back .dept-id-authority strong{font-size:8px;margin-top:3px}
+#adminIdPreviewPanel .dept-id-back .dept-id-authority small{font-size:7px;margin-top:3px}
+#adminIdPreviewPanel .dept-id-back .dept-id-disclaimer{font-size:6px;line-height:1.2;margin:5px 0 0}
+@media(max-width:480px){
+ #adminIdPreviewPanel #departmentCardMode .admin-id-stage{padding:10px 6px}
+ #adminIdPreviewPanel .dept-card-flip-wrap{width:100%}
+ #adminIdPreviewPanel .dept-id-front .dept-id-name{font-size:clamp(12px,4vw,17px)}
+ #adminIdPreviewPanel .dept-id-front .dept-id-number{font-size:clamp(7px,2.4vw,10px)}
+}
+
+/* PDF preview: fixed proportions, predictable content rows, no stretched sections */
+#departmentAdminPdfDocument.dept-admin-pdf{width:100%;max-width:1050px;margin:0 auto;padding:0;box-sizing:border-box}
+#departmentAdminPdfDocument .dept-pdf-sheet{width:100%;height:auto;min-height:0;aspect-ratio:297/210;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1.08fr) minmax(0,.78fr) auto;gap:12px;padding:28px 30px;overflow:hidden}
+#departmentAdminPdfDocument .dept-pdf-head{min-width:0;gap:12px}
+#departmentAdminPdfDocument .dept-pdf-main{min-height:0;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:14px}
+#departmentAdminPdfDocument .dept-pdf-profile{min-width:0;grid-template-columns:minmax(76px,34%) minmax(0,1fr);gap:12px;padding:12px}
+#departmentAdminPdfDocument .dept-pdf-photo,#departmentAdminPdfDocument .dept-pdf-photo-fallback{width:100%;height:100%;min-height:0;max-height:170px;aspect-ratio:3/3.6;object-fit:cover}
+#departmentAdminPdfDocument .dept-pdf-person{min-width:0}
+#departmentAdminPdfDocument .dept-pdf-person h1{overflow-wrap:anywhere;word-break:normal}
+#departmentAdminPdfDocument .dept-pdf-details{min-width:0;padding:10px 14px}
+#departmentAdminPdfDocument .dept-pdf-detail{grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:10px;line-height:1.25;padding:6px 0}
+#departmentAdminPdfDocument .dept-pdf-detail strong{overflow-wrap:anywhere;word-break:break-word}
+#departmentAdminPdfDocument .dept-pdf-bottom{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px}
+#departmentAdminPdfDocument .dept-pdf-access,#departmentAdminPdfDocument .dept-pdf-validity,#departmentAdminPdfDocument .dept-pdf-verification{min-width:0;padding:10px}
+#departmentAdminPdfDocument .dept-pdf-verification{grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,.8fr);gap:8px}
+#departmentAdminPdfDocument .dept-pdf-sign{min-width:0}
+#departmentAdminPdfDocument .dept-pdf-sign span,#departmentAdminPdfDocument .dept-pdf-sign small{overflow-wrap:anywhere}
+#departmentAdminPdfDocument .dept-pdf-footer{min-width:0;flex-wrap:nowrap;gap:10px}
+@media(max-width:700px){
+ #departmentAdminPdfDocument .dept-pdf-sheet{aspect-ratio:auto;height:auto;min-height:0;grid-template-rows:auto auto auto auto;gap:12px;padding:16px}
+ #departmentAdminPdfDocument .dept-pdf-main{grid-template-columns:minmax(0,1fr);gap:10px}
+ #departmentAdminPdfDocument .dept-pdf-profile{grid-template-columns:90px minmax(0,1fr)}
+ #departmentAdminPdfDocument .dept-pdf-photo,#departmentAdminPdfDocument .dept-pdf-photo-fallback{max-width:90px;max-height:120px}
+ #departmentAdminPdfDocument .dept-pdf-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #departmentAdminPdfDocument .dept-pdf-verification{grid-column:1/-1;min-height:110px}
+ #departmentAdminPdfDocument .dept-pdf-footer{flex-wrap:wrap}
+}
+
+/* Print only the detailed PDF, at exact A4 landscape dimensions */
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{width:297mm!important;height:210mm!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ body.admin-id-printing *{visibility:hidden!important}
+ body.admin-id-printing #adminIdPreviewPanel,
+ body.admin-id-printing #departmentPdfMode,
+ body.admin-id-printing #departmentAdminPdfDocument,
+ body.admin-id-printing #departmentAdminPdfDocument *{visibility:visible!important}
+ body.admin-id-printing #adminIdPreviewPanel{display:block!important;position:static!important;width:297mm!important;height:210mm!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;background:#fff!important;box-shadow:none!important}
+ body.admin-id-printing #adminIdPreviewPanel .panel-head,
+ body.admin-id-printing #adminIdPreviewPanel>.toolbar,
+ body.admin-id-printing #adminIdPreviewPanel>.footnote,
+ body.admin-id-printing #departmentCardMode{display:none!important}
+ body.admin-id-printing #departmentPdfMode{display:block!important;position:static!important;width:297mm!important;height:210mm!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;background:#fff!important}
+ body.admin-id-printing #departmentAdminPdfDocument.dept-admin-pdf{display:block!important;position:fixed!important;left:0!important;top:0!important;width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;background:#fff!important;box-shadow:none!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-sheet{display:grid!important;width:297mm!important;height:210mm!important;min-height:0!important;max-height:210mm!important;aspect-ratio:auto!important;grid-template-rows:auto minmax(0,1.08fr) minmax(0,.78fr) auto!important;gap:4mm!important;padding:8mm 9mm 7mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-main{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;gap:4mm!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)!important;gap:3mm!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-verification{grid-column:auto!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-photo{object-fit:cover!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-head,
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-profile,
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-details,
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-bottom{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+</style>
+</head>
 <body class="vss-admin-page">
 <a class="vss-skip-link" href="#main-content">Skip to content</a>
 <header class="top"><div class="brand">VSS ADMINISTRATION<small>VIDYARTHI SEVA SANGATHAN · CGIT RAIPUR</small></div><div style="display:flex;align-items:center"><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button><a href="index.html">← Main website</a></div></header>
@@ -831,7 +931,7 @@ async function loadDepartmentAdmins(){
    const dept=({academic:"Academic Committee VSS",technical:"Technical Team VSS",administration:"Administration Department VSS"})[a.department]||"VSS Department";
    const designation=a.designation||"Designation not assigned";
    const access=({academic:"Academic notices and events.",technical:"Website gallery and technical operations.",administration:"Member records, verification and user controls.",organizing:"Events, organizing operations and assigned gallery access."})[a.department]||"Restricted departmental access.";
-   const id="VSS-ADM-"+String(a.user_id).replace(/-/g,"").slice(0,8).toUpperCase();
+   const id="VSS-CORE-ADM-"+String(a.user_id).replace(/-/g,"").slice(0,8).toUpperCase();
    const issued=a.created_at?new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(a.created_at)):"Date not recorded";
    const status=a.is_active?"ACTIVE":"DISABLED";
    const initials=esc(String(a.full_name||"VSS").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase());
@@ -839,20 +939,20 @@ async function loadDepartmentAdmins(){
    $("departmentAdminIdCard").classList.remove("is-flipped");
    $("departmentAdminIdCard").innerHTML=
     '<article class="dept-id-sheet dept-card-face dept-id-front">'+
-      '<div class="dept-id-topline"><span class="dept-id-mark">VSS</span><span class="dept-id-chip">DEPARTMENT ADMIN</span></div>'+
+      '<div class="dept-id-topline"><span class="dept-id-mark">VSS</span><span class="dept-id-chip">CORE MEMBER · ADMIN</span></div>'+
       '<div class="dept-id-org">VIDYARTHI SEVA SANGATHAN</div><div class="dept-id-motto">BY THE STUDENTS · FOR THE STUDENTS</div>'+
       '<div class="dept-id-photo">'+photo+'</div>'+
-      '<div class="dept-id-role">GOLDEN ADMINISTRATOR CREDENTIAL</div>'+
+      '<div class="dept-id-role">CORE MEMBER · GOLDEN ADMINISTRATOR</div>'+
       '<h3 class="dept-id-name">'+esc(a.full_name)+'</h3><div class="dept-id-dept">'+esc(dept)+'</div>'+
-      '<div class="dept-id-number-label">ADMINISTRATOR ID</div><div class="dept-id-number">'+id+'</div>'+
+      '<div class="dept-id-number-label">CORE ADMIN ID</div><div class="dept-id-number">'+id+'</div>'+
       '<div class="dept-id-front-grid"><div><small>DESIGNATION</small><strong>'+esc(designation)+'</strong></div><div><small>STATUS</small><strong class="'+(a.is_active?"dept-id-active":"dept-id-disabled")+'">'+status+'</strong></div></div>'+
       '<footer class="dept-id-footer">GOLDEN VSS ADMIN · CGIT RAIPUR</footer>'+
     '</article>'+
     '<article class="dept-id-sheet dept-card-face dept-id-back">'+
-      '<div class="dept-id-back-head"><span>VSS</span><strong>DEPARTMENT ADMIN</strong></div>'+
+      '<div class="dept-id-back-head"><span>VSS</span><strong>CORE MEMBER · ADMIN</strong></div>'+
       '<h3>Administrator identity</h3>'+
       '<div class="dept-id-detail"><span>Full name</span><strong>'+esc(a.full_name)+'</strong></div>'+
-      '<div class="dept-id-detail"><span>Administrator ID</span><strong>'+id+'</strong></div>'+
+      '<div class="dept-id-detail"><span>Core Admin ID</span><strong>'+id+'</strong></div>'+
       '<div class="dept-id-detail"><span>Login email</span><strong>'+esc(a.email||"Not recorded")+'</strong></div>'+
       '<div class="dept-id-detail"><span>Department</span><strong>'+esc(dept)+'</strong></div>'+
       '<div class="dept-id-detail"><span>Designation</span><strong>'+esc(designation)+'</strong></div>'+
@@ -865,15 +965,15 @@ async function loadDepartmentAdmins(){
    const photoHtml=a.photo_url?'<img class="dept-pdf-photo" src="'+esc(a.photo_url)+'" alt="Administrator photograph">':fallback;
    $("departmentAdminPdfDocument").innerHTML=
      '<article class="dept-pdf-sheet">'+
-      '<header class="dept-pdf-head"><div class="dept-pdf-brandline"><strong>VSS</strong><span>VIDYARTHI SEVA SANGATHAN<br><small>BY THE STUDENTS · FOR THE STUDENTS</small></span></div><div class="dept-pdf-head-right"><span class="dept-pdf-badge">GOLDEN ADMIN</span><small>INTERNAL DEPARTMENT CREDENTIAL</small></div></header>'+
+      '<header class="dept-pdf-head"><div class="dept-pdf-brandline"><strong>VSS</strong><span>VIDYARTHI SEVA SANGATHAN<br><small>BY THE STUDENTS · FOR THE STUDENTS</small></span></div><div class="dept-pdf-head-right"><span class="dept-pdf-badge">CORE MEMBER · GOLDEN ADMIN</span><small>INTERNAL DEPARTMENT CREDENTIAL</small></div></header>'+
       '<div class="dept-pdf-main">'+
-       '<section class="dept-pdf-profile">'+photoHtml+'<div class="dept-pdf-person"><span class="dept-pdf-eyebrow">DEPARTMENT ADMINISTRATOR</span><h1>'+esc(a.full_name)+'</h1><p class="dept-pdf-designation">'+esc(designation)+'</p><span class="dept-pdf-department">'+esc(dept)+'</span><div class="dept-pdf-id-number">ADMIN ID <strong>'+id+'</strong></div><span class="dept-pdf-status '+(a.is_active?"is-active":"is-inactive")+'">'+status+'</span></div></section>'+
+       '<section class="dept-pdf-profile">'+photoHtml+'<div class="dept-pdf-person"><span class="dept-pdf-eyebrow">CORE MEMBER · DEPARTMENT ADMINISTRATOR</span><h1>'+esc(a.full_name)+'</h1><p class="dept-pdf-designation">'+esc(designation)+'</p><span class="dept-pdf-department">'+esc(dept)+'</span><div class="dept-pdf-id-number">CORE ADMIN ID <strong>'+id+'</strong></div><span class="dept-pdf-status '+(a.is_active?"is-active":"is-inactive")+'">'+status+'</span></div></section>'+
        '<section class="dept-pdf-details"><h2>ACCOUNT & APPOINTMENT DETAILS</h2>'+
         '<div class="dept-pdf-detail"><span>Registered email</span><strong>'+esc(a.email||"Not recorded")+'</strong></div>'+
-        '<div class="dept-pdf-detail"><span>Administrator ID</span><strong>'+id+'</strong></div>'+
+        '<div class="dept-pdf-detail"><span>Core Admin ID</span><strong>'+id+'</strong></div>'+
         '<div class="dept-pdf-detail"><span>Designation</span><strong>'+esc(designation)+'</strong></div>'+
         '<div class="dept-pdf-detail"><span>Assigned department</span><strong>'+esc(dept)+'</strong></div>'+
-        '<div class="dept-pdf-detail"><span>Account type</span><strong>Department Administrator · Golden</strong></div>'+
+        '<div class="dept-pdf-detail"><span>Membership class</span><strong>VSS Core Member · Golden Department Admin</strong></div>'+
         '<div class="dept-pdf-detail"><span>Issue / created date</span><strong>'+esc(issued)+'</strong></div>'+
         '<div class="dept-pdf-detail"><span>Issuing authority</span><strong>Main Administrator · VSS</strong></div>'+
        '</section>'+
