@@ -14,7 +14,7 @@ This guide separates a fresh installation from an existing project. Back up the 
 8. `event-gallery-migration.sql` and `homepage-gallery-migration.sql` — gallery/event additions.
 9. `public-bulletin-access-migration.sql` — public bulletin read access.
 10. `core-member-premium-cards.sql` — premium card request and admin review workflow.
-11. `OTP-SESSION-PREPARE.sql` — add the OTP session fields before deploying the new Edge Function; this is additive and keeps the old page working.
+11. `OTP-LOGIN-REPAIR.sql` — ensure the member block/session columns exist and install atomic OTP issue/consume RPCs. This is additive and preserves existing member rows.
 12. Deploy the updated `vss-member-otp` Edge Function, configure its secrets, and deploy the updated member page.
 13. After the new member page is live and smoke-tested, run `SECURITY-HARDENING-MIGRATION.sql` to revoke legacy ID-plus-email RPC access.
 
@@ -25,7 +25,7 @@ Some SQL files were authored at different points in the project and may repeat d
 - Identify which migrations have already been applied; do not rerun the full sequence.
 - Take a database backup/export.
 - Apply only missing migrations, respecting dependencies such as `is_blocked` being added before premium-card logic.
-- Apply OTP-SESSION-PREPARE.sql before deploying the new Edge Function.
+- Apply OTP-LOGIN-REPAIR.sql before deploying the updated Edge Function. It includes the session columns from OTP-SESSION-PREPARE.sql and adds atomic OTP throttling/consumption.
 - Deploy the Edge Function, then the updated member page, and only then apply SECURITY-HARDENING-MIGRATION.sql.
 - Run the release checklist and verify registration, member OTP, profile updates, admin login, permissions, notices, events and premium card approval.
 
@@ -43,5 +43,6 @@ Some SQL files were authored at different points in the project and may repeat d
 - `homepage-gallery-migration.sql`
 - `public-bulletin-access-migration.sql`
 - `core-member-premium-cards.sql`
-- `OTP-SESSION-PREPARE.sql`
+- `OTP-SESSION-PREPARE.sql` (legacy preparation step; superseded by OTP-LOGIN-REPAIR.sql)
+- `OTP-LOGIN-REPAIR.sql`
 - `SECURITY-HARDENING-MIGRATION.sql`

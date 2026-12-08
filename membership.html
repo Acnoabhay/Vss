@@ -570,8 +570,23 @@ window.addEventListener('afterprint',()=>{document.body.classList.remove('printi
 // Existing-member access requires a short-lived email OTP session.
 const VSS_OTP_ENDPOINT=SUPABASE_URL+'/functions/v1/vss-member-otp';
 async function vssOtp(action,payload){
- const r=await fetch(VSS_OTP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({action,...payload})});
- const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Verification failed.');return d;
+ let response;
+ try{
+  response=await fetch(VSS_OTP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({action,...payload}),cache:'no-store'});
+ }catch(_error){
+  throw new Error('Could not connect to VSS email verification. Check your internet connection and try again.');
+ }
+ const raw=await response.text();let data={};
+ try{data=raw?JSON.parse(raw):{};}catch(_error){}
+ if(!response.ok){
+  const detail=String(data.error||data.message||'').trim();
+  if(response.status===404)throw new Error('VSS email verification service was not found. The vss-member-otp Edge Function must be deployed.');
+  if(response.status===429)throw new Error(detail||'Too many attempts. Please wait before trying again.');
+  if(response.status>=500)throw new Error(detail||'VSS email verification is temporarily unavailable. Please contact the VSS administrator.');
+  throw new Error(detail||'Verification request failed (HTTP '+response.status+').');
+ }
+ if(!data||typeof data!=='object')throw new Error('The verification service returned an invalid response. Please try again.');
+ return data;
 }
 function openVerifiedMember(member,email,token){
  $('accessCardPhoto').crossOrigin='anonymous';$('accessCardPhoto').src=member.photo_url||'';
@@ -861,7 +876,7 @@ function launchConfetti(){
 
 </script><script>
 (()=>{const root=document.documentElement,key='vss-theme';root.dataset.theme='light';try{localStorage.removeItem(key);}catch(e){}const b=document.getElementById('themeToggle');if(b)b.textContent='☾';
- try{const member=JSON.parse(sessionStorage.getItem('vss-member-session')||'null');if(member&&member.membership_no){const header=document.querySelector('.top');const avatar=document.createElement('img');avatar.className='member-profile-top';avatar.alt='Member profile';avatar.src=member.photo_url||'';avatar.onerror=()=>avatar.style.display='none';const label=document.createElement('span');label.style.cssText='color:white;font-size:12px;font-weight:750';label.textContent=(member.full_name||'Member').split(' ')[0];header.insertBefore(avatar,header.querySelector('a'));header.insertBefore(label,header.querySelector('a'));const no=document.getElementById('accessMembershipNo'),em=document.getElementById('accessEmail');if(no&&em){no.value=member.membership_no;em.value=member.email||'';document.getElementById('accessRequestForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}}}catch(e){}
+ try{const member=JSON.parse(sessionStorage.getItem('vss-member-session')||'null');if(member&&member.membership_no){const header=document.querySelector('.top');const avatar=document.createElement('img');avatar.className='member-profile-top';avatar.alt='Member profile';avatar.src=member.photo_url||'';avatar.onerror=()=>avatar.style.display='none';const label=document.createElement('span');label.style.cssText='color:white;font-size:12px;font-weight:750';label.textContent=(member.full_name||'Member').split(' ')[0];header.insertBefore(avatar,header.querySelector('a'));header.insertBefore(label,header.querySelector('a'));const no=document.getElementById('accessMembershipNo'),em=document.getElementById('accessEmail');if(no&&em){no.value=member.membership_no;em.value=member.email||'';const msg=document.getElementById('accessMsg');if(msg)msg.textContent='For security, verify your registered email again to resume your member session.';}}}catch(e){}
 })();
 </script><script>
 (()=>{

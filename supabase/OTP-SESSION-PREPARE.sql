@@ -1,4 +1,6 @@
--- VSS OTP session schema preparation
+-- LEGACY VSS OTP session schema preparation
+-- New deployments should run OTP-LOGIN-REPAIR.sql instead; it includes these
+-- session columns and adds the atomic OTP issue/consume RPCs used by the current Edge Function.
 -- Apply after schema.sql and user-management-migration.sql, and after the
 -- core-member-premium-cards.sql migration if premium-card features are enabled.
 -- This additive step is safe to run before deploying the updated Edge Function.
