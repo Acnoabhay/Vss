@@ -685,9 +685,33 @@ function setupRoleWorkspace(){
  $("tab-admin-management").classList.toggle("hidden",currentAdminRole!=="main");
  $("side-title");const title=document.querySelector(".side-title");if(title)title.textContent=currentAdminRole==="main"?"MAIN ADMIN WORKSPACE":currentAdminRole==="academic"?"ACADEMIC COMMITTEE":currentAdminRole==="technical"?"TECHNICAL TEAM":currentAdminRole==="organizing"?"ORGANIZING DEPARTMENT":"ADMINISTRATION DEPT";
  const head=document.querySelector("#appView .page-head");if(currentAdminRole!=="main"&&head){const p=document.createElement("p");p.className="muted";p.textContent="Signed in with restricted "+currentAdminRole+" department access.";head.appendChild(p);}
- if(currentAdminRole==="main"){loadDepartmentAdmins();}
+ if(currentAdminRole==="main"){loadDepartmentAdmins();}else{const top=document.querySelector(".top");if(top&&!document.getElementById("myAdminProfileButton")){const btn=document.createElement("button");btn.id="myAdminProfileButton";btn.className="light action";btn.textContent="My profile";btn.addEventListener("click",openMyAdminProfile);top.appendChild(btn);}}
 }
 async function callAdminManager(body){const {data,error}=await db.functions.invoke("vss-admin-manage",{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+
+async function openMyAdminProfile(){
+ try{
+  const {data:{user},error:userError}=await db.auth.getUser();if(userError||!user)throw new Error("Please sign in again.");
+  const result=await callAdminManager({action:"get_self_profile"});const profile=result.profile;
+  const fullName=prompt("Your full name:",profile.full_name||"");if(fullName===null)return;
+  const email=prompt("Your login email:",profile.email||user.email||"");if(email===null)return;
+  if(fullName.trim().length<2||!/^\S+@\S+\.\S+$/.test(email.trim()))throw new Error("Enter a valid name and email.");
+  let photoUrl=profile.photo_url||undefined;
+  if(confirm("Do you also want to add or replace your profile photo?")){
+   const picker=document.createElement("input");picker.type="file";picker.accept="image/jpeg,image/png,image/webp";
+   const file=await new Promise(resolve=>{picker.onchange=()=>resolve(picker.files?.[0]||null);picker.click();});
+   if(file){if(file.size>5*1024*1024)throw new Error("Choose an image smaller than 5 MB.");
+    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const path="admin-profiles/"+user.id+"-"+Date.now()+"."+ext;
+    const {error:uploadError}=await db.storage.from("vss-event-gallery").upload(path,file,{upsert:false,contentType:file.type});if(uploadError)throw uploadError;
+    photoUrl=db.storage.from("vss-event-gallery").getPublicUrl(path).data.publicUrl;
+   }
+  }
+  await callAdminManager({action:"self_profile",full_name:fullName.trim(),email:email.trim(),...(photoUrl!==undefined?{photo_url:photoUrl}:{})});
+  alert("Profile updated. If you changed your email, follow any confirmation email from Supabase, then sign in with the new address.");
+ }catch(err){alert(err.message||"Could not update your profile.");}
+}
+
 
 function openAdminPermissions(userId,admin){
  if(!admin)return;editingPermissionsUser=userId;
@@ -714,21 +738,23 @@ async function loadDepartmentAdmins(){
  const rows=$("deptAdminRows");if(!rows)return;rows.innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';
  try{
   const {data,error}=await db.from("vss_admin_accounts").select("user_id,full_name,email,department,designation,is_active,created_at,photo_url").order("created_at",{ascending:false});if(error)throw error;
-  rows.innerHTML=(data||[]).length?(data||[]).map(a=>'<tr><td>'+esc(a.full_name)+'</td><td>'+esc(a.email)+'</td><td>'+esc(({academic:"Academic Committee VSS",technical:"Technical Team VSS",administration:"Administration Dept VSS",organizing:"Organizing Department VSS"})[a.department])+'<br><small>'+esc(a.designation||"Designation not assigned")+'</small></td><td><span class="pill '+(a.is_active?"live":"")+'">'+(a.is_active?"Active":"Disabled")+'</span></td><td><div class="toolbar"><button class="light action" data-dept-photo="'+esc(a.user_id)+'">'+(a.photo_url?"Update photo":"Add photo")+'</button><button class="light action" data-dept-card="'+esc(a.user_id)+'">View both IDs</button></div></td><td><div class="toolbar"><button class="light action" data-dept-permissions="'+esc(a.user_id)+'">Permissions</button><button class="light action" data-dept-edit="'+esc(a.user_id)+'">Edit department / designation</button><button class="'+(a.is_active?"danger":"primary")+' action" data-dept-toggle="'+esc(a.user_id)+'" data-active="'+String(a.is_active)+'">'+(a.is_active?"Disable":"Activate")+'</button><button class="light action" data-dept-reset="'+esc(a.user_id)+'">Reset password</button></div></td></tr>').join(""):'<tr><td colspan="6" class="empty">No departmental accounts yet.</td></tr>';
+  rows.innerHTML=(data||[]).length?(data||[]).map(a=>'<tr><td>'+esc(a.full_name)+'</td><td>'+esc(a.email)+'</td><td>'+esc(({academic:"Academic Committee VSS",technical:"Technical Team VSS",administration:"Administration Dept VSS",organizing:"Organizing Department VSS"})[a.department])+'<br><small>'+esc(a.designation||"Designation not assigned")+'</small></td><td><span class="pill '+(a.is_active?"live":"")+'">'+(a.is_active?"Active":"Disabled")+'</span></td><td><div class="toolbar"><button class="light action" data-dept-photo="'+esc(a.user_id)+'">'+(a.photo_url?"Update photo":"Add photo")+'</button><button class="light action" data-dept-card="'+esc(a.user_id)+'">View both IDs</button></div></td><td><div class="toolbar"><button class="light action" data-dept-permissions="'+esc(a.user_id)+'">Permissions</button><button class="light action" data-dept-edit="'+esc(a.user_id)+'">Edit profile / role</button><button class="'+(a.is_active?"danger":"primary")+' action" data-dept-toggle="'+esc(a.user_id)+'" data-active="'+String(a.is_active)+'">'+(a.is_active?"Disable":"Activate")+'</button><button class="light action" data-dept-reset="'+esc(a.user_id)+'">Reset password</button></div></td></tr>').join(""):'<tr><td colspan="6" class="empty">No departmental accounts yet.</td></tr>';
   rows.querySelectorAll("[data-dept-permissions]").forEach(b=>b.addEventListener("click",()=>openAdminPermissions(b.dataset.deptPermissions,(data||[]).find(x=>x.user_id===b.dataset.deptPermissions))));
   rows.querySelectorAll("[data-dept-toggle]").forEach(b=>b.addEventListener("click",async()=>{try{await callAdminManager({action:"set_active",user_id:b.dataset.deptToggle,is_active:b.dataset.active!=="true"});await loadDepartmentAdmins();}catch(e){$("deptAdminListMsg").textContent=e.message;}}));
   rows.querySelectorAll("[data-dept-reset]").forEach(b=>b.addEventListener("click",async()=>{const p=prompt("Enter a new password (at least 12 characters):");if(p===null)return;try{await callAdminManager({action:"reset_password",user_id:b.dataset.deptReset,password:p});$("deptAdminListMsg").textContent="Password updated. Share it securely with the account holder.";}catch(e){$("deptAdminListMsg").textContent=e.message;}}));
   rows.querySelectorAll("[data-dept-edit]").forEach(b=>b.addEventListener("click",async()=>{
    const a=(data||[]).find(x=>x.user_id===b.dataset.deptEdit);if(!a)return;
+   const fullName=prompt("Administrator full name:",a.full_name||"");if(fullName===null)return;
+   const email=prompt("Administrator login email:",a.email||"");if(email===null)return;
    const departments=[["academic","Academic Committee VSS"],["technical","Technical Team VSS"],["administration","Administration Department VSS"],["organizing","Organizing Department VSS"]];
    const options=departments.map((d,i)=>(i+1)+". "+d[1]).join("\n");
    const choice=prompt("Choose department by number:\n"+options, String(Math.max(1,departments.findIndex(d=>d[0]===a.department)+1)));
    if(choice===null)return;const selected=departments[Number(choice)-1];if(!selected){$("deptAdminListMsg").textContent="Invalid department choice.";return;}
-   const designation=prompt("Enter the person's designation (not their administrator role):",a.designation||"");
-   if(designation===null)return;if(designation.trim().length<2){$("deptAdminListMsg").textContent="Please enter a valid designation.";return;}
-   try{b.disabled=true;await callAdminManager({action:"update_profile",user_id:a.user_id,department:selected[0],designation:designation.trim()});$("deptAdminListMsg").textContent="Department and designation updated. Both ID versions now use the new details.";await loadDepartmentAdmins();}catch(e){$("deptAdminListMsg").textContent=e.message||"Could not update administrator details.";}finally{b.disabled=false;}
+   const designation=prompt("Enter the person's designation:",a.designation||"");
+   if(designation===null)return;if(fullName.trim().length<2||designation.trim().length<2||!/^\S+@\S+\.\S+$/.test(email.trim())){$("deptAdminListMsg").textContent="Enter a valid name, email and designation.";return;}
+   try{b.disabled=true;await callAdminManager({action:"update_profile",user_id:a.user_id,full_name:fullName.trim(),email:email.trim(),department:selected[0],designation:designation.trim()});$("deptAdminListMsg").textContent="Name, login email, department and designation updated.";await loadDepartmentAdmins();}catch(e){$("deptAdminListMsg").textContent=e.message||"Could not update administrator details.";}finally{b.disabled=false;}
   }));
-  rows.querySelectorAll("[data-dept-photo]").forEach(b=>b.addEventListener("click",()=>{const picker=document.createElement("input");picker.type="file";picker.accept="image/jpeg,image/png,image/webp";picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(file.size>5*1024*1024){$("deptAdminListMsg").textContent="Choose an image smaller than 5 MB.";return;}try{b.disabled=true;$("deptAdminListMsg").textContent="Uploading admin photo…";const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path="admin-profiles/"+b.dataset.deptPhoto+"-"+Date.now()+"."+ext;const {error:upErr}=await db.storage.from("vss-event-gallery").upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const url=db.storage.from("vss-event-gallery").getPublicUrl(path).data.publicUrl;const {error:saveErr}=await db.from("vss_admin_accounts").update({photo_url:url,updated_at:new Date().toISOString()}).eq("user_id",b.dataset.deptPhoto);if(saveErr)throw saveErr;$("deptAdminListMsg").textContent="Admin photo saved. It will appear on the public VSS team page.";await loadDepartmentAdmins();}catch(err){$("deptAdminListMsg").textContent=err.message||"Photo upload failed.";}finally{b.disabled=false;}};picker.click();}));
+  rows.querySelectorAll("[data-dept-photo]").forEach(b=>b.addEventListener("click",()=>{const picker=document.createElement("input");picker.type="file";picker.accept="image/jpeg,image/png,image/webp";picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(file.size>5*1024*1024){$("deptAdminListMsg").textContent="Choose an image smaller than 5 MB.";return;}try{b.disabled=true;$("deptAdminListMsg").textContent="Uploading admin photo…";const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path="admin-profiles/"+b.dataset.deptPhoto+"-"+Date.now()+"."+ext;const {error:upErr}=await db.storage.from("vss-event-gallery").upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const url=db.storage.from("vss-event-gallery").getPublicUrl(path).data.publicUrl;await callAdminManager({action:"set_admin_photo",user_id:b.dataset.deptPhoto,photo_url:url});$("deptAdminListMsg").textContent="Admin photo saved. It will appear on the public VSS team page.";await loadDepartmentAdmins();}catch(err){$("deptAdminListMsg").textContent=err.message||"Photo upload failed.";}finally{b.disabled=false;}};picker.click();}));
   rows.querySelectorAll("[data-dept-card]").forEach(b=>b.addEventListener("click",()=>{
    const a=(data||[]).find(x=>x.user_id===b.dataset.deptCard);if(!a)return;
    const dept=({academic:"Academic Committee VSS",technical:"Technical Team VSS",administration:"Administration Department VSS"})[a.department]||"VSS Department";
