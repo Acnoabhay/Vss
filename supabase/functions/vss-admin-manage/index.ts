@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ error: "Invalid request body." }, 400); }
   const action = String(body.action || "");
   const isMainAdmin = (actor.email || "").toLowerCase() === "info.vsscommunity@gmail.com";
-  if (!isMainAdmin && action !== "self_profile") {
+  if (!isMainAdmin && action !== "self_profile" && action !== "get_self_profile") {
     return json({ error: "Only the VSS Main Admin can manage other departmental accounts." }, 403);
   }
   if (action === "get_self_profile") {
