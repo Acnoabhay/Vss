@@ -35,6 +35,13 @@ Deno.serve(async (req) => {
   if (!isMainAdmin && action !== "self_profile") {
     return json({ error: "Only the VSS Main Admin can manage other departmental accounts." }, 403);
   }
+  if (action === "get_self_profile") {
+    const { data: profile, error } = await admin.from("vss_admin_accounts")
+      .select("full_name,email,photo_url").eq("user_id", actor.id).eq("is_active", true).maybeSingle();
+    if (error || !profile) return json({ error: error?.message || "Active departmental admin account not found." }, 404);
+    return json({ success: true, profile });
+  }
+
   if (action === "self_profile") {
     const fullName = String(body.full_name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
