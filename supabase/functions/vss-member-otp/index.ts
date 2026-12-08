@@ -10,7 +10,7 @@ const cors = {
   "Vary": "Origin",
   "Content-Type": "application/json",
 };
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: cors });
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Cache-Control": "no-store" } });
 const hex = (bytes: Uint8Array) => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
 async function digest(value: string) {
   return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))));
@@ -57,24 +57,23 @@ Deno.serve(async (req) => {
 
     if (action === "request") {
       const email = String(body.email || "").trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || String(member.email).toLowerCase() !== email) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || String(member.email || "").trim().toLowerCase() !== email) {
         return json({ error: "The VSS ID and registered email do not match." }, 400);
       }
-      const recent = await db("vss_member_email_otps?select=last_sent_at&membership_no=eq." + encodeURIComponent(membershipNo) + "&limit=1");
-      if (recent?.length && Date.now() - new Date(recent[0].last_sent_at).getTime() < 60000) return json({ error: "Please wait 60 seconds before requesting another code." }, 429);
       const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
       const otpHash = await digest(membershipNo + ":" + email + ":" + otp + ":" + pepper);
-      await db("vss_member_email_otps?on_conflict=membership_no", {
-        method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify({ membership_no: membershipNo, email, otp_hash: otpHash, expires_at: new Date(Date.now() + 5 * 60000).toISOString(), attempts: 0, last_sent_at: new Date().toISOString(), session_token_hash: null, session_expires_at: null, verified_at: null })
+      const reserved = await db("rpc/vss_issue_member_otp", {
+        method: "POST",
+        body: JSON.stringify({ p_membership_no: membershipNo, p_email: email, p_otp_hash: otpHash })
       });
+      if (reserved !== true) return json({ error: "Please wait 60 seconds before requesting another code." }, 429);
       const mail = await fetch("https://api.resend.com/emails", {
         method: "POST", headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
         body: JSON.stringify({ from, to: [email], subject: "Your VSS Member Portal verification code",
           html: "<div style='font-family:Arial,sans-serif;max-width:520px;margin:auto;padding:24px;color:#17191d'><h2 style='color:#b51220'>VSS Community</h2><p>Your one-time verification code is:</p><div style='font-size:32px;font-weight:800;letter-spacing:8px;padding:16px;background:#f4f5f7;border-radius:10px;text-align:center'>" + otp + "</div><p>This code expires in 5 minutes. Do not share it with anyone.</p><p style='color:#68707b;font-size:12px'>If you did not request this code, ignore this email.</p></div>" })
       });
       if (!mail.ok) {
-        await db("vss_member_email_otps?membership_no=eq." + encodeURIComponent(membershipNo), { method: "DELETE" }).catch(() => null);
+        await db("vss_member_email_otps?membership_no=eq." + encodeURIComponent(membershipNo) + "&otp_hash=eq." + encodeURIComponent(otpHash), { method: "DELETE" }).catch(() => null);
         return json({ error: "The verification email could not be sent. Please try again later." }, 502);
       }
       return json({ success: true, message: "Verification code sent." });
@@ -84,19 +83,15 @@ Deno.serve(async (req) => {
       const email = String(body.email || "").trim().toLowerCase();
       const otp = String(body.otp || "").trim();
       if (String(member.email).toLowerCase() !== email || !/^\d{6}$/.test(otp)) return json({ error: "The verification code is invalid." }, 400);
-      const rows = await db("vss_member_email_otps?select=email,otp_hash,expires_at,attempts&membership_no=eq." + encodeURIComponent(membershipNo) + "&limit=1");
-      const row = rows?.[0];
-      if (!row || String(row.email).toLowerCase() !== email || row.otp_hash === "VERIFIED") return json({ error: "Request a new verification code first." }, 400);
-      if (new Date(row.expires_at).getTime() <= Date.now()) {
-        await db("vss_member_email_otps?membership_no=eq." + encodeURIComponent(membershipNo), { method: "DELETE" });
-        return json({ error: "The code has expired. Request a new one." }, 400);
-      }
-      if (Number(row.attempts) >= 5) return json({ error: "Too many incorrect attempts. Request a new code." }, 429);
       const candidate = await digest(membershipNo + ":" + email + ":" + otp + ":" + pepper);
-      if (candidate !== row.otp_hash) {
-        await db("vss_member_email_otps?membership_no=eq." + encodeURIComponent(membershipNo), { method: "PATCH", body: JSON.stringify({ attempts: Number(row.attempts) + 1 }) });
-        return json({ error: "Incorrect verification code." }, 400);
-      }
+      const verification = await db("rpc/vss_consume_member_otp", {
+        method: "POST",
+        body: JSON.stringify({ p_membership_no: membershipNo, p_email: email, p_candidate_hash: candidate })
+      });
+      if (verification === "expired") return json({ error: "The code has expired. Request a new one." }, 400);
+      if (verification === "locked") return json({ error: "Too many incorrect attempts. Request a new code." }, 429);
+      if (verification === "incorrect") return json({ error: "Incorrect verification code." }, 400);
+      if (verification !== "verified") return json({ error: "Request a new verification code first." }, 400);
       const sessionToken = crypto.randomUUID() + crypto.randomUUID();
       const sessionExpiry = new Date(Date.now() + 30 * 60000).toISOString();
       await db("vss_member_email_otps?membership_no=eq." + encodeURIComponent(membershipNo), {
