@@ -528,6 +528,24 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
  body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-bottom{break-inside:avoid!important;page-break-inside:avoid!important}
 }
 </style>
+<style>
+
+/* VSS ADMIN ID EXPERIENCE — balanced card stage and clean preview controls */
+#adminIdPreviewPanel{width:100%;max-width:1120px;margin:18px auto;padding:clamp(14px,2.2vw,26px);box-sizing:border-box;overflow:hidden}
+#adminIdPreviewPanel .panel-head{align-items:center;gap:14px;flex-wrap:wrap}
+#adminIdPreviewPanel .toolbar{display:flex;gap:10px;flex-wrap:wrap}
+#adminIdPreviewPanel #departmentCardMode{width:100%;min-width:0}
+#adminIdPreviewPanel .admin-id-stage{width:100%;min-width:0;padding:clamp(12px,2.5vw,28px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#f4f6fa,#e8edf4);box-sizing:border-box;overflow:hidden}
+#adminIdPreviewPanel .dept-card-flip-wrap{width:min(100%,560px)!important;margin:0 auto!important}
+#adminIdPreviewPanel .dept-card-flip{width:100%;min-width:0}
+#adminIdPreviewPanel .dept-card-face{width:100%;max-width:100%;overflow:hidden}
+#adminIdPreviewPanel .dept-id-sheet{width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
+#adminIdPreviewPanel #departmentPdfMode{width:100%;min-width:0;box-sizing:border-box}
+#adminIdPreviewPanel #departmentAdminPdfDocument{max-width:100%;min-width:0}
+#adminIdPreviewPanel #printDepartmentAdminId{min-width:min(240px,100%)}
+@media(max-width:650px){#adminIdPreviewPanel{padding:12px}#adminIdPreviewPanel .admin-id-stage{padding:8px}#adminIdPreviewPanel .dept-card-flip-wrap{max-width:100%!important}}
+
+</style>
 </head>
 <body class="vss-admin-page">
 <a class="vss-skip-link" href="#main-content">Skip to content</a>
