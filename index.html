@@ -607,6 +607,7 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 <link rel="stylesheet" href="assets/vss-minimal-theme.css?v=2">
 <link rel="stylesheet" href="assets/vss-tabler-theme.css?v=2">
   <link rel="stylesheet" href="assets/vss-sequoia-system.css?v=1">
+  <link rel="stylesheet" href="assets/vss-visual-polish.css?v=1">
 </head>
 <body class="vss-public-page">
 <div class="topline"></div>
@@ -925,13 +926,13 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
  async function setupPhotoShow(){
  const root=document.getElementById('homeGallerySlider');if(!root)return;
  const stage=document.getElementById('homeGalleryStage'),dots=document.getElementById('homeGalleryDots'),count=document.getElementById('homeGalleryCount'),hero=document.getElementById('homeHeroBackdrop');
- let slides=[],active=0,timer=null,heroTimer=null,paused=false,heroImages=[];
+ let slides=[],active=0,timer=null,heroTimer=null,paused=false,heroImages=[],heroActive=-1;
  const showEmpty=msg=>{stage.innerHTML='';const p=document.createElement('p');p.className='updates-empty';p.textContent=msg;stage.appendChild(p);count.textContent='Event gallery';};
  function show(i){if(!slides.length)return;active=(i+slides.length)%slides.length;slides.forEach((el,n)=>{el.classList.toggle('is-active',n===active);el.setAttribute('aria-hidden',n===active?'false':'true')});dots.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-current',n===active?'true':'false'));count.textContent=(active+1)+' / '+slides.length;}
  function stop(){if(timer)clearInterval(timer);timer=null}
  function start(){stop();if(!reduced&&!paused&&slides.length>1)timer=setInterval(()=>show(active+1),5600)}
  function stopHero(){if(heroTimer)clearInterval(heroTimer);heroTimer=null}
- function startHero(){stopHero();if(heroImages.length>1&&!document.hidden)heroTimer=setInterval(()=>{const next=(heroImages.findIndex(x=>x.classList.contains('active'))+1)%heroImages.length;heroImages.forEach((el,i)=>el.classList.toggle('active',i===next));},7600)}
+ function setHero(i){if(!heroImages.length)return;heroActive=(i+heroImages.length)%heroImages.length;heroImages.forEach((el,n)=>el.classList.toggle('active',n===heroActive));}function startHero(){stopHero();if(heroImages.length>1&&!document.hidden)heroTimer=setInterval(()=>setHero(heroActive+1),7600)}
  root.addEventListener('mouseenter',()=>{paused=true;stop()});root.addEventListener('mouseleave',()=>{paused=false;start()});root.addEventListener('focusin',()=>{paused=true;stop()});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){paused=false;start()}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopHero()}else{start();startHero()}});
  document.getElementById('homeGalleryPrev').addEventListener('click',()=>{show(active-1);start()});
@@ -942,7 +943,7 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
  // Start the hero slideshow immediately with existing VSS, family, event and Head photos.
  const localPhotos=['assets/alumni-meet-2026-01.jpg','assets/alumni-meet-2026-02.jpg','assets/alumni-meet-2026-03.jpg','assets/alumni-meet-2026-04.jpg','assets/alumni-meet-2026-05.jpg','assets/vss-family-01.jpg','assets/vss-family-02.jpg','assets/vss-family-03.jpg','assets/vss-family-04.jpg','assets/abhay-baghel.webp','assets/abhay-baghel.jpg','assets/khileshwar-verma.webp','assets/prachet-sinha.webp','assets/vss-community.jpg'];
  localPhotos.forEach(src=>{if(!hero||hero.dataset.sources?.split('|').includes(src))return;hero.dataset.sources=(hero.dataset.sources?hero.dataset.sources+'|':'')+src;const layer=document.createElement('div');layer.className='home-hero-photo';const img=document.createElement('img');img.src=src;img.alt='';img.loading=heroImages.length?'lazy':'eager';img.decoding='async';img.onerror=()=>{layer.remove();heroImages=heroImages.filter(x=>x!==layer)};layer.appendChild(img);hero.appendChild(layer);heroImages.push(layer);});
- if(heroImages.length){heroImages[0].classList.add('active');startHero();}
+ if(heroImages.length){setHero(0);startHero();}
  try{
   if(!window.supabase||!window.supabase.createClient)throw new Error('Gallery service unavailable');
   const db=window.supabase.createClient('https://aukiryqoqpotjuuqwsec.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF1a2lyeXFvcXBvdGp1dXF3c2VjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzNTk5MTcsImV4cCI6MjExMDkzNTkxN30.fqfDg2bU70gT3RpRp0cOYyZhusUwLuathrFI42p3v_w');
@@ -961,9 +962,9 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
    const caption=document.createElement('figcaption');const date=event.event_date?new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(event.event_date)):'VSS community event';caption.textContent=(event.title||'VSS Event')+(event.description?' — '+event.description:'')+' · '+date;
    const backdrop=document.createElement('div');backdrop.className='home-gallery-backdrop';const backdropImg=document.createElement('img');backdropImg.src=event.image_url;backdropImg.alt='';backdropImg.loading=i===0?'eager':'lazy';backdrop.appendChild(backdropImg);figure.append(backdrop,img,caption);stage.appendChild(figure);slides.push(figure);
    const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show event photo '+(i+1));dot.addEventListener('click',()=>{show(i);start()});dots.appendChild(dot);
-   if(hero){const bg=document.createElement('div');bg.className='home-hero-photo'+(i===0?' active':'');const background=document.createElement('img');background.src=event.image_url;background.alt='';background.loading=i===0?'eager':'lazy';bg.appendChild(background);hero.appendChild(bg);heroImages.push(bg);}
+   if(hero){const bg=document.createElement('div');bg.className='home-hero-photo';const background=document.createElement('img');background.src=event.image_url;background.alt='';background.loading=i===0?'eager':'lazy';bg.appendChild(background);hero.appendChild(bg);heroImages.push(bg);}
   });
-  show(0);start();startHero();
+  show(0);setHero(0);start();startHero();
  }catch(err){console.warn('VSS event gallery could not load',err);showEmpty('The event gallery is being connected. Please check again shortly.');}
 }
  function setupUpdates(){
@@ -1038,5 +1039,6 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
 <script src="assets/vss-3d-paper.js" defer></script>
+<script src="assets/vss-gallery-viewer.js?v=1"></script>
 </body>
 </html>
