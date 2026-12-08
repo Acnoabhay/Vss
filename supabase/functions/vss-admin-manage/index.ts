@@ -26,13 +26,15 @@ Deno.serve(async (req) => {
   const token = authHeader.slice(7);
   const { data: authData, error: authError } = await admin.auth.getUser(token);
   const actor = authData?.user;
-  if (authError || !actor || (actor.email || "").toLowerCase() !== "info.vsscommunity@gmail.com") {
-    return json({ error: "Only the VSS Main Admin can manage departmental accounts." }, 403);
-  }
+  if (authError || !actor) return json({ error: "Authentication failed. Please sign in again." }, 401);
 
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "Invalid request body." }, 400); }
   const action = String(body.action || "");
+  const isMainAdmin = (actor.email || "").toLowerCase() === "info.vsscommunity@gmail.com";
+  if (!isMainAdmin && action !== "self_profile") {
+    return json({ error: "Only the VSS Main Admin can manage other departmental accounts." }, 403);
+  }
   if (action === "self_profile") {
     const fullName = String(body.full_name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
