@@ -33,6 +33,53 @@ Deno.serve(async (req) => {
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "Invalid request body." }, 400); }
   const action = String(body.action || "");
+  if (action === "self_profile") {
+    const fullName = String(body.full_name || "").trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    const photoUrl = body.photo_url === undefined ? undefined : String(body.photo_url || "").trim();
+    if (fullName.length < 2 || fullName.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        (photoUrl !== undefined && photoUrl.length > 2048)) {
+      return json({ error: "Enter a valid name and email address." }, 400);
+    }
+    const { data: ownAccount, error: ownError } = await admin.from("vss_admin_accounts")
+      .select("user_id").eq("user_id", actor.id).eq("is_active", true).maybeSingle();
+    if (ownError || !ownAccount) return json({ error: "Active departmental admin account not found." }, 404);
+    const authUpdate: Record<string, unknown> = { user_metadata: { ...(actor.user_metadata || {}), full_name: fullName } };
+    if (email !== (actor.email || "").toLowerCase()) authUpdate.email = email;
+    const { error: authUpdateError } = await admin.auth.admin.updateUserById(actor.id, authUpdate);
+    if (authUpdateError) return json({ error: authUpdateError.message }, 400);
+    const profileUpdate: Record<string, unknown> = { full_name: fullName, email, updated_at: new Date().toISOString() };
+    if (photoUrl !== undefined) profileUpdate.photo_url = photoUrl;
+    const { error: profileError } = await admin.from("vss_admin_accounts").update(profileUpdate).eq("user_id", actor.id);
+    if (profileError) return json({ error: profileError.message }, 400);
+    return json({ success: true, message: "Your profile was updated. If email confirmation is enabled, confirm the new email before signing in with it." });
+  }
+
+  if (action === "update_profile") {
+    const userId = String(body.user_id || "");
+    const fullName = String(body.full_name || "").trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    const department = String(body.department || "");
+    const designation = String(body.designation || "").trim();
+    if (!userId || fullName.length < 2 || fullName.length > 120 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !["academic", "technical", "administration", "organizing"].includes(department) ||
+        designation.length < 2 || designation.length > 100) {
+      return json({ error: "Enter a valid name, email, department and designation." }, 400);
+    }
+    const { data: target, error: lookupError } = await admin.from("vss_admin_accounts")
+      .select("user_id").eq("user_id", userId).maybeSingle();
+    if (lookupError || !target) return json({ error: lookupError?.message || "Admin account not found." }, 404);
+    const { error: authUpdateError } = await admin.auth.admin.updateUserById(userId, {
+      email, user_metadata: { full_name: fullName }
+    });
+    if (authUpdateError) return json({ error: authUpdateError.message }, 400);
+    const { error } = await admin.from("vss_admin_accounts")
+      .update({ full_name: fullName, email, department, designation, updated_at: new Date().toISOString() }).eq("user_id", userId);
+    if (error) return json({ error: error.message }, 400);
+    return json({ success: true, message: "Name, email, department and designation updated." });
+  }
+
   if (action === "create") {
     const fullName = String(body.full_name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
@@ -85,6 +132,18 @@ Deno.serve(async (req) => {
       .update({ department, designation, updated_at: new Date().toISOString() }).eq("user_id", userId);
     if (error) return json({ error: error.message }, 400);
     return json({ success: true, message: "Department and designation updated." });
+  }
+
+  if (action === "set_admin_photo") {
+    const userId = String(body.user_id || "");
+    const photoUrl = String(body.photo_url || "").trim();
+    if (!userId || !photoUrl || photoUrl.length > 2048 || !/^https:\/\//i.test(photoUrl)) {
+      return json({ error: "A valid uploaded photo URL is required." }, 400);
+    }
+    const { error } = await admin.from("vss_admin_accounts")
+      .update({ photo_url: photoUrl, updated_at: new Date().toISOString() }).eq("user_id", userId);
+    if (error) return json({ error: error.message }, 400);
+    return json({ success: true, message: "Administrator photo updated." });
   }
 
   if (action === "set_permissions") {
