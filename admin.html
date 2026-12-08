@@ -332,6 +332,46 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 <link rel="stylesheet" href="assets/vss-minimal-theme.css?v=2">
 <link rel="stylesheet" href="assets/vss-tabler-theme.css?v=2">
   <link rel="stylesheet" href="assets/vss-sequoia-system.css?v=1">
+<style>
+/* Refined departmental administrator PDF and physical verification area */
+.dept-admin-pdf{position:relative;overflow:hidden;background:linear-gradient(150deg,#fff 0%,#fbfcff 100%)!important;color:#172033!important;border:1px solid #d9e0eb!important;border-radius:16px!important;box-shadow:0 20px 55px rgba(15,23,42,.12)!important}
+.dept-admin-pdf:before{content:"VSS";position:absolute;right:24px;top:120px;font-size:116px;font-weight:950;letter-spacing:-.1em;color:rgba(15,23,42,.035);pointer-events:none}
+.dept-pdf-head{position:relative;z-index:1;border-bottom:3px solid #b91c2b!important;padding-bottom:16px!important}
+.dept-pdf-brand{font-size:32px!important;letter-spacing:.12em!important;color:#a91527!important}
+.dept-pdf-kicker{color:#526078!important;letter-spacing:.11em!important}
+.dept-pdf-badge{border-color:#b91c2b!important;color:#a91527!important;background:#fff7f7}
+.dept-pdf-title{color:#152238!important;font-size:23px!important;letter-spacing:.07em!important}
+.dept-pdf-subtitle{color:#64748b!important}
+.dept-pdf-profile{background:#f4f6fa!important;border:1px solid #dbe2ec!important;border-radius:12px!important}
+.dept-pdf-person h2{color:#142238!important}
+.dept-pdf-person p{color:#536176!important}
+.dept-pdf-section{background:#fff;border-color:#dce3ed!important}
+.dept-pdf-section h3,.dept-pdf-scope h3{color:#a91527!important}
+.dept-pdf-row{border-color:#edf0f5!important}
+.dept-pdf-row span{color:#64748b!important}
+.dept-pdf-row strong{color:#18243a!important}
+.dept-pdf-scope{background:#f7f8fb!important;border-left-color:#b91c2b!important}
+.dept-pdf-scope p{color:#526078!important}
+.dept-pdf-verification{position:relative;z-index:1;margin-top:16px;padding:15px 16px 12px;border:1.5px dashed #aab5c5;border-radius:10px;background:#fcfdff;break-inside:avoid;page-break-inside:avoid}
+.dept-pdf-verification-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+.dept-pdf-verification-head span{font-size:11px;font-weight:900;letter-spacing:.1em;color:#a91527}
+.dept-pdf-verification-head strong{font-size:8px;letter-spacing:.08em;color:#64748b}
+.dept-pdf-verification>p{margin:9px 0 13px;font-size:9px;line-height:1.5;color:#526078}
+.dept-pdf-signature-grid{display:grid;grid-template-columns:1.25fr .8fr .85fr;gap:18px;align-items:end}
+.dept-pdf-signature-field{min-width:0;display:flex;flex-direction:column;gap:5px}
+.dept-pdf-signature-field>span{font-size:9px;font-weight:800;color:#25334a}
+.dept-pdf-signature-line{height:31px;border-bottom:1px solid #334155}
+.dept-pdf-signature-field small{font-size:7px;color:#64748b}
+.dept-pdf-stamp-box{height:42px;border:1px dashed #aab5c5;border-radius:5px}
+.dept-pdf-pending{margin-top:12px;padding:7px 9px;text-align:center;border-radius:5px;background:#f1f5f9;color:#64748b;font-size:8px;font-weight:900;letter-spacing:.12em}
+.dept-pdf-footer{position:relative;z-index:1;color:#526078!important;border-color:#dce3ed!important}
+@media(max-width:650px){.dept-pdf-signature-grid{grid-template-columns:1fr 1fr}.dept-pdf-signature-field:first-child{grid-column:1/-1}}
+@media print{
+ .dept-admin-pdf{border-radius:0!important;background:#fff!important;color:#172033!important;box-shadow:none!important}
+ .dept-pdf-verification{break-inside:avoid!important;page-break-inside:avoid!important}
+ .dept-pdf-signature-line,.dept-pdf-stamp-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
 </head>
 <body class="vss-admin-page">
 <a class="vss-skip-link" href="#main-content">Skip to content</a>
@@ -812,7 +852,7 @@ async function loadDepartmentAdmins(){
     '</div>'+
     '<section class="dept-pdf-scope"><h3>03 · AUTHORISED DEPARTMENT ACCESS</h3><p>'+esc(access)+'</p><p style="margin-top:7px">Access is restricted to the assigned department. Department administrators cannot create or manage other administrator accounts or access the full Main Admin workspace.</p></section>'+
     '<section class="dept-pdf-scope"><h3>04 · IDENTITY & VALIDITY NOTICE</h3><p>This document is an internal identity credential issued by Vidyarthi Seva Sangathan (VSS) for its departmental administration system. It is not an institute, government or statutory identity card and does not represent an official CGIT Raipur or CSVTU appointment. Credential validity depends on the live account status and assigned department permissions.</p></section>'+
-    '<footer class="dept-pdf-footer"><span>Vidyarthi Seva Sangathan · CGIT Raipur</span><span>Digitally generated VSS administrative record</span></footer>';
+    '<section class="dept-pdf-verification"><div class="dept-pdf-verification-head"><span>05 · PHYSICAL VERIFICATION</span><strong>TO BE COMPLETED IN PERSON</strong></div><p>This is a digitally generated document. The identity and current assignment must be checked physically before this section is signed.</p><div class="dept-pdf-signature-grid"><div class="dept-pdf-signature-field"><span>Signature of Administrative Dept.</span><div class="dept-pdf-signature-line"></div><small>Authorised VSS Administrative Representative</small></div><div class="dept-pdf-signature-field"><span>Date of verification</span><div class="dept-pdf-signature-line"></div><small>DD / MM / YYYY</small></div><div class="dept-pdf-signature-field"><span>Department seal / stamp</span><div class="dept-pdf-stamp-box"></div><small>For physical verification</small></div></div><div class="dept-pdf-pending">DIGITALLY GENERATED DOCUMENT · PHYSICAL SIGNATURE PENDING</div></section><footer class="dept-pdf-footer"><span>Vidyarthi Seva Sangathan · CGIT Raipur</span><span>Digitally generated document · VSS administrative record</span></footer>';
    $("departmentCardMode").classList.remove("hidden");$("departmentPdfMode").classList.add("hidden");
    $("showDeptCardMode").className="primary";$("showDeptPdfMode").className="light";
    $("flipDepartmentAdminCard").textContent="↻ Flip card · View back";
