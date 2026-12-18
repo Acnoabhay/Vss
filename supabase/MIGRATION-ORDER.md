@@ -5,24 +5,26 @@ This guide separates a fresh installation from an existing project. Back up the 
 ## Fresh installation
 
 1. `schema.sql` — member table, sequence, registration RPC, photo bucket, base member portal and notices/events foundation.
-2. `dashboard-admin-migration.sql` — admin dashboard tables and policies (if not already included in the current base schema).
-3. `user-management-migration.sql` — blocked-member flag, member limit and admin member operations.
-4. `departmental-admin-migration.sql` — departmental admin roles and RPCs.
-5. `departmental-admin-profiles-migration.sql` and `departmental-admin-designation-migration.sql` — departmental profile/designation additions.
-6. `departmental-admin-rpc-permissions.sql` — departmental RPC permission enforcement.
-7. `admin-permission-management-migration.sql` — granular permission catalogue and grants.
-8. `event-gallery-migration.sql` and `homepage-gallery-migration.sql` — gallery/event additions.
-9. `public-bulletin-access-migration.sql` — public bulletin read access.
-10. `core-member-premium-cards.sql` — premium card request and admin review workflow.
-11. `OTP-LOGIN-REPAIR.sql` — ensure the member block/session columns exist and install atomic OTP issue/consume RPCs. This is additive and preserves existing member rows.
-12. Deploy the updated `vss-member-otp` Edge Function, configure its secrets, and deploy the updated member page.
-13. After the new member page is live and smoke-tested, run `SECURITY-HARDENING-MIGRATION.sql` to revoke legacy ID-plus-email RPC access.
+2. `REGISTRATION-CATEGORY-HARDENING.sql` — restrict public registration to Student Member, Alumni Member, Faculty Member or Volunteer; privileged committee categories remain administrator-assigned.
+3. `dashboard-admin-migration.sql` — admin dashboard tables and policies (if not already included in the current base schema).
+4. `user-management-migration.sql` — blocked-member flag, member limit and admin member operations.
+5. `departmental-admin-migration.sql` — departmental admin roles and RPCs.
+6. `departmental-admin-profiles-migration.sql` and `departmental-admin-designation-migration.sql` — departmental profile/designation additions.
+7. `departmental-admin-rpc-permissions.sql` — departmental RPC permission enforcement.
+8. `admin-permission-management-migration.sql` — granular permission catalogue and grants.
+9. `event-gallery-migration.sql` and `homepage-gallery-migration.sql` — gallery/event additions.
+10. `public-bulletin-access-migration.sql` — public bulletin read access.
+11. `core-member-premium-cards.sql` — premium card request and admin review workflow.
+12. `OTP-LOGIN-REPAIR.sql` — ensure the member block/session columns exist and install atomic OTP issue/consume RPCs. This is additive and preserves existing member rows.
+13. Deploy the updated `vss-member-otp` Edge Function, configure its secrets, and deploy the updated member page.
+14. After the new member page is live and smoke-tested, run `SECURITY-HARDENING-MIGRATION.sql` to revoke legacy ID-plus-email RPC access.
 
 Some SQL files were authored at different points in the project and may repeat definitions already present in `schema.sql`. Review the file against the target database before running it; do not blindly rerun destructive or non-idempotent statements. The order above is a dependency guide, not a claim that every file is required for every project.
 
 ## Existing installation
 
 - Identify which migrations have already been applied; do not rerun the full sequence.
+- Apply `REGISTRATION-CATEGORY-HARDENING.sql` once to replace the public registration RPC; it is additive and does not modify existing member rows.
 - Take a database backup/export.
 - Apply only missing migrations, respecting dependencies such as `is_blocked` being added before premium-card logic.
 - Apply OTP-LOGIN-REPAIR.sql before deploying the updated Edge Function. It includes the session columns from OTP-SESSION-PREPARE.sql and adds atomic OTP throttling/consumption.
@@ -32,6 +34,7 @@ Some SQL files were authored at different points in the project and may repeat d
 ## Files
 
 - `schema.sql`
+- `REGISTRATION-CATEGORY-HARDENING.sql`
 - `dashboard-admin-migration.sql`
 - `user-management-migration.sql`
 - `departmental-admin-migration.sql`
