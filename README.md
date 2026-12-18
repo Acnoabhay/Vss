@@ -18,6 +18,10 @@ For a new Supabase project, run `supabase/schema.sql` first. For an existing ins
 
 The browser uses only the Supabase publishable/anon key. Never put a service-role/secret key, JWT signing secret, Resend key or OTP pepper in HTML, JavaScript served to visitors, GitHub Pages artifacts or public commits.
 
+## Unified experience and identity design
+
+The 2026 experience refresh introduces one shared design system across the public homepage, login chooser, member portal and admin workspace. It includes responsive layouts, restrained light/dark palettes, accessible motion and reduced-motion support, improved form and navigation states, an updated landscape member ID card, a matching A4 landscape membership PDF, high-resolution image exports and refreshed departmental administrator ID/PDF styling. The new layers are `assets/vss-experience-refresh.css` and `assets/vss-experience.js`. Existing membership IDs, database records, QR verification payloads, authentication and role permissions are retained. The design refresh is a frontend change; it does not reissue IDs or alter membership records.
+
 ## Admin session security and passkeys
 
 The admin portal uses page-memory-only sessions and requires fresh authentication after reload or a new visit. It locks after 10 minutes of inactivity or 5 minutes in the background, and includes optional Supabase WebAuthn passkeys. Before passkeys can be used, enable them in Supabase Authentication → Passkeys and configure the VSS relying-party hostname and HTTPS origin. Follow [the admin session and passkey setup guide](supabase/ADMIN-SESSION-AND-PASSKEYS.md) before release. Browser close events cannot guarantee a server request reaches Supabase, so a short JWT expiry is also recommended.
