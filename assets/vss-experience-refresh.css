@@ -1,0 +1,310 @@
+/* VSS Experience System · 2026
+   A single restrained design language for public, member, admin and identity documents. */
+:root{
+ --vx-ink:#172b3a;--vx-ink-2:#233e4e;--vx-muted:#687986;--vx-paper:#f5f7f6;
+ --vx-surface:#ffffff;--vx-soft:#eaf0ed;--vx-line:rgba(28,57,70,.13);
+ --vx-accent:#28766f;--vx-accent-2:#b98a48;--vx-accent-soft:#e2efeb;
+ --vx-shadow:0 18px 54px rgba(23,43,58,.075);--vx-radius:22px;
+ --vx-ease:cubic-bezier(.2,.75,.25,1);
+}
+:root[data-theme="dark"]{
+ --vx-ink:#edf4f2;--vx-ink-2:#d5e2df;--vx-muted:#9eafad;--vx-paper:#101a20;
+ --vx-surface:#17262e;--vx-soft:#1d3038;--vx-line:rgba(211,230,224,.13);
+ --vx-accent:#76b8aa;--vx-accent-2:#d4ad70;--vx-accent-soft:#213a3b;
+ --vx-shadow:0 20px 60px rgba(0,0,0,.24);
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--vx-paper)!important;color:var(--vx-ink)!important;font-family:Inter,"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:-.008em}
+body :is(h1,h2,h3,h4){color:var(--vx-ink);letter-spacing:-.04em}
+body p{color:var(--vx-muted)}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease}
+button{transition:transform .22s var(--vx-ease),box-shadow .22s ease,background .22s ease,border-color .22s ease}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(0) scale(.985)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--vx-accent) 55%,white)!important;outline-offset:3px!important}
+::selection{background:var(--vx-accent-soft);color:var(--vx-ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Shared surface and controls */
+body :is(.panel,.card,.value,.initiative,.team-card,.contact-box,.portal-feed,.member-guide-panel,.info-card,.portal-card-panel,.portal-edit-panel,.stat,.login){
+ background:var(--vx-surface)!important;border:1px solid var(--vx-line)!important;border-radius:var(--vx-radius)!important;
+ box-shadow:var(--vx-shadow)!important;color:var(--vx-ink)!important;
+}
+body :is(input,select,textarea,.search){background:var(--vx-surface)!important;color:var(--vx-ink)!important;border:1px solid var(--vx-line)!important;border-radius:12px!important;min-height:44px}
+body :is(input,select,textarea,.search)::placeholder{color:var(--vx-muted)!important;opacity:.8}
+body :is(input,select,textarea,.search):focus{border-color:var(--vx-accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--vx-accent) 15%,transparent)!important;outline:0!important}
+body :is(.primary,.btn:not(.secondary),.btn-primary){background:var(--vx-accent)!important;border:1px solid var(--vx-accent)!important;color:#fff!important;border-radius:12px!important;font-weight:750!important;box-shadow:0 7px 18px color-mix(in srgb,var(--vx-accent) 18%,transparent)!important}
+body :is(.secondary,.light){background:var(--vx-accent-soft)!important;border:1px solid color-mix(in srgb,var(--vx-accent) 18%,var(--vx-line))!important;color:var(--vx-ink)!important;border-radius:12px!important}
+body :is(.danger){background:#f8e9e7!important;color:#8e3d36!important;border-radius:12px!important}
+:root[data-theme="dark"] body .danger{background:#492d30!important;color:#ffd5d0!important}
+body :is(.eyebrow,.tag,.guide-tag){color:var(--vx-accent)!important;letter-spacing:.14em!important}
+body .hint,body .portal-note,body .footnote{color:var(--vx-muted)!important}
+body :is(.top,.topline){box-shadow:none}
+
+/* Public homepage */
+.vss-public-page{background:var(--vx-paper)!important}
+.vss-public-page header{position:sticky!important;top:0!important;z-index:1000!important;background:color-mix(in srgb,var(--vx-paper) 88%,transparent)!important;border-bottom:1px solid var(--vx-line)!important;backdrop-filter:blur(20px) saturate(145%)!important;-webkit-backdrop-filter:blur(20px) saturate(145%)!important}
+.vss-public-page .nav{min-height:78px!important}
+.vss-public-page .brand img{max-height:48px!important;object-fit:contain!important}
+.vss-public-page .links a{font-size:12px!important;font-weight:650!important;color:var(--vx-ink)!important;opacity:.84}
+.vss-public-page .links a:hover,.vss-public-page .links a[aria-current="location"]{color:var(--vx-accent)!important;opacity:1}
+.vss-public-page .hero{min-height:min(790px,calc(100svh - 76px))!important;padding:clamp(74px,9vw,130px) 0!important;background:var(--vx-paper)!important}
+.vss-public-page .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 45%,color-mix(in srgb,var(--vx-accent) 10%,transparent),transparent 42%);z-index:-1}
+.vss-public-page .hero h1{font-size:clamp(48px,7.2vw,100px)!important;line-height:.98!important;letter-spacing:-.075em!important;max-width:900px!important;color:var(--vx-ink)!important}
+.vss-public-page .hero h1 span{color:var(--vx-accent)!important}
+.vss-public-page .hero .lead{font-size:clamp(16px,1.4vw,19px)!important;line-height:1.75!important;max-width:680px!important;color:var(--vx-muted)!important}
+.vss-public-page .hero .eyebrow{font-size:10px!important;letter-spacing:.2em!important}
+.vss-public-page .hero-art{border:1px solid var(--vx-line)!important;border-radius:30px!important;box-shadow:var(--vx-shadow)!important}
+.vss-public-page section{padding:clamp(62px,7vw,104px) 0!important}
+.vss-public-page section.soft{background:var(--vx-soft)!important}
+.vss-public-page .section-head h2,.vss-public-page section h2{font-size:clamp(30px,4vw,52px)!important;line-height:1.08!important;letter-spacing:-.06em!important}
+.vss-public-page .section-head p,.vss-public-page .lead{color:var(--vx-muted)!important}
+.vss-public-page .card,.vss-public-page .value,.vss-public-page .initiative,.vss-public-page .team-card,.vss-public-page .contact-line,.vss-public-page .quick-card{
+ border:1px solid var(--vx-line)!important;border-radius:20px!important;background:var(--vx-surface)!important;box-shadow:0 8px 30px rgba(23,43,58,.035)!important;
+ transition:transform .3s var(--vx-ease),box-shadow .3s ease,border-color .3s ease!important;
+}
+@media(hover:hover){.vss-public-page .card:hover,.vss-public-page .team-card:hover,.vss-public-page .quick-card:hover{transform:translateY(-5px)!important;box-shadow:var(--vx-shadow)!important;border-color:color-mix(in srgb,var(--vx-accent) 28%,var(--vx-line))!important}}
+.vss-public-page .feature-icon{background:var(--vx-accent-soft)!important;color:var(--vx-accent)!important;border-radius:14px!important}
+.vss-public-page .statement{border-left:3px solid var(--vx-accent)!important;color:var(--vx-ink)!important}
+.vss-public-page .team-card .avatar{background:var(--vx-soft)!important;border:1px solid var(--vx-line)!important}
+.vss-public-page .team-card .avatar img{object-fit:contain!important}
+.vss-public-page .cta{border-radius:26px!important;background:linear-gradient(125deg,#193745,#285b59)!important;box-shadow:var(--vx-shadow)!important}
+.vss-public-page .cta :is(h2,p,.eyebrow){color:#f5faf8!important}
+.vss-public-page .home-gallery-slider{border:1px solid var(--vx-line)!important;border-radius:24px!important;background:var(--vx-surface)!important;box-shadow:var(--vx-shadow)!important}
+.vss-public-page .home-gallery-stage{background:var(--vx-soft)!important;border-radius:18px!important}
+.vss-public-page .home-gallery-slide>img{object-fit:contain!important;object-position:center!important;background:var(--vx-soft)!important}
+.vss-public-page .alumni-photo img,.vss-public-page .vss-family-gallery .alumni-photo img{object-fit:contain!important;background:var(--vx-soft)!important}
+.vss-public-page .vss-bottom-bar{background:color-mix(in srgb,var(--vx-surface) 90%,transparent)!important;border:1px solid var(--vx-line)!important;box-shadow:0 12px 38px rgba(15,35,45,.13)!important;backdrop-filter:blur(20px)!important}
+.vss-public-page footer{background:var(--vx-ink)!important;color:#e9f1ee!important}
+.vss-public-page footer p,.vss-public-page footer a{color:#c5d3cf!important}
+
+/* Login choice page */
+.vss-login-page .top{background:var(--vx-ink)!important;color:#f3f7f5!important;padding:17px clamp(18px,5vw,70px)!important}
+.vss-login-page .top a{color:#e6efeb!important}
+.vss-login-page .wrap{width:min(1040px,calc(100% - 36px))!important;margin:clamp(40px,8vh,92px) auto!important}
+.vss-login-page .intro{text-align:left!important;max-width:740px!important;margin:0 auto 36px!important}
+.vss-login-page .intro h1{font-size:clamp(38px,6vw,66px)!important;line-height:1!important;color:var(--vx-ink)!important}
+.vss-login-page .intro p{font-size:16px!important;max-width:640px}
+.vss-login-page .choices{gap:18px!important;max-width:820px!important;margin:auto}
+.vss-login-page .choices .card{min-height:265px!important;padding:clamp(22px,3vw,34px)!important;position:relative;overflow:hidden}
+.vss-login-page .choices .card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-85px;bottom:-95px;background:var(--vx-accent-soft);opacity:.8;transition:transform .5s var(--vx-ease)}
+.vss-login-page .choices .card:hover:after{transform:scale(1.25)}
+.vss-login-page .choices .icon{background:var(--vx-accent-soft)!important;color:var(--vx-accent)!important}
+.vss-login-page .choices .go{color:var(--vx-accent)!important}
+.vss-login-page .note{max-width:820px!important;line-height:1.7}
+
+/* Member portal */
+.vss-member-page .top{position:sticky!important;top:0!important;z-index:100!important;background:color-mix(in srgb,var(--vx-ink) 95%,transparent)!important;color:#f4f7f5!important;min-height:74px!important;padding:14px clamp(16px,5vw,76px)!important;backdrop-filter:blur(16px)!important}
+.vss-member-page .top .brand{color:#fff!important;letter-spacing:.12em!important}
+.vss-member-page .top .brand small{color:#c6d5d0!important}
+.vss-member-page .top a{color:#f0f5f3!important}
+.vss-member-page .wrap{width:min(1380px,calc(100% - 44px))!important;max-width:1380px!important;margin:clamp(26px,4vw,52px) auto!important}
+.vss-member-page .intro{text-align:left!important;margin:0 auto 26px!important;max-width:1000px!important}
+.vss-member-page .intro h1{font-size:clamp(34px,5vw,60px)!important;line-height:1.02!important;color:var(--vx-ink)!important}
+.vss-member-page .intro p{max-width:760px!important;font-size:15px!important}
+.vss-member-page .layout{gap:22px!important;align-items:start}
+.vss-member-page .panel,.vss-member-page .portal-feed,.vss-member-page .member-guide-panel,.vss-member-page .info-card,.vss-member-page .portal-card-panel,.vss-member-page .portal-edit-panel{
+ background:var(--vx-surface)!important;border:1px solid var(--vx-line)!important;border-radius:22px!important;box-shadow:var(--vx-shadow)!important;color:var(--vx-ink)!important
+}
+.vss-member-page .panel{padding:clamp(20px,3vw,32px)!important}
+.vss-member-page .panel h2,.vss-member-page .portal-card-panel h3,.vss-member-page .portal-edit-panel h3{font-size:22px!important;letter-spacing:-.045em!important}
+.vss-member-page .field{gap:8px!important;margin:15px 0!important}
+.vss-member-page .field label{font-size:12px!important;color:var(--vx-ink)!important;font-weight:750!important}
+.vss-member-page .field input,.vss-member-page .field select{padding:12px 14px!important}
+.vss-member-page .registration-invite{border-color:var(--vx-line)!important}
+.vss-member-page .member-nav{position:sticky!important;top:84px!important;z-index:80!important;background:color-mix(in srgb,var(--vx-surface) 91%,transparent)!important;border:1px solid var(--vx-line)!important;border-radius:16px!important;padding:9px!important;box-shadow:0 8px 25px rgba(15,35,45,.06)!important;backdrop-filter:blur(16px)!important}
+.vss-member-page .member-nav a{color:var(--vx-muted)!important;border-radius:10px!important;padding:10px 13px!important;font-weight:700!important}
+.vss-member-page .member-nav a:hover,.vss-member-page .member-nav a[aria-current="location"]{background:var(--vx-accent-soft)!important;color:var(--vx-accent)!important}
+.vss-member-page .member-hero{border-radius:24px!important;background:linear-gradient(120deg,#1b3947,#2d625c)!important;border:0!important;box-shadow:var(--vx-shadow)!important}
+.vss-member-page .member-hero :is(h2,p,.eyebrow){color:#f3f8f6!important}
+.vss-member-page .hero-mark{background:rgba(255,255,255,.12)!important;color:#f5f8f7!important;border:1px solid rgba(255,255,255,.22)!important}
+.vss-member-page .student-stat{background:var(--vx-surface)!important;border:1px solid var(--vx-line)!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(23,43,58,.04)!important}
+.vss-member-page .student-stat span{color:var(--vx-muted)!important}
+.vss-member-page .student-stat strong{color:var(--vx-ink)!important}
+.vss-member-page .portal-feed-item,.vss-member-page .resource-grid a{background:var(--vx-soft)!important;border:1px solid var(--vx-line)!important;border-radius:14px!important;color:var(--vx-ink)!important}
+.vss-member-page .portal-feed-item h4,.vss-member-page .resource-grid b{color:var(--vx-ink)!important}
+.vss-member-page .portal-feed-link,.vss-member-page .resource-grid span{color:var(--vx-accent)!important}
+.vss-member-page .info-icon{background:var(--vx-accent-soft)!important;color:var(--vx-accent)!important}
+.vss-member-page .core-card-request{background:linear-gradient(120deg,#f1eadc,#fbf8f1)!important;border:1px solid rgba(185,138,72,.32)!important;border-radius:20px!important}
+:root[data-theme="dark"] .vss-member-page .core-card-request{background:linear-gradient(120deg,#3a3023,#282b2b)!important}
+.vss-member-page .footer{color:var(--vx-muted)!important}
+
+/* Admin workspace */
+.vss-admin-page{background:var(--vx-paper)!important}
+.vss-admin-page .top{position:sticky!important;top:0!important;z-index:110!important;height:auto!important;min-height:76px!important;padding:14px clamp(16px,4vw,64px)!important;background:var(--vx-ink)!important;color:#f4f8f6!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+.vss-admin-page .top .brand{color:#fff!important;letter-spacing:.13em!important}
+.vss-admin-page .top .brand small{color:#bdcfca!important}
+.vss-admin-page .top a{color:#eef5f2!important}
+.vss-admin-page .login-wrap{min-height:calc(100svh - 76px)!important;background:radial-gradient(circle at 50% 30%,var(--vx-accent-soft),transparent 44%)!important}
+.vss-admin-page .login{width:min(460px,100%)!important;padding:clamp(24px,4vw,38px)!important;border-radius:26px!important}
+.vss-admin-page .login h1{font-size:34px!important}
+.vss-admin-page .shell{max-width:1540px!important;width:calc(100% - 44px)!important;margin:28px auto!important;padding:0 0 54px!important;grid-template-columns:245px minmax(0,1fr)!important;gap:24px!important}
+.vss-admin-page .side{position:sticky!important;top:96px!important;align-self:start!important;background:var(--vx-ink)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:22px!important;padding:18px!important;box-shadow:0 16px 42px rgba(17,35,45,.16)!important}
+.vss-admin-page .side-title{color:#b8cbc6!important;letter-spacing:.18em!important}
+.vss-admin-page .nav{gap:6px!important}
+.vss-admin-page .nav button{color:#d9e5e1!important;border-radius:11px!important;text-align:left!important;padding:12px 13px!important;font-weight:650!important}
+.vss-admin-page .nav button.active,.vss-admin-page .nav button:hover{background:rgba(255,255,255,.13)!important;color:#fff!important}
+.vss-admin-page .side-foot{border-color:rgba(255,255,255,.15)!important;color:#b8cbc6!important}
+.vss-admin-page .main{min-width:0!important}
+.vss-admin-page .page-head{margin:4px 0 24px!important}
+.vss-admin-page .page-head h1{font-size:clamp(28px,3.5vw,42px)!important;line-height:1.04!important}
+.vss-admin-page .page-head p{font-size:14px!important}
+.vss-admin-page .stats{gap:14px!important}
+.vss-admin-page .stat,.vss-admin-page .panel{border:1px solid var(--vx-line)!important;border-radius:18px!important;background:var(--vx-surface)!important;box-shadow:0 9px 32px rgba(23,43,58,.045)!important}
+.vss-admin-page .stat{padding:20px!important}
+.vss-admin-page .stat strong{font-size:32px!important;color:var(--vx-ink)!important}
+.vss-admin-page .stat span{color:var(--vx-muted)!important}
+.vss-admin-page .panel{padding:clamp(16px,2vw,24px)!important}
+.vss-admin-page .panel h2{font-size:18px!important}
+.vss-admin-page .table-wrap{border:1px solid var(--vx-line)!important;border-radius:14px!important}
+.vss-admin-page table{min-width:720px!important}
+.vss-admin-page th{background:var(--vx-soft)!important;color:var(--vx-muted)!important;font-size:10px!important;letter-spacing:.1em!important}
+.vss-admin-page td{color:var(--vx-ink)!important;border-color:var(--vx-line)!important}
+.vss-admin-page tr:hover td{background:color-mix(in srgb,var(--vx-accent-soft) 55%,var(--vx-surface))!important}
+.vss-admin-page .item{border-color:var(--vx-line)!important;border-radius:14px!important;background:var(--vx-surface)!important}
+.vss-admin-page .quick button{background:var(--vx-soft)!important;border-color:var(--vx-line)!important;border-radius:16px!important;color:var(--vx-ink)!important}
+.vss-admin-page .pill{background:var(--vx-accent-soft)!important;color:var(--vx-accent)!important}
+.vss-admin-page .pill.live{background:#e2f2e9!important;color:#28724e!important}
+@media(max-width:980px){
+ .vss-admin-page .shell{grid-template-columns:1fr!important}
+ .vss-admin-page .side{position:relative!important;top:auto!important}
+ .vss-admin-page .nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ .vss-public-page .nav{min-height:66px!important}
+ .vss-public-page .hero{min-height:0!important;padding:66px 0 58px!important}
+ .vss-public-page .hero h1{font-size:clamp(44px,13vw,66px)!important}
+ .vss-public-page section{padding:58px 0!important}
+ .vss-member-page .wrap{width:calc(100% - 24px)!important;margin:22px auto!important}
+ .vss-member-page .top{min-height:64px!important}
+ .vss-member-page .member-nav{top:68px!important;position:relative!important;overflow-x:auto!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+ .vss-member-page .member-nav a{flex:0 0 auto!important}
+ .vss-member-page .member-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;padding:22px!important}
+ .vss-member-page .hero-mark{width:70px!important;height:70px!important}
+ .vss-admin-page .shell{width:calc(100% - 24px)!important;margin:16px auto!important;gap:14px!important}
+ .vss-admin-page .side{padding:12px!important}
+ .vss-admin-page .nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .vss-admin-page .nav button{font-size:11px!important;padding:10px 8px!important}
+ .vss-admin-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .vss-admin-page .two-col{grid-template-columns:1fr!important}
+}
+@media(max-width:420px){
+ .vss-member-page .row{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+ .vss-admin-page .stats{gap:9px!important}
+ .vss-admin-page .stat{padding:13px!important}
+ .vss-admin-page .stat strong{font-size:25px!important}
+}
+
+/* VSS member identity card — landscape, calm premium, photo-safe */
+.vss-member-page .id-card-flip-wrap{width:min(100%,600px)!important;max-width:600px!important;margin:22px auto!important;perspective:1400px!important}
+.vss-member-page .id-card-flip{transition:transform .85s cubic-bezier(.2,.78,.18,1)!important}
+.vss-member-page .idcard{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ width:100%!important;aspect-ratio:1.586!important;min-height:0!important;height:auto!important;padding:clamp(17px,3vw,27px)!important;
+ border:1px solid rgba(255,255,255,.22)!important;border-radius:22px!important;color:#f5faf8!important;
+ background:linear-gradient(122deg,#173342 0%,#1e4a50 62%,#2d6a60 100%)!important;box-shadow:0 22px 52px rgba(14,42,52,.23)!important;
+}
+.vss-member-page .idcard:before{content:"VSS";position:absolute;z-index:-1;right:2%;top:-20%;font-size:clamp(100px,19vw,190px);font-weight:950;letter-spacing:-.12em;color:rgba(255,255,255,.055);line-height:1}
+.vss-member-page .idcard:after{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#d7b77c,#7fc1ae)}
+.vss-member-page .idcard :is(.cardhead,.cardhead strong,.cardhead small,.stamp,.person h3,.person p,.number,.cardfoot){color:#f5faf8!important;opacity:1!important;text-shadow:none!important}
+.vss-member-page .idcard .cardhead{border-bottom:1px solid rgba(255,255,255,.22)!important;padding-bottom:12px!important}
+.vss-member-page .idcard .cardhead strong{font-size:clamp(13px,2vw,18px)!important;letter-spacing:.13em!important;font-weight:850!important}
+.vss-member-page .idcard .cardhead small{color:#c5d8d2!important;font-size:8px!important;letter-spacing:.16em!important}
+.vss-member-page .idcard .stamp{background:rgba(255,255,255,.11)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:7px!important;padding:6px 9px!important;font-size:8px!important;letter-spacing:.13em!important}
+.vss-member-page .idcard .person{display:flex!important;align-items:center!important;gap:clamp(12px,2.5vw,22px)!important;padding:clamp(13px,2.5vw,23px) 0!important;min-height:0!important}
+.vss-member-page .idcard .avatar{width:clamp(72px,13vw,108px)!important;height:clamp(88px,16vw,128px)!important;object-fit:contain!important;object-position:center!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:12px!important;padding:3px!important}
+.vss-member-page .idcard .person h3{font-size:clamp(16px,2.5vw,25px)!important;line-height:1.1!important;font-weight:850!important;margin:0 0 7px!important;overflow-wrap:anywhere!important}
+.vss-member-page .idcard .person p{font-size:clamp(9px,1.25vw,12px)!important;color:#d8e5e1!important;margin:3px 0!important}
+.vss-member-page .idcard .number{color:#f1d6a6!important;font-size:clamp(11px,1.5vw,15px)!important;letter-spacing:.12em!important;margin-top:8px!important;font-weight:900!important}
+.vss-member-page .idcard .cardfoot{border-top:1px solid rgba(255,255,255,.22)!important;padding-top:10px!important;color:#cbdcd7!important;font-size:8px!important;letter-spacing:.06em!important}
+.vss-member-page .idcard .qr{width:clamp(54px,9vw,72px)!important;height:clamp(54px,9vw,72px)!important;flex:0 0 auto!important;padding:4px!important;border-radius:8px!important;background:#fff!important}
+.vss-member-page .idcard-back{background:linear-gradient(135deg,#173342,#234b50)!important;align-items:center!important;text-align:center!important}
+.vss-member-page .idcard-back .back-mark{color:#e2c38b!important;font-size:clamp(26px,5vw,42px)!important;font-weight:950!important;letter-spacing:.18em!important}
+.vss-member-page .idcard-back h3{color:#fff!important;font-size:clamp(15px,2.6vw,23px)!important;letter-spacing:.13em!important}
+.vss-member-page .idcard-back p,.vss-member-page .idcard-back small{color:#d0dfda!important}
+.vss-member-page .idcard-back .back-code{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:10px!important;padding:9px 15px!important;color:#d5e4df!important}
+.vss-member-page .premium-gold-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;
+ width:100%!important;aspect-ratio:1.586!important;min-height:0!important;height:auto!important;padding:clamp(18px,3vw,30px)!important;
+ border:1px solid rgba(229,199,137,.6)!important;border-radius:22px!important;color:#f8f0dc!important;
+ background:linear-gradient(125deg,#272b2a 0%,#4a4434 55%,#78623e 100%)!important;box-shadow:0 22px 50px rgba(40,35,24,.25)!important
+}
+.vss-member-page .premium-gold-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(231,202,145,.34);border-radius:15px;pointer-events:none}
+.vss-member-page .premium-gold-card:after{content:"VSS";position:absolute;z-index:-1;right:20%;top:-22%;font-size:170px;font-weight:950;letter-spacing:-.12em;color:rgba(255,255,255,.045)}
+.vss-member-page .premium-gold-card :is(.gold-brand,h3,.gold-role,.gold-meta,.gold-id,p,small,strong){color:#f8f0dc!important;opacity:1!important;text-shadow:none!important}
+.vss-member-page .premium-gold-card .gold-brand{font-size:9px!important;letter-spacing:.18em!important;color:#e4c98f!important}
+.vss-member-page .premium-gold-card h3{font-size:clamp(18px,2.5vw,27px)!important;font-weight:850!important;margin:13px 0 5px!important;overflow-wrap:anywhere}
+.vss-member-page .premium-gold-card .gold-role{font-size:10px!important;letter-spacing:.16em!important;color:#e4c98f!important}
+.vss-member-page .premium-gold-card .gold-meta{font-size:10px!important;line-height:1.6!important;color:#e0ded5!important}
+.vss-member-page .premium-gold-card .gold-id{font-size:12px!important;letter-spacing:.14em!important;color:#f2d69b!important}
+.vss-member-page .premium-gold-card img{width:clamp(72px,12vw,105px)!important;height:clamp(90px,15vw,130px)!important;object-fit:contain!important;object-position:center!important;background:rgba(255,255,255,.1)!important;border:2px solid rgba(235,207,154,.7)!important;border-radius:11px!important;padding:3px!important}
+.vss-member-page .gold-card-back{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+.vss-member-page .premium-card-actions,.vss-member-page .portal-card-panel.has-member-card .actions{display:flex!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
+.vss-member-page .flip-card-btn{display:flex!important;margin:8px auto 12px!important}
+@media(max-width:600px){
+ .vss-member-page .idcard{aspect-ratio:1.42!important;padding:14px!important;border-radius:16px!important}
+ .vss-member-page .idcard .cardhead strong{font-size:12px!important}
+ .vss-member-page .idcard .person{gap:10px!important}
+ .vss-member-page .idcard .avatar{width:68px!important;height:82px!important}
+ .vss-member-page .idcard .cardfoot{font-size:7px!important}
+ .vss-member-page .premium-gold-card{aspect-ratio:1.42!important;padding:14px!important;border-radius:16px!important}
+}
+
+/* Membership PDF: a clean A4 landscape document, matching the screen card */
+.vss-member-page .pdf-preview-modal{background:rgba(9,22,29,.76)!important;backdrop-filter:blur(12px)!important}
+.vss-member-page .pdf-preview-shell{width:min(1180px,96vw)!important;height:min(94vh,960px)!important;border:1px solid var(--vx-line)!important;border-radius:20px!important;overflow:hidden!important;background:var(--vx-paper)!important;box-shadow:0 30px 90px rgba(0,0,0,.28)!important}
+.vss-member-page .pdf-preview-toolbar{background:var(--vx-ink)!important;color:#f4f8f6!important;padding:15px 20px!important}
+.vss-member-page .pdf-preview-toolbar strong{color:#fff!important}
+.vss-member-page .pdf-preview-scroll{background:#e8eeec!important;padding:clamp(12px,2.5vw,28px)!important}
+.vss-member-page .pdf-preview-paper{width:min(100%,1100px)!important;min-height:0!important;aspect-ratio:297/210!important;height:auto!important;margin:0 auto!important;padding:clamp(18px,3vw,36px)!important;background:#fff!important;color:#172b3a!important;border-radius:4px!important;box-shadow:0 14px 48px rgba(20,40,50,.18)!important}
+.vss-member-page .pdf-preview-paper :is(h1,h2,h3,p,div,span,strong,b){color:inherit}
+.vss-member-page #printDocument .pdf-head,.vss-member-page .pdf-preview-paper .pdf-head{background:linear-gradient(115deg,#173342,#28635e)!important;color:#fff!important;border-radius:12px!important;padding:18px 22px!important}
+.vss-member-page .pdf-head h1{font-size:24px!important;letter-spacing:.13em!important;color:#fff!important}
+.vss-member-page .pdf-head p{color:#d2e2dc!important;font-size:9px!important;letter-spacing:.13em!important}
+.vss-member-page .pdf-title{font-size:15px!important;letter-spacing:.13em!important;color:#234a50!important;margin:14px 0!important}
+.vss-member-page .pdf-section{border:1px solid #dbe5e1!important;border-radius:10px!important;background:#fbfcfb!important;padding:13px 16px!important;margin-bottom:10px!important}
+.vss-member-page .pdf-section h2{font-size:9px!important;letter-spacing:.13em!important;color:#28766f!important}
+.vss-member-page .pdf-org-grid,.vss-member-page .pdf-details{font-size:10px!important;line-height:1.7!important;color:#233b47!important}
+.vss-member-page .pdf-member{grid-template-columns:26mm minmax(0,1fr) 22mm!important;gap:14px!important}
+.vss-member-page .pdf-photo{width:24mm!important;height:29mm!important;object-fit:contain!important;background:#edf2f0!important;border:1px solid #d7e1dd!important;border-radius:7px!important;padding:2px!important}
+.vss-member-page .pdf-qr{width:19mm!important;height:19mm!important;padding:2px!important;background:#fff!important;border:1px solid #e0e6e3!important}
+.vss-member-page .pdf-notice{font-size:8px!important;line-height:1.5!important;color:#52636b!important}
+.vss-member-page .pdf-notice h2{color:#9a7140!important}
+.vss-member-page .pdf-foot{font-size:8px!important;color:#6c7b80!important;border-top:1px solid #dbe5e1!important;padding-top:7px!important}
+.vss-member-page .pdf-gold-card{background:#fff!important}
+.vss-member-page .pdf-gold-card .premium-gold-card{width:140mm!important;height:88.3mm!important;aspect-ratio:1.586!important;min-height:0!important;padding:9mm!important}
+.vss-member-page .pdf-gold-card .premium-gold-card img{object-fit:contain!important}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{width:297mm!important;height:210mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ body.printing #printDocument{width:297mm!important;height:210mm!important;padding:8mm!important;background:#fff!important;color:#172b3a!important;overflow:hidden!important}
+ body.printing #printDocument .pdf-head{padding:7mm 8mm!important}
+ body.printing #printDocument .pdf-section{break-inside:avoid!important;page-break-inside:avoid!important}
+ body.printing #printDocument .pdf-photo{object-fit:contain!important}
+ body.printing #printDocument .pdf-notice{font-size:7pt!important}
+ body.printing.gold-pdf-mode #printDocument .premium-gold-card{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+}
+
+/* Departmental identity document and admin card preview */
+.vss-admin-page #adminIdPreviewPanel{border-radius:22px!important;background:var(--vx-surface)!important}
+.vss-admin-page .admin-id-stage{background:var(--vx-soft)!important;border:1px solid var(--vx-line)!important;border-radius:18px!important}
+.vss-admin-page .dept-id-sheet{background:linear-gradient(130deg,#173342,#24615b)!important;color:#f4f8f6!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:18px!important;box-shadow:0 20px 45px rgba(17,40,48,.2)!important}
+.vss-admin-page .dept-id-sheet :is(h1,h2,h3,p,span,strong,small){color:inherit}
+.vss-admin-page .dept-id-photo img,.vss-admin-page .dept-pdf-photo{object-fit:contain!important;background:#e8eeeb!important}
+.vss-admin-page .dept-pdf-sheet{background:#fff!important;color:#172b3a!important;border:1px solid #dbe5e1!important;border-radius:14px!important;box-shadow:0 16px 42px rgba(20,40,50,.12)!important}
+.vss-admin-page .dept-pdf-sheet:before{color:rgba(40,118,111,.045)!important}
+.vss-admin-page .dept-pdf-head{background:linear-gradient(110deg,#173342,#28635e)!important;color:#fff!important;border-radius:10px!important}
+.vss-admin-page .dept-pdf-head :is(h1,h2,p,span,strong,small){color:#fff!important}
+.vss-admin-page .dept-pdf-photo{object-fit:contain!important;background:#edf2f0!important}
+.vss-admin-page .dept-pdf-details,.vss-admin-page .dept-pdf-profile,.vss-admin-page .dept-pdf-bottom{border-color:#dbe5e1!important}
+@media print{
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-photo{object-fit:contain!important}
+ body.admin-id-printing #departmentAdminPdfDocument .dept-pdf-sheet{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+}
+
+/* Motion and reveal states */
+.vx-enter{animation:vxRise .65s var(--vx-ease) both}
+@keyframes vxRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.vx-reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s var(--vx-ease)}
+.vx-reveal.vx-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.vx-reveal{opacity:1;transform:none;transition:none}}
