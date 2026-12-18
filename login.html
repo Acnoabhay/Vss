@@ -64,8 +64,9 @@ button,a,input,select,textarea{touch-action:manipulation}
 <a class="card" href="admin.html"><span class="icon">⚿</span><h2>Administration Login</h2><p>Sign in using your authorised VSS administrator ID and password. Access depends on your assigned administrative role and permissions.</p><span class="go">Continue to Administration ↗</span></a>
 </div>
 <p class="note">VSS is an independent student-led community initiative. This portal is separate from official college and university systems; no institutional recognition is claimed.</p></main><script>
-(()=>{const root=document.documentElement,key='vss-theme';root.dataset.theme='light';try{localStorage.removeItem(key);}catch(e){}const b=document.getElementById('themeToggle');if(b)b.textContent='☾';})();
+(()=>{const root=document.documentElement,key='vss-theme';try{root.dataset.theme=localStorage.getItem(key)==='dark'?'dark':'light';}catch(e){root.dataset.theme='light';}const b=document.getElementById('themeToggle');if(b)b.textContent=root.dataset.theme==='dark'?'☀':'☾';})();
 </script><script src="assets/vss-help-chatbot.js"></script>
 <script src="assets/vss-portal-enhancements.js?v=2"></script>
   <script src="assets/vss-sequoia-motion.js?v=1"></script>
+<script src="assets/vss-theme.js?v=1"></script>
 </body></html>
