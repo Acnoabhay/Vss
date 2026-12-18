@@ -738,7 +738,8 @@ async function renderClearIdCard(element,format,scale=4){
    clonedCard.style.setProperty('mix-blend-mode','normal','important');
    clonedCard.style.setProperty('animation','none','important');
    clonedCard.style.setProperty('transition','none','important');
-   clonedCard.style.setProperty('background','linear-gradient(122deg,#173342 0%,#1e4a50 62%,#2d6a60 100%)','important');
+   const isGoldCard=clonedCard.classList.contains('premium-gold-card');
+   clonedCard.style.setProperty('background',isGoldCard?'linear-gradient(125deg,#272b2a 0%,#4a4434 55%,#78623e 100%)':'linear-gradient(122deg,#173342 0%,#1e4a50 62%,#2d6a60 100%)','important');
    clonedCard.style.setProperty('color','#ffffff','important');
    [clonedCard,...clonedCard.querySelectorAll('*')].forEach(node=>{
     node.style.setProperty('opacity','1','important');
