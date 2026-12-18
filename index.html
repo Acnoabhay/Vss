@@ -812,10 +812,9 @@ footer{background:var(--bg-surface)!important;color:var(--text-muted)!important;
 
 <script>
 const root=document.documentElement;
-root.dataset.theme='light';
-try{localStorage.removeItem('vss-theme');}catch(e){}
+try{root.dataset.theme=localStorage.getItem('vss-theme')==='dark'?'dark':'light';}catch(e){root.dataset.theme='light';}
 const themeBtn=document.getElementById('themeToggle');
-function paintTheme(){themeBtn.textContent='☾';}
+function paintTheme(){if(themeBtn)themeBtn.textContent=root.dataset.theme==='dark'?'☀':'☾';}
 paintTheme();
 const menuBtn=document.getElementById('menuToggle'), panel=document.getElementById('mobilePanel');
 menuBtn.addEventListener('click',()=>{panel.classList.toggle('open');menuBtn.textContent=panel.classList.contains('open')?'×':'☰';});
@@ -1040,5 +1039,6 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
 <script src="assets/vss-3d-paper.js" defer></script>
 <script src="assets/vss-gallery-viewer.js?v=1"></script>
+<script src="assets/vss-theme.js?v=1"></script>
 </body>
 </html>
