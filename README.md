@@ -18,6 +18,10 @@ For a new Supabase project, run `supabase/schema.sql` first. For an existing ins
 
 The browser uses only the Supabase publishable/anon key. Never put a service-role/secret key, JWT signing secret, Resend key or OTP pepper in HTML, JavaScript served to visitors, GitHub Pages artifacts or public commits.
 
+## Admin session security and passkeys
+
+The admin portal uses page-memory-only sessions and requires fresh authentication after reload or a new visit. It locks after 10 minutes of inactivity or 5 minutes in the background, and includes optional Supabase WebAuthn passkeys. Before passkeys can be used, enable them in Supabase Authentication → Passkeys and configure the VSS relying-party hostname and HTTPS origin. Follow [the admin session and passkey setup guide](supabase/ADMIN-SESSION-AND-PASSKEYS.md) before release. Browser close events cannot guarantee a server request reaches Supabase, so a short JWT expiry is also recommended.
+
 ## Registration categories and public status
 
 Public registration is limited by the `REGISTRATION-CATEGORY-HARDENING.sql` migration to Student Member, Alumni Member, Faculty Member or Volunteer. Core and committee designations must be assigned by an authorised VSS administrator; a visitor cannot grant themselves a privileged category through the public registration RPC. Apply this migration once to an existing database after taking a backup. It does not change existing member rows.
