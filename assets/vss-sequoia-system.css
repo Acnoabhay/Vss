@@ -317,3 +317,148 @@ body.vss-public-page,body.vss-login-page,body.vss-member-page,body.vss-admin-pag
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .vss-motion-target{opacity:1!important;transform:none!important}
 }
+
+
+/* VSS professional refresh — calm institutional UI, clear hierarchy and photo integrity. */
+:root{
+  --sequoia-forest:#20364b;
+  --sequoia-pine:#405b74;
+  --sequoia-leaf:#71869a;
+  --sequoia-sage:#cbd5df;
+  --sequoia-mist:#edf2f6;
+  --sequoia-cream:#f5f7fa;
+  --sequoia-paper:#ffffff;
+  --sequoia-ink:#202d3a;
+  --sequoia-muted:#667789;
+  --sequoia-line:rgba(43,63,84,.14);
+  --sequoia-glass:rgba(255,255,255,.9);
+  --sequoia-shadow:0 12px 36px rgba(24,42,61,.065);
+  --sequoia-shadow-hover:0 18px 44px rgba(24,42,61,.11);
+  --sequoia-radius:15px;
+  --vss-red:var(--sequoia-pine);
+  --vss-red-dark:var(--sequoia-forest);
+  --vss-primary:var(--sequoia-pine);
+  --vss-primary-hover:var(--sequoia-forest);
+  --vss-ink:var(--sequoia-ink);
+  --vss-muted:var(--sequoia-muted);
+  --vss-bg:var(--sequoia-cream);
+  --vss-surface:var(--sequoia-paper);
+  --vss-line:var(--sequoia-line);
+  --accent-primary:var(--sequoia-pine);
+  --accent-primary-hover:var(--sequoia-forest);
+  --paper:var(--sequoia-cream);
+  --ink:var(--sequoia-ink);
+  --muted:var(--sequoia-muted);
+  --line:var(--sequoia-line);
+}
+html[data-theme="dark"],:root[data-theme="dark"]{
+  --sequoia-forest:#e1eaf2;
+  --sequoia-pine:#a8bfd3;
+  --sequoia-leaf:#9db0c2;
+  --sequoia-sage:#35485b;
+  --sequoia-mist:#26394c;
+  --sequoia-cream:#101a25;
+  --sequoia-paper:#172535;
+  --sequoia-ink:#eaf0f5;
+  --sequoia-muted:#afbdca;
+  --sequoia-line:rgba(220,235,248,.14);
+  --sequoia-glass:rgba(23,37,53,.9);
+  --sequoia-shadow:0 14px 38px rgba(0,0,0,.2);
+  --sequoia-shadow-hover:0 20px 48px rgba(0,0,0,.28);
+}
+.vss-public-page h1,.vss-public-page h2,.vss-public-page h3,
+.vss-login-page h1,.vss-login-page h2,
+.vss-member-page h1,.vss-member-page h2,.vss-member-page h3,
+.vss-admin-page h1,.vss-admin-page h2,.vss-admin-page h3{
+  font-family:'DM Sans',Inter,ui-sans-serif,system-ui,sans-serif!important;
+  font-weight:700!important;letter-spacing:-.035em!important;
+}
+.vss-public-page h1{font-size:clamp(2.65rem,6vw,5.5rem)!important;line-height:1.02!important}
+.vss-public-page h2{font-size:clamp(1.9rem,3.8vw,3.1rem)!important;line-height:1.12!important}
+.vss-public-page .hero{padding:clamp(58px,7vw,96px) 0!important}
+.vss-public-page .hero-art{border-radius:20px!important;box-shadow:var(--sequoia-shadow)!important}
+.vss-public-page section{padding:clamp(54px,6vw,82px) 0!important}
+.vss-public-page .card,.vss-public-page .value,.vss-public-page .initiative,
+.vss-public-page .team-card,.vss-public-page .quick-card,.vss-public-page .contact-line,
+.vss-member-page .panel,.vss-member-page .portal-feed,.vss-member-page .member-guide-panel,
+.vss-member-page .info-card,.vss-admin-page .panel,.vss-admin-page .stat,
+.vss-login-page .card,.vss-login-page .choice{
+  border-radius:15px!important;box-shadow:var(--sequoia-shadow)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.vss-public-page .card:hover,.vss-public-page .value:hover,.vss-public-page .initiative:hover,
+.vss-public-page .team-card:hover,.vss-public-page .quick-card:hover{
+  transform:translateY(-3px)!important;box-shadow:var(--sequoia-shadow-hover)!important;
+}
+.vss-public-page .cta{background:linear-gradient(120deg,#263d53,#405b74)!important;border-radius:20px!important;box-shadow:none!important}
+.vss-public-page footer{background:#20364b!important}
+.vss-public-page .btn,.vss-member-page button,.vss-admin-page button,.vss-login-page button{
+  border-radius:10px!important;box-shadow:none!important;min-height:42px;
+}
+.vss-public-page .btn:hover,.vss-member-page button:hover,.vss-admin-page button:hover{
+  transform:translateY(-1px)!important;box-shadow:0 7px 18px rgba(24,42,61,.12)!important;
+}
+.vss-member-page .portal-head,.vss-member-page .member-hero{
+  background:linear-gradient(120deg,#263d53,#405b74)!important;border-radius:18px!important;box-shadow:none!important;
+}
+.vss-admin-page .side{
+  background:linear-gradient(160deg,#20364b,#2d465e)!important;border-radius:16px!important;box-shadow:none!important;
+}
+.vss-admin-page .side .nav button{border-radius:9px!important}
+.vss-admin-page .panel{padding:clamp(16px,2vw,24px)!important}
+.vss-admin-page .table-wrap{border-radius:10px!important}
+.vss-public-page input,.vss-public-page select,.vss-public-page textarea,
+.vss-member-page input,.vss-member-page select,.vss-member-page textarea,
+.vss-admin-page input,.vss-admin-page select,.vss-admin-page textarea,
+.vss-login-page input,.vss-login-page select{
+  border-radius:9px!important;min-height:44px;
+}
+.vss-public-page :focus-visible,.vss-member-page :focus-visible,
+.vss-admin-page :focus-visible,.vss-login-page :focus-visible{
+  outline:3px solid rgba(64,91,116,.35)!important;outline-offset:3px!important;
+}
+/* Event gallery: show the entire original photograph, regardless of its orientation. */
+.vss-public-page .home-gallery-stage{
+  min-height:260px!important;border-radius:16px!important;background:#e9eef3!important;
+  overflow:hidden!important;
+}
+.vss-public-page .home-gallery-slide{background:#e9eef3!important}
+.vss-public-page .home-gallery-slide>img{
+  display:block!important;width:100%!important;height:clamp(280px,58vw,680px)!important;
+  max-height:76vh!important;object-fit:contain!important;object-position:center!important;
+  background:transparent!important;transform:none!important;
+}
+.vss-public-page .home-gallery-backdrop{opacity:.12!important;filter:blur(22px) saturate(.7)!important}
+.vss-public-page .home-gallery-backdrop img{object-fit:cover!important}
+.vss-public-page .alumni-photo,.vss-public-page .vss-family-gallery .alumni-photo{
+  overflow:hidden!important;background:var(--sequoia-mist)!important;border-radius:13px!important;
+}
+.vss-public-page .alumni-photo img,.vss-public-page #events .alumni-photo img,
+.vss-public-page #vss-family .alumni-photo img,.vss-public-page .vss-family-gallery .alumni-photo img{
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;
+  object-position:center!important;transform:none!important;background:var(--sequoia-mist)!important;
+}
+.vss-gallery-viewer{background:rgba(9,18,29,.94)!important;backdrop-filter:blur(14px)!important}
+.vss-gallery-viewer__media{background:transparent!important}
+.vss-gallery-viewer__media img{
+  width:100%!important;height:100%!important;max-height:78vh!important;
+  object-fit:contain!important;object-position:center!important;
+}
+.vss-gallery-viewer__close,.vss-gallery-viewer__nav{border-radius:12px!important}
+.vss-gallery-viewer__caption{font-family:'DM Sans',sans-serif!important}
+.vss-public-page .home-gallery-controls button{min-width:40px;min-height:40px}
+@media(max-width:760px){
+  .vss-public-page .home-gallery-stage{min-height:210px!important}
+  .vss-public-page .home-gallery-slide>img{height:clamp(230px,72vw,520px)!important;max-height:68vh!important}
+  .vss-gallery-viewer{grid-template-columns:34px minmax(0,1fr) 34px!important}
+  .vss-gallery-viewer__media{height:68svh!important;min-height:180px!important}
+  .vss-gallery-viewer__media img{max-height:68svh!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .vss-public-page .hero-art{animation:none!important}
+  .vss-public-page .card,.vss-public-page .value,.vss-public-page .team-card,
+  .vss-public-page .quick-card,.vss-gallery-viewer__close,.vss-gallery-viewer__nav{
+    transition:none!important;transform:none!important;
+  }
+}
