@@ -710,7 +710,7 @@ async function renderClearIdCard(element,format,scale=4){
  const exportWidth=Math.max(280,Math.round(rect.width||element.offsetWidth||510));
  const canvas=await html2canvas(element,{
   scale:Math.max(4,scale),
-  backgroundColor:format==='jpeg'?'#970d1b':null,
+  backgroundColor:format==='jpeg'?(element.classList.contains('premium-gold-card')?'#4a4434':'#173342'):null,
   useCORS:true,
   allowTaint:false,
   logging:false,
@@ -718,6 +718,7 @@ async function renderClearIdCard(element,format,scale=4){
   onclone:clonedDoc=>{
    const clonedCard=clonedDoc.getElementById(element.id);
    if(!clonedCard)return;
+   const isGoldCard=clonedCard.classList.contains('premium-gold-card');
    // Remove the card from all 3D flip/backface and transformed ancestors.
    clonedCard.remove();
    clonedDoc.body.appendChild(clonedCard);
@@ -728,7 +729,7 @@ async function renderClearIdCard(element,format,scale=4){
    clonedCard.style.setProperty('max-width','none','important');
    clonedCard.style.setProperty('min-width',exportWidth+'px','important');
    clonedCard.style.setProperty('margin','0','important');
-   clonedCard.style.setProperty('display','block','important');
+   clonedCard.style.setProperty('display',isGoldCard?'grid':'flex','important');
    clonedCard.style.setProperty('transform','none','important');
    clonedCard.style.setProperty('transform-style','flat','important');
    clonedCard.style.setProperty('backface-visibility','visible','important');
@@ -738,7 +739,6 @@ async function renderClearIdCard(element,format,scale=4){
    clonedCard.style.setProperty('mix-blend-mode','normal','important');
    clonedCard.style.setProperty('animation','none','important');
    clonedCard.style.setProperty('transition','none','important');
-   const isGoldCard=clonedCard.classList.contains('premium-gold-card');
    clonedCard.style.setProperty('background',isGoldCard?'linear-gradient(125deg,#272b2a 0%,#4a4434 55%,#78623e 100%)':'linear-gradient(122deg,#173342 0%,#1e4a50 62%,#2d6a60 100%)','important');
    clonedCard.style.setProperty('color','#ffffff','important');
    [clonedCard,...clonedCard.querySelectorAll('*')].forEach(node=>{
