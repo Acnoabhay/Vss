@@ -11,7 +11,7 @@
   /* Keep the public homepage journey in a clear, visitor-first order. */
   if(body.classList.contains("vss-public-page")){
    const host=document.querySelector("main");
-   const order=["home","home-updates","home-gallery","about","work","initiatives","events","alumni","vss-family","team","future","join","faq","contact"];
+   const order=["home","home-updates","about","work","initiatives","future","events","home-gallery","alumni","vss-family","team","join","faq","contact"];
    if(host)order.forEach(id=>{const node=document.getElementById(id);if(node&&node.parentElement===host)host.appendChild(node);});
    const toggle=document.getElementById("menuToggle"),panel=document.getElementById("mobilePanel");
    if(toggle&&panel){

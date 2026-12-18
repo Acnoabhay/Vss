@@ -18,6 +18,12 @@ For a new Supabase project, run `supabase/schema.sql` first. For an existing ins
 
 The browser uses only the Supabase publishable/anon key. Never put a service-role/secret key, JWT signing secret, Resend key or OTP pepper in HTML, JavaScript served to visitors, GitHub Pages artifacts or public commits.
 
+## Registration categories and public status
+
+Public registration is limited by the `REGISTRATION-CATEGORY-HARDENING.sql` migration to Student Member, Alumni Member, Faculty Member or Volunteer. Core and committee designations must be assigned by an authorised VSS administrator; a visitor cannot grant themselves a privileged category through the public registration RPC. Apply this migration once to an existing database after taking a backup. It does not change existing member rows.
+
+VSS is an independent, student-led community initiative. The website must not imply official college recognition, affiliation or verification unless that status is formally confirmed and documented.
+
 ## Member portal verification
 
 Existing members now verify access with a one-time code sent to the email address registered to their VSS ID. The code expires after five minutes; a successful verification creates a short-lived member session for profile updates and Core Member card actions. Membership category is controlled by VSS administration and cannot be self-upgraded through the member profile form.
