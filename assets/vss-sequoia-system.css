@@ -468,3 +468,15 @@ html[data-theme="dark"],:root[data-theme="dark"]{
   color:rgba(232,239,245,.72)!important;font-size:11px!important;line-height:1.6!important;
 }
 .vss-public-page .copyright{border-top:0!important;margin-top:10px!important}
+
+/* Keep committee portraits fully visible; use the circular frame without cutting off the source image. */
+.vss-public-page .team-card .avatar{
+  display:grid!important;place-items:center!important;
+  background:var(--sequoia-mist)!important;overflow:hidden!important;
+}
+.vss-public-page .team-card .avatar img,
+.vss-public-page #team .team-card .avatar img,
+.vss-public-page .vss-head-highlight img{
+  object-fit:contain!important;object-position:center!important;
+  background:var(--sequoia-mist)!important;
+}
