@@ -35,9 +35,23 @@ create policy "VSS admins can view creator drafts" on public.vss_creators for se
 drop policy if exists "VSS admins can add creators" on public.vss_creators;
 create policy "VSS admins can add creators" on public.vss_creators for insert to authenticated with check (public.vss_admin_has_permission('creator.manage'));
 drop policy if exists "VSS admins can edit or publish creators" on public.vss_creators;
-create policy "VSS admins can edit or publish creators" on public.vss_creators for update to authenticated
- using (public.vss_admin_has_permission('creator.manage') or public.vss_admin_has_permission('creator.publish'))
- with check (public.vss_admin_has_permission('creator.manage') or public.vss_admin_has_permission('creator.publish'));
+create policy "VSS admins can edit creator profiles" on public.vss_creators for update to authenticated
+ using (public.vss_admin_has_permission('creator.manage'))
+ with check (public.vss_admin_has_permission('creator.manage'));
+
+create or replace function public.vss_admin_set_creator_published(p_creator_id uuid,p_is_published boolean)
+returns boolean language plpgsql security definer set search_path=public as $
+begin
+ if not public.vss_admin_has_permission('creator.publish') then
+  raise exception 'Creator publishing permission required.';
+ end if;
+ update public.vss_creators set is_published=p_is_published,updated_at=now() where id=p_creator_id;
+ if not found then raise exception 'Creator profile not found.'; end if;
+ return true;
+end;
+$;
+revoke all on function public.vss_admin_set_creator_published(uuid,boolean) from public;
+grant execute on function public.vss_admin_set_creator_published(uuid,boolean) to authenticated;
 drop policy if exists "VSS admins can delete creators" on public.vss_creators;
 create policy "VSS admins can delete creators" on public.vss_creators for delete to authenticated using (public.vss_admin_has_permission('creator.delete'));
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
