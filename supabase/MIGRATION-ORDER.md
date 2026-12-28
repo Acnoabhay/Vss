@@ -49,3 +49,8 @@ Some SQL files were authored at different points in the project and may repeat d
 - `OTP-SESSION-PREPARE.sql` (legacy preparation step; superseded by OTP-LOGIN-REPAIR.sql)
 - `OTP-LOGIN-REPAIR.sql`
 - `SECURITY-HARDENING-MIGRATION.sql`
+
+
+## Creator Corner (new)
+
+After `admin-permission-management-migration.sql`, run `creator-corner-migration.sql` in Supabase Dashboard → SQL Editor. This creates the persistent creator-profile table, public portrait bucket, row-level security policies and Creator Corner permission keys. Deploy the updated `admin.html` and `creator-corner.html` website files. Assign `creator.view`, `creator.manage`, `creator.publish` and `creator.delete` to the intended admin account from Main Admin → Manage admins → permissions.
