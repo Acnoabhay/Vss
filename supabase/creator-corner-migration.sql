@@ -27,8 +27,10 @@ alter table public.vss_creators enable row level security;
 grant select on public.vss_creators to anon, authenticated;
 grant insert, update, delete on public.vss_creators to authenticated;
 drop policy if exists "Public can view published VSS creators" on public.vss_creators;
-create policy "Public can view published VSS creators" on public.vss_creators for select using (
- is_published=true or public.vss_admin_has_permission('creator.view') or public.vss_admin_has_permission('creator.manage') or public.vss_admin_has_permission('creator.publish') or public.vss_admin_has_permission('creator.delete')
+drop policy if exists "VSS admins can view creator drafts" on public.vss_creators;
+create policy "Public can view published VSS creators" on public.vss_creators for select to anon, authenticated using (is_published=true);
+create policy "VSS admins can view creator drafts" on public.vss_creators for select to authenticated using (
+ public.vss_admin_has_permission('creator.view') or public.vss_admin_has_permission('creator.manage') or public.vss_admin_has_permission('creator.publish') or public.vss_admin_has_permission('creator.delete')
 );
 drop policy if exists "VSS admins can add creators" on public.vss_creators;
 create policy "VSS admins can add creators" on public.vss_creators for insert to authenticated with check (public.vss_admin_has_permission('creator.manage'));
