@@ -937,8 +937,8 @@ $("creatorAdminForm").addEventListener("submit",async e=>{
   const payload={full_name:$("creatorAdminName").value.trim(),category:$("creatorAdminCategory").value,bio:$("creatorAdminBio").value.trim(),achievements:$("creatorAdminAchievements").value.trim(),email:$("creatorAdminEmail").value.trim(),instagram_url:creatorSocialUrl($("creatorAdminInstagram").value,"instagram"),youtube_url:creatorSocialUrl($("creatorAdminYoutube").value,"youtube"),photo_url:photoUrl,is_featured:$("creatorAdminFeatured").checked,is_published:hasPermission("creator.publish")?$("creatorAdminPublished").checked:!!existing?.is_published,updated_at:new Date().toISOString()};
   const result=existing?await db.from("vss_creators").update(payload).eq("id",existing.id):await db.from("vss_creators").insert(payload);
   if(result.error)throw result.error;
-  $("creatorAdminMsg").textContent="Creator profile saved permanently. "+(payload.is_published?"It is now published on Creator Corner.":"It is saved as a draft.");
-  clearCreatorForm();await refreshAll({silent:true});
+  const savedMessage="Creator profile saved permanently. "+(payload.is_published?"It is now published on Creator Corner.":"It is saved as a draft.");
+  clearCreatorForm();$("creatorAdminMsg").textContent=savedMessage;await refreshAll({silent:true});
  }catch(err){$("creatorAdminMsg").textContent=err.message||"Could not save creator profile.";}
  finally{btn.disabled=false;}
 });
@@ -994,7 +994,7 @@ function setupRoleWorkspace(){
  const eventForm=$("eventForm");if(eventForm)eventForm.closest(".panel").classList.toggle("hidden",!hasPermission("events.manage"));if($("eventPublished")){$("eventPublished").disabled=!hasPermission("events.publish");if(!hasPermission("events.publish"))$("eventPublished").checked=false;}
  const galleryForm=$("galleryPhotoForm");if(galleryForm)galleryForm.classList.toggle("hidden",!hasPermission("gallery.upload"));
  const creatorForm=$("creatorAdminForm");if(creatorForm)creatorForm.classList.toggle("hidden",!hasPermission("creator.manage"));
- const creatorPanel=$("creatorPosterPanel");if(creatorPanel)creatorPanel.classList.toggle("hidden",!hasPermission("creator.manage"));
+ const creatorPanel=$("creatorPosterPanel");if(creatorPanel)creatorPanel.classList.toggle("hidden",!hasPermission("creator.manage"));if($("creatorAdminPublished"))$("creatorAdminPublished").disabled=!hasPermission("creator.publish");
  const creatorNav=$("creatorsNav");if(creatorNav)creatorNav.classList.toggle("hidden",!allowed.includes("creators"));if($("galleryPhotoPublished")){$("galleryPhotoPublished").disabled=!hasPermission("gallery.publish");if(!hasPermission("gallery.publish"))$("galleryPhotoPublished").checked=false;}
  const memberEditor=$("memberEditor");if(memberEditor&&!hasPermission("members.manage"))memberEditor.classList.add("hidden");
  document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("hidden",!allowed.includes(b.dataset.tab));});
