@@ -28,6 +28,7 @@ returns text[] language sql immutable as $$
  'notices.view','notices.create','notices.edit','notices.publish','notices.delete',
  'events.view','events.manage','events.publish',
  'gallery.view','gallery.upload','gallery.publish','gallery.delete',
+ 'creator.view','creator.manage','creator.publish','creator.delete',
  'corecards.review'
  ]::text[];
 $$;
