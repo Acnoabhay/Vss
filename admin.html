@@ -918,7 +918,7 @@ function creatorPosterRecord(c){
 function selectCreatorPoster(id){const c=creators.find(x=>x.id===id);creatorPosterRecord(c);$("creatorPosterPanel").scrollIntoView({behavior:"smooth"});}
 async function toggleCreator(id){
  const c=creators.find(x=>x.id===id);if(!c)return;
- const {error}=await db.from("vss_creators").update({is_published:!c.is_published,updated_at:new Date().toISOString()}).eq("id",id);if(error){$("creatorAdminMsg").textContent=error.message;return;}await refreshAll({silent:true});
+ const {error}=await db.rpc("vss_admin_set_creator_published",{p_creator_id:id,p_is_published:!c.is_published});if(error){$("creatorAdminMsg").textContent=error.message;return;}await refreshAll({silent:true});
 }
 async function deleteCreator(id){
  const c=creators.find(x=>x.id===id);if(!c||!confirm("Permanently delete "+c.full_name+" and its stored portrait?"))return;
@@ -934,7 +934,7 @@ $("creatorAdminForm").addEventListener("submit",async e=>{
   let photoUrl=existing?.photo_url||"";
   if(file){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path="creators/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await db.storage.from("vss-creator-portraits").upload(path,file,{upsert:false,contentType:file.type});if(uploadError)throw uploadError;photoUrl=db.storage.from("vss-creator-portraits").getPublicUrl(path).data.publicUrl;}
   if(!photoUrl)throw new Error("Upload a creator portrait before saving.");
-  const payload={full_name:$("creatorAdminName").value.trim(),category:$("creatorAdminCategory").value,bio:$("creatorAdminBio").value.trim(),achievements:$("creatorAdminAchievements").value.trim(),email:$("creatorAdminEmail").value.trim(),instagram_url:creatorSocialUrl($("creatorAdminInstagram").value,"instagram"),youtube_url:creatorSocialUrl($("creatorAdminYoutube").value,"youtube"),photo_url:photoUrl,is_featured:$("creatorAdminFeatured").checked,is_published:hasPermission("creator.publish")&&$("creatorAdminPublished").checked,updated_at:new Date().toISOString()};
+  const payload={full_name:$("creatorAdminName").value.trim(),category:$("creatorAdminCategory").value,bio:$("creatorAdminBio").value.trim(),achievements:$("creatorAdminAchievements").value.trim(),email:$("creatorAdminEmail").value.trim(),instagram_url:creatorSocialUrl($("creatorAdminInstagram").value,"instagram"),youtube_url:creatorSocialUrl($("creatorAdminYoutube").value,"youtube"),photo_url:photoUrl,is_featured:$("creatorAdminFeatured").checked,is_published:hasPermission("creator.publish")?$("creatorAdminPublished").checked:!!existing?.is_published,updated_at:new Date().toISOString()};
   const result=existing?await db.from("vss_creators").update(payload).eq("id",existing.id):await db.from("vss_creators").insert(payload);
   if(result.error)throw result.error;
   $("creatorAdminMsg").textContent="Creator profile saved permanently. "+(payload.is_published?"It is now published on Creator Corner.":"It is saved as a draft.");
