@@ -647,7 +647,7 @@ const PERMISSION_GROUPS=[{title:"Dashboard",items:[["dashboard.view","View dashb
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}});
 try{localStorage.removeItem("sb-aukiryqoqpotjuuqwsec-auth-token");}catch(e){}
 const $=id=>document.getElementById(id);
-let members=[],notices=[],events=[],galleryPhotos=[],creators=[],editingMember=null,editingNotice=null,editingEvent=null,userLimit=100000,refreshInProgress=false,lastDashboardSyncAt=null,dashboardRefreshTimer=null;
+let members=[],notices=[],events=[],galleryPhotos=[],creators=[],creatorLoadError=null,editingMember=null,editingNotice=null,editingEvent=null,userLimit=100000,refreshInProgress=false,lastDashboardSyncAt=null,dashboardRefreshTimer=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateText=v=>v?new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(new Date(v)):"Date to be announced";
 const istDayKey=v=>v?new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(v)):"";
@@ -728,14 +728,14 @@ async function refreshAll(options={}){
   const canMembers=hasPermission("members.view")||hasPermission("members.manage")||hasPermission("users.manage");
   const canAcademic=["notices.view","notices.create","notices.edit","notices.publish","notices.delete","events.view","events.manage","events.publish"].some(hasPermission);
   const canGallery=["gallery.view","gallery.upload","gallery.publish","gallery.delete"].some(hasPermission);
-  const canCreators=["creator.view","creator.manage","creator.publish","creator.delete"].some(hasPermission);
+  const canCreators=["creator.view","creator.manage","creator.publish","creator.delete"].some(hasPermission);\n  creatorLoadError=null;
   const empty=[];
   const results=await Promise.all([
    canMembers?fetchAllRows(()=>db.from("vss_id_cards").select("*").order("created_at",{ascending:false})):Promise.resolve(empty),
    canAcademic?fetchAllRows(()=>db.from("vss_announcements").select("*").order("created_at",{ascending:false})):Promise.resolve(empty),
    canAcademic?fetchAllRows(()=>db.from("vss_events").select("*").order("event_date",{ascending:true,nullsFirst:false})):Promise.resolve(empty),
    canGallery?fetchAllRows(()=>db.from("vss_gallery_photos").select("*").order("created_at",{ascending:false})):Promise.resolve(empty),
-   canCreators?fetchAllRows(()=>db.from("vss_creators").select("*").order("is_featured",{ascending:false}).order("sort_order",{ascending:true}).order("created_at",{ascending:false})):Promise.resolve(empty)
+   canCreators?fetchAllRows(()=>db.from("vss_creators").select("*").order("is_featured",{ascending:false}).order("sort_order",{ascending:true}).order("created_at",{ascending:false})).catch(err=>{creatorLoadError=err;return empty;}):Promise.resolve(empty)
   ]);
   members=results[0];notices=results[1];events=results[2];galleryPhotos=results[3];creators=results[4];
   if(hasPermission("users.manage")){try{await loadUserLimit();}catch(limitErr){userLimit=100000;if($("userLimit"))$("userLimit").value=userLimit;if($("limitMsg"))$("limitMsg").textContent="Member limit controls require the Main Admin migration permissions.";}}
@@ -897,7 +897,7 @@ function creatorSocialUrl(value,platform){
  return platform==="instagram"?"https://www.instagram.com/"+handle+"/":"https://www.youtube.com/@"+handle;
 }
 function renderCreators(){
- const count=$("creatorCount"),list=$("creatorAdminList");if(count)count.textContent=creators.length+" creator"+(creators.length===1?"":"s");if(!list)return;
+ const count=$("creatorCount"),list=$("creatorAdminList");if(count)count.textContent=creators.length+" creator"+(creators.length===1?"":"s");if(!list)return;if(creatorLoadError){list.innerHTML="<div class=\"empty\">Creator database is not ready yet. Run supabase/creator-corner-migration.sql in the Supabase SQL Editor, then refresh. "+esc(creatorLoadError.message)+"</div>";return;}
  list.innerHTML=creators.length?creators.map(c=>'<article class="item"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><img src="'+esc(c.photo_url)+'" alt="'+esc(c.full_name)+'" style="width:112px;height:130px;object-fit:cover;border-radius:12px;background:#eee"><div style="flex:1;min-width:190px"><div class="toolbar"><span class="pill '+(c.is_published?'live':'')+'">'+(c.is_published?'Published':'Draft')+'</span>'+(c.is_featured?'<span class="pill">Featured</span>':'')+'</div><h3>'+esc(c.full_name)+'</h3><p>'+esc(c.category)+' · '+esc(c.bio||"No profile description")+'</p><p class="muted">'+(c.instagram_url?'<a href="'+esc(c.instagram_url)+'" target="_blank" rel="noopener">Instagram ↗</a> ':"")+(c.youtube_url?'<a href="'+esc(c.youtube_url)+'" target="_blank" rel="noopener">YouTube ↗</a>':"")+'</p><div class="item-actions"><button class="light action" data-creator-edit="'+esc(c.id)+'">Edit</button><button class="light action" data-creator-poster="'+esc(c.id)+'">Poster / email</button><button class="light action" data-creator-toggle="'+esc(c.id)+'">'+(c.is_published?'Unpublish':'Publish')+'</button><button class="danger action" data-creator-delete="'+esc(c.id)+'">Delete</button></div></div></div></article>').join(''):'<div class="empty">No creator profiles saved yet. Add your first creator above.</div>';
  document.querySelectorAll("[data-creator-edit]").forEach(b=>b.addEventListener("click",()=>editCreator(b.dataset.creatorEdit)));
  document.querySelectorAll("[data-creator-poster]").forEach(b=>b.addEventListener("click",()=>selectCreatorPoster(b.dataset.creatorPoster)));
