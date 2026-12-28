@@ -728,7 +728,8 @@ async function refreshAll(options={}){
   const canMembers=hasPermission("members.view")||hasPermission("members.manage")||hasPermission("users.manage");
   const canAcademic=["notices.view","notices.create","notices.edit","notices.publish","notices.delete","events.view","events.manage","events.publish"].some(hasPermission);
   const canGallery=["gallery.view","gallery.upload","gallery.publish","gallery.delete"].some(hasPermission);
-  const canCreators=["creator.view","creator.manage","creator.publish","creator.delete"].some(hasPermission);\n  creatorLoadError=null;
+  const canCreators=["creator.view","creator.manage","creator.publish","creator.delete"].some(hasPermission);
+  creatorLoadError=null;
   const empty=[];
   const results=await Promise.all([
    canMembers?fetchAllRows(()=>db.from("vss_id_cards").select("*").order("created_at",{ascending:false})):Promise.resolve(empty),
